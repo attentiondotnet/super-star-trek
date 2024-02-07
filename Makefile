@@ -31,6 +31,9 @@ dist: sst-$(VERS).tar.gz
 check: pylint
 	@cd test >/dev/null; $(MAKE) --quiet
 
+reflow:
+	@black sst
+
 pylint:
 	@pylint --score=n sst
 
