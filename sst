@@ -29,7 +29,7 @@ try:
 except ImportError:  # pragma: no cover
     pass
 
-version = "2.7"
+version = "2.8"
 
 docpath = (".", "doc/", "/usr/share/doc/sst/")
 
