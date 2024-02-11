@@ -3,6 +3,10 @@
 "docbook/docbookx.dtd" [
 <!ENTITY projecthome      'http://www.catb.org/~esr/super-star-trek'>
 ]>
+<!--
+Copyright by Eric S. Raymond
+SPDX-License-Identifier: BSD-2-clause
+-->
 <refentry id='sst.6'>
 <refmeta>
 <refentrytitle>sst</refentrytitle>

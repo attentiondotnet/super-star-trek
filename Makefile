@@ -1,4 +1,7 @@
 # Makefile for the SST2K project
+#
+# SPDX-FileCopyrightText: (C) Eric S. Raymond <esr@thyrsus.com>
+# SPDX-License-Identifier: BSD-2-Clause
 
 VERS=$(shell sed <sst -n -e '/version *= \"*\(.*\)\"/s//\1/p')
 
