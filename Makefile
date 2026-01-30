@@ -32,7 +32,7 @@ super-star-trek-$(VERS).tar.gz: $(SOURCES) sst.6
 dist: sst-$(VERS).tar.gz
 
 check: pylint
-	@cd test >/dev/null; $(MAKE) --quiet
+	@cd tests >/dev/null; $(MAKE) --quiet
 
 reflow:
 	@black sst
