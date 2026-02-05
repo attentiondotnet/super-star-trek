@@ -4377,9 +4377,13 @@ def imove(icourse: course, noattack: bool = False) -> None:
         if game.iscloaked:
             # We can't be tractor beamed if cloaked,
             # so move the event into the future
-            postpone(
-                FTBEAM, game.optime + expran(1.5 * game.intime / len(game.state.kcmdr))
-            )
+            if game.state.kcmdr:
+                postpone(
+                    FTBEAM,
+                    game.optime + expran(1.5 * game.intime / len(game.state.kcmdr)),
+                )
+            else:
+                unschedule(FTBEAM)
         else:
             trbeam = True
             game.condition = "red"
