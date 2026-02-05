@@ -116,7 +116,7 @@ MAXKLQUAD: Final[int] = 9  # Maximum Klingons per quadrant
 FULLCREW: Final[int] = 428  # Crew size. BSD Trek was 387, that's wrong
 FOREVER: Final[float] = 1e30  # Time for the indefinite future
 MAXBURST: Final[int] = 3  # Max # of torps you can launch in one turn
-MINCMDR: Final[int] = 10  # Minimum number of Klingon commanders
+MAXCMDR: Final[int] = 10  # Maximum number of Klingon commanders
 DOCKFAC: Final[float] = 0.25  # Repair faster when docked
 PHASEFAC: Final[float] = 2.0  # Phaser attenuation factor
 
@@ -6821,7 +6821,7 @@ def choose():
         * game.intime
         * ((game.skill + 1 - 2 * rnd.real()) * game.skill * 0.1 + 0.15)
     )
-    game.incom = min(MINCMDR, int(game.skill + 0.0625 * game.inkling * rnd.real()))
+    game.incom = min(MAXCMDR, int(game.skill + 0.0625 * game.inkling * rnd.real()))
     game.state.remres = (game.inkling + 4 * game.incom) * game.intime
     game.inresor = game.state.remres
     if game.inkling > 50:
