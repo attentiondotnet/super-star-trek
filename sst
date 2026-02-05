@@ -14,12 +14,26 @@ on how to modify (and how not to modify!) this code.
 # SPDX-FileCopyrightText: (C) Eric S. Raymond <esr@thyrsus.com>
 # SPDX-License-Identifier: BSD-2-Clause
 
+from __future__ import annotations
+
 # pylint: disable=line-too-long,superfluous-parens,too-many-lines,invalid-name,missing-function-docstring,missing-class-docstring,multiple-statements,too-many-branches,too-many-statements,too-many-locals,too-many-nested-blocks,too-many-return-statements,too-many-instance-attributes,global-statement,no-else-break,no-else-return,no-else-continue,too-few-public-methods,too-many-boolean-expressions,consider-using-f-string,consider-using-enumerate,consider-using-with,unspecified-encoding,consider-using-generator
 
 # pylint: disable=multiple-imports
 import os, sys, math, curses, time, pickle, copy, gettext, getpass
 import getopt, socket
 import codecs
+from typing import Literal, TypeAlias
+
+Number: TypeAlias = float
+CoordValue: TypeAlias = float
+Condition: TypeAlias = Literal["green", "yellow", "red", "docked", "dead"]
+EnemyType: TypeAlias = Literal["K", "C", "S", "R", "T", "?"]
+PlanetClass: TypeAlias = Literal["M", "N", "O", "destroyed"]
+PlanetCrystals: TypeAlias = Literal["mined", "present", "absent"]
+PlanetKnown: TypeAlias = Literal["unknown", "known", "shuttle_down"]
+QuadrantStatus: TypeAlias = Literal["secure", "distressed", "enslaved"]
+ScanTokenType: TypeAlias = Literal["IHEOL", "IHREAL", "IHALPHA"]
+CraftState: TypeAlias = Literal["onship", "offship", "removed"]
 
 # This import only works on Unixes.  The intention is to enable
 # Ctrl-P, Ctrl-N, and friends in Cmd.
@@ -153,8 +167,8 @@ def letterize(n):
 
 class Coord:
     def __init__(self, x=None, y=None):
-        self.i = x  # Row
-        self.j = y  # Column
+        self.i: CoordValue | None = x  # Row
+        self.j: CoordValue | None = y  # Column
 
     def valid_quadrant(self):
         return (
@@ -263,7 +277,7 @@ class Thingy:
     "Do not anger the Space Thingy!"
 
     def __init__(self):
-        self.location = Coord()
+        self.location: Coord = Coord()
 
     def at(self, q):
         return (q.i, q.j) == (self.location.i, self.location.j)
@@ -271,12 +285,18 @@ class Thingy:
 
 class Planet:
     def __init__(self):
-        self.name = None  # string-valued if inhabited
-        self.quadrant = Coord()  # quadrant located
-        self.pclass = None  # could be ""M", "N", "O", or "destroyed"
-        self.crystals = "absent"  # could be "mined", "present", "absent"
-        self.known = "unknown"  # could be "unknown", "known", "shuttle_down"
-        self.inhabited = False  # is it inhabited?
+        self.name: str | None = None  # string-valued if inhabited
+        self.quadrant: Coord = Coord()  # quadrant located
+        self.pclass: PlanetClass | None = (
+            None  # could be ""M", "N", "O", or "destroyed"
+        )
+        self.crystals: PlanetCrystals = (
+            "absent"  # could be "mined", "present", "absent"
+        )
+        self.known: PlanetKnown = (
+            "unknown"  # could be "unknown", "known", "shuttle_down"
+        )
+        self.inhabited: bool = False  # is it inhabited?
 
     def __str__(self):
         return self.name
@@ -284,14 +304,16 @@ class Planet:
 
 class Quadrant:
     def __init__(self):
-        self.stars = 0
-        self.planet = None
-        self.starbase = False
-        self.klingons = 0
-        self.romulans = 0
-        self.supernova = False
-        self.charted = False
-        self.status = "secure"  # Could be "secure", "distressed", "enslaved"
+        self.stars: int = 0
+        self.planet: Planet | None = None
+        self.starbase: bool = False
+        self.klingons: int = 0
+        self.romulans: int = 0
+        self.supernova: bool = False
+        self.charted: bool = False
+        self.status: QuadrantStatus = (
+            "secure"  # Could be "secure", "distressed", "enslaved"
+        )
 
     def __str__(self):
         return "<Quadrant: %(klingons)d>" % self.__dict__  # pragma: no cover
@@ -301,9 +323,9 @@ class Quadrant:
 
 class Page:
     def __init__(self):
-        self.stars = None
-        self.starbase = False
-        self.klingons = None
+        self.stars: int | None = None
+        self.starbase: bool = False
+        self.klingons: int | None = None
 
     def __repr__(self):
         return "<%s,%s,%s>" % (
@@ -325,25 +347,29 @@ def fill2d(size, fillfun):
 
 class Snapshot:
     def __init__(self):
-        self.snap = False  # snapshot taken
-        self.crew = 0  # crew complement
-        self.nscrem = 0  # remaining super commanders
-        self.starkl = 0  # destroyed stars
-        self.basekl = 0  # destroyed bases
-        self.nromrem = 0  # Romulans remaining
-        self.nplankl = 0  # destroyed uninhabited planets
-        self.nworldkl = 0  # destroyed inhabited planets
-        self.planets = []  # Planet information
-        self.date = 0.0  # stardate
-        self.remres = 0  # remaining resources
-        self.remtime = 0  # remaining time
-        self.baseq = []  # Base quadrant coordinates
-        self.kcmdr = []  # Commander quadrant coordinates
-        self.kscmdr = Coord()  # Supercommander quadrant coordinates
+        self.snap: bool = False  # snapshot taken
+        self.crew: int = 0  # crew complement
+        self.nscrem: int = 0  # remaining super commanders
+        self.starkl: int = 0  # destroyed stars
+        self.basekl: int = 0  # destroyed bases
+        self.nromrem: int = 0  # Romulans remaining
+        self.nplankl: int = 0  # destroyed uninhabited planets
+        self.nworldkl: int = 0  # destroyed inhabited planets
+        self.planets: list[Planet] = []  # Planet information
+        self.date: float = 0.0  # stardate
+        self.remres: float = 0.0  # remaining resources
+        self.remtime: float = 0.0  # remaining time
+        self.baseq: list[Coord] = []  # Base quadrant coordinates
+        self.kcmdr: list[Coord] = []  # Commander quadrant coordinates
+        self.kscmdr: Coord = Coord()  # Supercommander quadrant coordinates
         # the galaxy
-        self.galaxy = fill2d(GALSIZE, lambda i_unused, j_unused: Quadrant())
+        self.galaxy: list[list[Quadrant]] = fill2d(
+            GALSIZE, lambda i_unused, j_unused: Quadrant()
+        )
         # the starchart
-        self.chart = fill2d(GALSIZE, lambda i_unused, j_unused: Page())
+        self.chart: list[list[Page]] = fill2d(
+            GALSIZE, lambda i_unused, j_unused: Page()
+        )
 
     def traverse(self):
         for i in range(GALSIZE):
@@ -353,8 +379,8 @@ class Snapshot:
 
 class Event:
     def __init__(self):
-        self.date = None  # A real number
-        self.quadrant = None  # A coord structure
+        self.date: float | None = None  # A real number
+        self.quadrant: Coord | None = None  # A coord structure
 
 
 # game options
@@ -466,13 +492,13 @@ def findevent(evtype):  # pragma: no cover
 
 class Enemy:
     def __init__(self, etype=None, loc=None, power=None):
-        self.type = etype
-        self.location = Coord()
-        self.kdist = None
-        self.kavgd = None
+        self.type: EnemyType | None = etype
+        self.location: Coord = Coord()
+        self.kdist: float | None = None
+        self.kavgd: float | None = None
         if loc:
             self.move(loc)
-        self.power = power  # enemy energy level
+        self.power: float | None = power  # enemy energy level
         game.enemies.append(self)
 
     def move(self, loc):
@@ -501,95 +527,99 @@ class Enemy:
 
 class Gamestate:
     def __init__(self):
-        self.options = None  # Game options
-        self.state = Snapshot()  # A snapshot structure
-        self.snapsht = Snapshot()  # Last snapshot taken for time-travel purposes
-        self.quad = None  # contents of our quadrant
-        self.damage = [0.0] * NDEVICES  # damage encountered
-        self.future = []  # future events
+        self.options: int | None = None  # Game options
+        self.state: Snapshot = Snapshot()  # A snapshot structure
+        self.snapsht: Snapshot = (
+            Snapshot()
+        )  # Last snapshot taken for time-travel purposes
+        self.quad: list[list[str]] | None = None  # contents of our quadrant
+        self.damage: list[float] = [0.0] * NDEVICES  # damage encountered
+        self.future: list[Event] = []  # future events
         i = NEVENTS
         while i > 0:
             i -= 1
             self.future.append(Event())
-        self.passwd = None  # Self Destruct password
-        self.enemies = []
-        self.quadrant = None  # where we are in the large
-        self.sector = None  # where we are in the small
-        self.tholian = None  # Tholian enemy object
-        self.base = None  # position of base in current quadrant
-        self.battle = None  # base coordinates being attacked
-        self.plnet = None  # location of planet in quadrant
-        self.gamewon = False  # Finished!
-        self.ididit = False  # action taken -- allows enemy to attack
-        self.alive = False  # we are alive (not killed)
-        self.justin = False  # just entered quadrant
-        self.shldup = False  # shields are up
-        self.shldchg = False  # shield is changing (affects efficiency)
-        self.iscate = False  # super commander is here
-        self.ientesc = False  # attempted escape from supercommander
-        self.resting = False  # rest time
-        self.icraft = False  # Kirk in Galileo
-        self.landed = False  # party on planet (true), on ship (false)
-        self.alldone = False  # game is now finished
-        self.neutz = False  # Romulan Neutral Zone
-        self.isarmed = False  # probe is armed
-        self.inorbit = False  # orbiting a planet
-        self.imine = False  # mining
-        self.icrystl = False  # dilithium crystals aboard
-        self.iseenit = False  # seen base attack report
-        self.thawed = False  # thawed game
-        self.condition = None  # "green", "yellow", "red", "docked", "dead"
-        self.iscraft = None  # "onship", "offship", "removed"
-        self.skill = SKILL_NONE  # Player skill level
-        self.inkling = 0  # initial number of klingons
-        self.inbase = 0  # initial number of bases
-        self.incom = 0  # initial number of commanders
-        self.inscom = 0  # initial number of commanders
-        self.inrom = 0  # initial number of commanders
-        self.instar = 0  # initial stars
-        self.intorps = 0  # initial/max torpedoes
-        self.torps = 0  # number of torpedoes
-        self.ship = 0  # ship type -- 'E' is Enterprise
-        self.abandoned = 0  # count of crew abandoned in space
-        self.length = 0  # length of game
-        self.klhere = 0  # klingons here
-        self.casual = 0  # causalties
-        self.nhelp = 0  # calls for help
-        self.nkinks = 0  # count of energy-barrier crossings
-        self.iplnet = None  # planet # in quadrant
-        self.inplan = 0  # initial planets
-        self.irhere = 0  # Romulans in quadrant
-        self.isatb = 0  # =2 if super commander is attacking base
-        self.tourn = None  # tournament number
-        self.nprobes = 0  # number of probes available
-        self.inresor = 0.0  # initial resources
-        self.intime = 0.0  # initial time
-        self.inenrg = 0.0  # initial/max energy
-        self.inshld = 0.0  # initial/max shield
-        self.inlsr = 0.0  # initial life support resources
-        self.indate = 0.0  # initial date
-        self.energy = 0.0  # energy level
-        self.shield = 0.0  # shield level
-        self.warpfac = 0.0  # warp speed
-        self.lsupres = 0.0  # life support reserves
-        self.optime = 0.0  # time taken by current operation
-        self.damfac = 0.0  # damage factor
-        self.lastchart = 0.0  # time star chart was last updated
-        self.cryprob = 0.0  # probability that crystal will work
-        self.probe = None  # object holding probe course info
-        self.height = 0.0  # height of orbit around planet
-        self.score = 0.0  # overall score
-        self.perdate = 0.0  # rate of kills
-        self.idebug = False  # Debugging instrumentation enabled?
-        self.cdebug = False  # Debugging instrumentation for curses enabled?
-        self.statekscmdr = None  # No SuperCommander coordinates yet.
-        self.brigcapacity = 400  # Enterprise brig capacity
-        self.brigfree = 400  # How many klingons can we put in the brig?
-        self.kcaptured = 0  # Total Klingons captured, for scoring.
-        self.iscloaked = False  # Cloaking device on?
-        self.ncviol = 0  # Algreon treaty violations
-        self.isviolreported = False  # We have been warned
-        self.lcg_x = 0  # LCG generator value
+        self.passwd: str | None = None  # Self Destruct password
+        self.enemies: list[Enemy] = []
+        self.quadrant: Coord | None = None  # where we are in the large
+        self.sector: Coord | None = None  # where we are in the small
+        self.tholian: Enemy | None = None  # Tholian enemy object
+        self.base: Coord | None = None  # position of base in current quadrant
+        self.battle: Coord | None = None  # base coordinates being attacked
+        self.plnet: Coord | None = None  # location of planet in quadrant
+        self.gamewon: bool = False  # Finished!
+        self.ididit: bool = False  # action taken -- allows enemy to attack
+        self.alive: bool = False  # we are alive (not killed)
+        self.justin: bool = False  # just entered quadrant
+        self.shldup: bool = False  # shields are up
+        self.shldchg: bool = False  # shield is changing (affects efficiency)
+        self.iscate: bool = False  # super commander is here
+        self.ientesc: bool = False  # attempted escape from supercommander
+        self.resting: bool = False  # rest time
+        self.icraft: bool = False  # Kirk in Galileo
+        self.landed: bool = False  # party on planet (true), on ship (false)
+        self.alldone: bool = False  # game is now finished
+        self.neutz: bool = False  # Romulan Neutral Zone
+        self.isarmed: bool = False  # probe is armed
+        self.inorbit: bool = False  # orbiting a planet
+        self.imine: bool = False  # mining
+        self.icrystl: bool = False  # dilithium crystals aboard
+        self.iseenit: bool = False  # seen base attack report
+        self.thawed: bool = False  # thawed game
+        self.condition: Condition | None = (
+            None  # "green", "yellow", "red", "docked", "dead"
+        )
+        self.iscraft: CraftState | None = None  # "onship", "offship", "removed"
+        self.skill: int = SKILL_NONE  # Player skill level
+        self.inkling: int = 0  # initial number of klingons
+        self.inbase: int = 0  # initial number of bases
+        self.incom: int = 0  # initial number of commanders
+        self.inscom: int = 0  # initial number of commanders
+        self.inrom: int = 0  # initial number of commanders
+        self.instar: int = 0  # initial stars
+        self.intorps: int = 0  # initial/max torpedoes
+        self.torps: int = 0  # number of torpedoes
+        self.ship: str | int = 0  # ship type -- 'E' is Enterprise
+        self.abandoned: int = 0  # count of crew abandoned in space
+        self.length: int = 0  # length of game
+        self.klhere: int = 0  # klingons here
+        self.casual: int = 0  # causalties
+        self.nhelp: int = 0  # calls for help
+        self.nkinks: int = 0  # count of energy-barrier crossings
+        self.iplnet: int | None = None  # planet # in quadrant
+        self.inplan: int = 0  # initial planets
+        self.irhere: int = 0  # Romulans in quadrant
+        self.isatb: int = 0  # =2 if super commander is attacking base
+        self.tourn: int | None = None  # tournament number
+        self.nprobes: int = 0  # number of probes available
+        self.inresor: float = 0.0  # initial resources
+        self.intime: float = 0.0  # initial time
+        self.inenrg: float = 0.0  # initial/max energy
+        self.inshld: float = 0.0  # initial/max shield
+        self.inlsr: float = 0.0  # initial life support resources
+        self.indate: float = 0.0  # initial date
+        self.energy: float = 0.0  # energy level
+        self.shield: float = 0.0  # shield level
+        self.warpfac: float = 0.0  # warp speed
+        self.lsupres: float = 0.0  # life support reserves
+        self.optime: float = 0.0  # time taken by current operation
+        self.damfac: float = 0.0  # damage factor
+        self.lastchart: float = 0.0  # time star chart was last updated
+        self.cryprob: float = 0.0  # probability that crystal will work
+        self.probe: course | None = None  # object holding probe course info
+        self.height: float = 0.0  # height of orbit around planet
+        self.score: float = 0.0  # overall score
+        self.perdate: float = 0.0  # rate of kills
+        self.idebug: bool = False  # Debugging instrumentation enabled?
+        self.cdebug: bool = False  # Debugging instrumentation for curses enabled?
+        self.statekscmdr: Coord | None = None  # No SuperCommander coordinates yet.
+        self.brigcapacity: int = 400  # Enterprise brig capacity
+        self.brigfree: int = 400  # How many klingons can we put in the brig?
+        self.kcaptured: int = 0  # Total Klingons captured, for scoring.
+        self.iscloaked: bool = False  # Cloaking device on?
+        self.ncviol: int = 0  # Algreon treaty violations
+        self.isviolreported: bool = False  # We have been warned
+        self.lcg_x: int = 0  # LCG generator value
 
     def remkl(self):
         return sum([q.klingons for (_i, _j, q) in list(self.state.traverse())])
@@ -4553,29 +4583,29 @@ def getcourse(isprobe):
 
 class course:
     def __init__(self, bearing, distance, origin=None):
-        self.distance = distance
-        self.bearing = bearing
+        self.distance: float = distance
+        self.bearing: float = bearing
         if origin is None:
-            self.origin = cartesian(game.quadrant, game.sector)
+            self.origin: Coord = cartesian(game.quadrant, game.sector)
         else:
             self.origin = origin
         # The bearing() code we inherited from FORTRAN is actually computing
         # clockface directions!
         if self.bearing < 0.0:
             self.bearing += 12.0
-        self.angle = (15.0 - self.bearing) * 0.5235988
-        self.increment = Coord(-math.sin(self.angle), math.cos(self.angle))
+        self.angle: float = (15.0 - self.bearing) * 0.5235988
+        self.increment: Coord = Coord(-math.sin(self.angle), math.cos(self.angle))
         bigger = max(abs(self.increment.i), abs(self.increment.j))
         self.increment /= bigger
-        self.moves = int(round(10 * self.distance * bigger))
+        self.moves: int = int(round(10 * self.distance * bigger))
         self.reset()
-        self.final = (self.location + self.moves * self.increment).roundtogrid()
-        self.location = self.origin
-        self.nextlocation = None
+        self.final: Coord = (self.location + self.moves * self.increment).roundtogrid()
+        self.location: Coord = self.origin
+        self.nextlocation: Coord | None = None
 
     def reset(self):
         self.location = self.origin
-        self.step = 0
+        self.step: int = 0
 
     def arrived(self):
         return self.location.roundtogrid() == self.final
@@ -7319,10 +7349,10 @@ def randplace(size):
 
 class sstscanner:
     def __init__(self):
-        self.type = None
-        self.token = None
-        self.real = 0.0
-        self.inqueue = []
+        self.type: ScanTokenType | None = None
+        self.token: str | None = None
+        self.real: float | None = 0.0
+        self.inqueue: list[str] = []
 
     def nexttok(self):
         # Get a token from the user
