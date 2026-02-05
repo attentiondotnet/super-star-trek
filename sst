@@ -4241,8 +4241,9 @@ def prstat(txt, data):
 # Code from moving.c begins here
 
 
-def imove(icourse: course | None = None, noattack: bool = False) -> None:
+def imove(icourse: course, noattack: bool = False) -> None:
     "Movement execution for warp, impulse, supernova, and tractor-beam events."
+    assert icourse is not None
     w = Coord()
 
     def newquadrant(noattack):
