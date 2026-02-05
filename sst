@@ -2117,22 +2117,21 @@ def hittem(hits: list[float]) -> None:
     "Register a phaser hit on Klingons and Romulans."
     w = Coord()
     skip(1)
-    kk = 0
-    for wham in hits:
+    for wham, enemy in zip(hits, game.enemies):
         if wham == 0:
             continue
         dustfac = rnd.real(0.9, 1.0)
-        hit = wham * math.pow(dustfac, game.enemies[kk].kdist)
-        kpini = game.enemies[kk].power
+        hit = wham * math.pow(dustfac, enemy.kdist)
+        kpini = enemy.power
         kp = math.fabs(kpini)
         if PHASEFAC * hit < kp:
             kp = PHASEFAC * hit
-        if game.enemies[kk].power < 0:
-            game.enemies[kk].power -= -kp
+        if enemy.power < 0:
+            enemy.power -= -kp
         else:
-            game.enemies[kk].power -= kp
-        kpow = game.enemies[kk].power
-        w = game.enemies[kk].location
+            enemy.power -= kp
+        kpow = enemy.power
+        w = enemy.location
         if hit > 0.005:
             if not damaged(DSRSENS):
                 boom(w)
@@ -2154,8 +2153,7 @@ def hittem(hits: list[float]) -> None:
             if kpow > 0 and rnd.withprob(0.9) and kpow <= rnd.real(0.4, 0.8) * kpini:
                 prout(_('***Mr. Spock-  "Captain, the vessel at Sector %s') % w)
                 prout(_('   has just lost its firepower."'))
-                game.enemies[kk].power = -kpow
-        kk += 1
+                enemy.power = -kpow
     return
 
 
