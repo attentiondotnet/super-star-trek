@@ -2450,7 +2450,7 @@ def capture():
     # 	Cruddy, just takes one at random.  Should ask the captain.
     # 	Nah, just select the weakest one since it is most likely to
     # 	surrender (Tom Almy mod)
-    klingons = [e for e in game.enemies if e.type == "K"]
+    klingons = [e for e in game.enemies if e.type in ("K", "C", "S")]
     weakest = sorted(klingons, key=lambda e: e.power)[0]
     game.optime = 0.05  # This action will take some time
     game.ididit = True  #  So any others can strike back
