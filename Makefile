@@ -34,6 +34,9 @@ dist: sst-$(VERS).tar.gz
 check: pylint
 	@cd tests >/dev/null; $(MAKE) --quiet
 
+spellcheck:
+	@spellcheck doc/local.dic doc/sst.xml doc/sst-doc.xml doc/HACKING
+
 reflow:
 	@black sst
 

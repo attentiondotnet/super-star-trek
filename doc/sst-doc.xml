@@ -50,6 +50,7 @@ others.</para>
 </bookinfo>
 
 
+<!-- spellcheck: off -->
 <dedication>
 <literallayout format='linespecific' class='monospaced'>
                 SSSSS   U   U   PPPPP   EEEEE   RRRRR
@@ -103,6 +104,7 @@ others.</para>
 			     Eric S. Raymond
 </literallayout>
 </dedication>
+<!-- spellcheck: on -->
 
 <chapter><title>Introduction</title>
 <para>The Organian Peace Treaty has collapsed, and the Federation is at war
@@ -127,7 +129,7 @@ look at the entire quadrant in a single display.</para>
 <para>Enemies recharge during your absence.  If you leave a quadrant
 containing a weakened enemy, when you return to that quadrant he will
 be strong again.  Also, each time you enter a quadrant, the positions
-of everthing in the quadrant (except your ship) are randomized, to
+of everything in the quadrant (except your ship) are randomized, to
 save you the trouble of trying to remember where everything in the
 quadrant is.  Notice that this refers only to the positions of things
 in the quadrant&mdash;the numbers of each kind of thing are not changed
@@ -189,10 +191,10 @@ than than can in flight.</para>
 contains (surprise) stars.  Mostly, stars are a nuisance and just get
 in your way.  You can trigger a star into going nova by shooting one
 of your photon torpedoes at it.  When a star novas, it does a lot of
-dammage to anything immediately adjacent to it.  If another star is
+damage to anything immediately adjacent to it.  If another star is
 adjacent to a nova, it too will go nova.  Stars may also occasionally
 go supernova; a supernova in a quadrant destroys everything in the
-quadrant andmakes the quadrant permanently uninhabitable.  You may
+quadrant and makes the quadrant permanently uninhabitable.  You may
 <quote>jump over</quote> a quadrant containing a supernova when you
 move, but you should not stop there.</para>
 
@@ -220,7 +222,7 @@ written at a moderate level&mdash;no attempt has been made fully to
 describe everything about the game, but there is quite a bit more
 here than you need to get started.  If you are new to the game, just
 get a rough idea of the kinds of commands available, and start
-playing.  After a game or two you will have learned everthing
+playing.  After a game or two you will have learned everything
 important, and the detailed command descriptions which follow will be
 a lot more meaningful to you.</para>
 
@@ -241,7 +243,7 @@ and start a new game.</para>
 command-line arguments that will be treated as answers.  Any token
 may be abbreviated to a unique prefix.</para>
 
-<para>The first question concerns whether you want a regullar,
+<para>The first question concerns whether you want a regular,
 tournament, or saved game.  For discussion, see the <link
 linkend="freeze">description of the freeze command</link>.</para>
 
@@ -292,7 +294,7 @@ Here is a mapping of years to features:</para>
 </varlistentry>
 <varlistentry>
 <term>2004</term>
-<listitem><para>Upgraded shields for bases, and chance of time-waeping through a black hole.</para></listitem>
+<listitem><para>Upgraded shields for bases, and chance of time-warping through a black hole.</para></listitem>
 </varlistentry>
 <varlistentry>
 <term>2005</term>
@@ -425,6 +427,7 @@ lose a game or two.</para>
 
 <sect1><title>Short-Range Scan</title>
 
+<!-- spellcheck: off -->
 <literallayout>
 Mnemonic:  SRSCAN
 Shortest abbreviation:  S
@@ -432,6 +435,7 @@ Full commands:  SRSCAN
                 SRSCAN NO
                 SRSCAN CHART
 </literallayout>
+<!-- spellcheck: on -->
 
 <!-- This is new in SST 2K -->
 <para>If you are using the screen-oriented interface, this command is
@@ -504,10 +508,8 @@ the contents of adjacent sectors.</para>
 <!--
 <sect1><title>Visual Scan</title>
 
-<literallayout>
 Mnemonic:  VISUAL
 Shortest abbreviation: V
-</literallayout>
 
 <para>A visual scan is made in a particular direction of three sectors
 in the general direction specified.  This takes time, and Klingons can
@@ -725,7 +727,7 @@ scans, and information in other quadrants may be obsolete.</para>
 interpreted exactly as they are on a long-range scan. A period (.) in
 place of a digit means you do not know that information yet.  For
 example, ... means you know nothing about the quadrant, while .1.
-menas you know it contains a base, but an unknown number of Klingons
+means you know it contains a base, but an unknown number of Klingons
 and stars.</para>
 
 <para>Looking at the star chart is a free operation.  It costs neither time
@@ -823,8 +825,8 @@ the current quadrant, the shortest command would be</para>
 <para>and it will be done.  In automatic mode, either two or four numbers
 must be supplied.</para>
 
-<para> If your game is in "fancy" mode, there ia a way to input
-coordinates that avoids any need to remember thet the Y coordinate
+<para> If your game is in "fancy" mode, there is a way to input
+coordinates that avoids any need to remember that the Y coordinate
 comes first.  Y values may be given as lowercase letters starting with
 a = 1. So for example:</para>
 
@@ -834,7 +836,7 @@ a = 1. So for example:</para>
 	f2 = 6 - 2
 </screen>
 
-<para>The previous move xommand could be expressed as</para>
+<para>The previous move command could be expressed as</para>
 
 <screen>
 	m a c7 e8
@@ -861,11 +863,13 @@ retaliate.</para>
 </sect1>
 <sect1><title>Warp Factor</title>
 
+<!-- spellcheck: off -->
 <literallayout>
 Mnemonic:  WARP
 Shortest abbreviation:  W
 Full command:  WARP &lt;number&gt;
 </literallayout>
+<!-- spellcheck: on -->
 
 <para>Your warp factor controls the speed of your starship.  The larger the
 warp factor, the faster you go and the more energy you use.</para>
@@ -877,19 +881,21 @@ warp engines; this damage is larger at higher warp factors and also
 depends on how far you go at that warp factor.</para>
 
 <para>At exactly warp 10 there is some probability of entering a
-so-called <quote>time warp</quote> and being thrown foward or backward
+so-called <quote>time warp</quote> and being thrown forward or backward
 in time.  The farther you go at warp 10, the greater is the
 probability of entering the time warp.</para>
 
 </sect1>
 <sect1><title>Impulse Engines</title>
 
+<!-- spellcheck: off -->
 <literallayout>
 Mnemonic:  IMPULSE
 Shortest abbreviation:  I
 Full command:  IMPULSE MANUAL &lt;displacement&gt;
                IMPULSE AUTOMATIC &lt;destination&gt;
 </literallayout>
+<!-- spellcheck: on -->
 
 <para>The impulse engines give you a way to move when your warp engines are
 damaged.  They move you at a speed of 0.95 sectors per stardate,
@@ -905,6 +911,7 @@ extra to move with the shields up.</para>
 </sect1>
 <sect1><title>Deflector Shields</title>
 
+<!-- spellcheck: off -->
 <literallayout>
 Mnemonic:  SHIELDS
 Shortest abbreviation:  SH
@@ -912,6 +919,7 @@ Full commands:  SHIELDS UP
                 SHIELDS DOWN
                 SHIELDS TRANSFER &lt;amount of energy to transfer&gt;
 </literallayout>
+<!-- spellcheck: on -->
 
 <para>Your deflector shields are a defensive device to protect you from
 Klingon attacks (and nearby novas).  As the shields protect you, they
@@ -939,10 +947,10 @@ phasers while shields are up.  You may fire photon torpedoes, but they
 may be deflected considerably from their intended course as they pass
 through the shields (depending on shield strength).</para>
 
-<para>You may transfer energy beteen the ship's energy (given as
+<para>You may transfer energy between the ship's energy (given as
 <quote>Energy</quote> in the status) and the shields.  The word
 <quote>TRANSFER</quote> may be abbreviated <quote>T</quote>.  The
-ammount of energy to transfer is the number of units of energy you
+amount of energy to transfer is the number of units of energy you
 wish to take from the ship's energy and put into the shields.  If you
 specify an negative number, energy is drained from the shields to the
 ship.  Transfering energy constitutes a turn.  If you transfer energy
@@ -955,6 +963,7 @@ are up) and have essentially the same effect as phaser hits.</para>
 </sect1>
 <sect1><title>Phasers</title>
 
+<!-- spellcheck: off -->
 <literallayout>
 Mnemonic:  PHASERS
 Shortest abbreviation:  P
@@ -962,6 +971,7 @@ Full commands:  PHASERS AUTOMATIC &lt;AMOUNT TO FIRE&gt; &lt;NO&gt;
                 PHASERS &lt;AMOUNT TO FIRE&gt; &lt;NO&gt;
                 PHASERS MANUAL &lt;NO&gt; &lt;AMOUNT 1&gt; &lt;AMOUNT 2&gt;...&lt;AMOUNT N&gt; 
 </literallayout>
+<!-- spellcheck: on -->
 
 <para>Phasers are energy weapons. As you fire phasers at Klingons, you
 specify an <quote>amount to fire</quote> which is drawn from your
@@ -993,7 +1003,7 @@ probability of overheat increases with the amount fired.</para>
 divide up your &lt;amount to fire&gt; among the Klingons present.  If
 phaser firing is manual, you specify how much energy to fire at each
 Klingon present (nearest first), rather than just specifying a total
-amount.  You can abreviate <quote>MANUAL</quote> and
+amount.  You can abbreviate <quote>MANUAL</quote> and
 <quote>AUTOMATIC</quote> to one or more letters; if you mention
 neither, automatic fire is usually assumed.</para>
 
@@ -1024,12 +1034,14 @@ stars.</para>
 </sect1>
 <sect1><title>Cloak</title>
 
+<!-- spellcheck: off -->
 <literallayout>
   Mnemonic:  CLOAK
   Shortest abbreviation:  CLOAK
   Full commands:  CLOAK ON
                   CLOAK OFF
 </literallayout>
+<!-- spellcheck: on -->
 
 <para>The cloaking device prevents your ship from being seen by any enemy
 vessels.  When the cloaking device is in use, your subspace radio will
@@ -1047,11 +1059,13 @@ will hurt your final score.</para>
 </sect1>
 <sect1><title>Capture</title>
 
+<!-- spellcheck: off -->
 <literallayout>
 Mnemonic:  CAPTURE
 Shortest abbreviation:  CAPTURE
 Full commands:  CAPTURE
 </literallayout>
+<!-- spellcheck: on -->
 
 <para>Ask a Klingon To surrender.</para>
 
@@ -1101,10 +1115,12 @@ play a frozen game.</para>
 </sect1>
 <sect1><title>Computer</title>
 
+<!-- spellcheck: off -->
 <literallayout>
 Mnemonic:  COMPUTER
 Shortest abbreviation: CO
 </literallayout>
+<!-- spellcheck: on -->
 
 <para>This command allows using the ship's computer (if functional) to
 calculate travel times and energy usage.</para>
@@ -1112,11 +1128,13 @@ calculate travel times and energy usage.</para>
 </sect1>
 <sect1><title>Photon Torpedoes</title>
 
+<!-- spellcheck: off -->
 <literallayout>
 Mnemonic:  TORPEDO
 Shortest abbreviation:  TO
 Full commands:  TORPEDO &lt;NUMBER&gt; &lt;TARG1&gt; &lt;TARG2&gt; &lt;TARG3&gt;
 </literallayout>
+<!-- spellcheck: on -->
 
 <para>Photon torpedoes are projectile weapons&mdash;you either hit what you aim
 at, or you don't.  There are no <quote>partial hits</quote>.</para>
@@ -1146,42 +1164,52 @@ adjacent quadrants.</para>
 specified, all torpedoes are fired at that sector.  For example, to
 fire two torpedoes at sector 3 - 4, you type</para>
 
+<!-- spellcheck: off -->
 <screen>
      PHO 2 3 4           (or)           PHO 2 3 4 3 4
 </screen>
+<!-- spellcheck: on -->
 
 <para>To fire torpedoes at, consecutively, sectors 2 - 6, 1 - 10, and 4 -
 7, type</para>
 
+<!-- spellcheck: off -->
 <screen>
      PHO 3 2 6 1 10 4 7
 </screen>
+<!-- spellcheck: on -->
 
 <para>There is no restriction to fire directly at a sector.  For example,
 you can enter</para>
 
+<!-- spellcheck: off -->
 <screen>
        PHO 1 3 2.5
 </screen>
+<!-- spellcheck: on -->
 
 <para>to aim between two sectors.  However, sector numbers must be 1 to 10
 inclusive.</para>
 
 <para>In fancy mode, you can write "PHO 3 2 6 1 10 4 7" as</para>
 
+<!-- spellcheck: off -->
 <screen>
      pho 3 b6 a10 d7
 </screen>
+<!-- spellcheck: on -->
 
 <para>Fractional Y coordinates are not supported.</para>
 
 </sect1>
 <sect1><title>Dock at Starbase</title>
 
+<!-- spellcheck: off -->
 <literallayout>
 Mnemonic:  DOCK
 Shortest abbreviation:  D
 </literallayout>
+<!-- spellcheck: on -->
 
 <para>You may dock your starship whenever you are in one of the eight
 sector positions immediately adjacent to a starbase.  When you dock,
@@ -1207,11 +1235,13 @@ star chart if your ask for it while docked and your own radio is dead.</para>
 </sect1>
 <sect1><title>Rest</title>
 
+<!-- spellcheck: off -->
 <literallayout>
 Mnemonic:  REST
 Shortest abbreviation:  R
 Full command:  REST &lt;NUMBER-OF-STARDATES&gt;
 </literallayout>
+<!-- spellcheck: on -->
 
 <para>This command simply allows the specified number of stardates to go
 by.  This is useful if you have suffered damages and wish to wait
@@ -1223,10 +1253,12 @@ Klingons or Romulans.</para>
 </sect1>
 <sect1><title>Call Starbase for Help</title>
 
+<!-- spellcheck: off -->
 <literallayout>
 Mnemonic:  MAYDAY
 (No abbreviation)
 </literallayout>
+<!-- spellcheck: on -->
 
 <para>[Originally, this command was called <quote>HELP</quote>, but
 these days that might be misconstrued as an attempt to browse built-in
@@ -1256,10 +1288,12 @@ just over 3 quadrants.</para>
 </sect1>
 <sect1><title>Abandon Ship</title>
 
+<!-- spellcheck: off -->
 <literallayout>
 Mnemonic:  ABANDON
 (no abbreviation)
 </literallayout>
+<!-- spellcheck: on -->
 
 <para>You may abandon the Enterprise if necessary.  If there is still a
 starbase in the galaxy, you will be sent there and put in charge of a
@@ -1270,10 +1304,12 @@ weaker ship, the Faerie Queene.</para>
 </sect1>
 <sect1><title>Self-Destruct</title>
 
+<!-- spellcheck: off -->
 <literallayout>
 Mnemonic:  DESTRUCT
 (no abbreviation)
 </literallayout>
+<!-- spellcheck: on -->
 
 <para>You may self-destruct, thus killing yourself and ending the game.  If
 there are nearby Klingons, you may take a few of them with you (the
@@ -1286,10 +1322,12 @@ at the beginning of the game.</para>
 </sect1>
 <sect1><title>Quit Game</title>
 
+<!-- spellcheck: off -->
 <literallayout>
 Mnemonic:  QUIT
 (no abbreviation)
 </literallayout>
+<!-- spellcheck: on -->
 
 <para>Immediately cancel the current game; no conclusion is reached.  You
 will be given an opportunity to start a new game or to leave the Star
@@ -1298,10 +1336,12 @@ Trek program.</para>
 </sect1>
 <sect1><title>Sensor-Scan</title>
 
+<!-- spellcheck: off -->
 <literallayout>
 Mnemonic:  SENSORS
 Shortest abbreviation:  SE
 </literallayout>
+<!-- spellcheck: on -->
 
 <para>Utilizing the short-range sensors, science officer Spock gives you a
 readout on any planet in your quadrant.  Planets come in three
@@ -1312,10 +1352,12 @@ crystals.  Sensor scans are free.</para>
 </sect1>
 <sect1><title>Enter Standard Orbit</title>
 
+<!-- spellcheck: off -->
 <literallayout>
 Mnemonic:  ORBIT
 Shortest abbreviation:  O
 </literallayout>
+<!-- spellcheck: on -->
 
 <para>To land on a planet you must first be in standard orbit.  You achieve
 this in a manner similar to docking at starbase.  Moving to one of
@@ -1328,10 +1370,12 @@ will attack.</para>
 </sect1>
 <sect1><title>Transporter Travel</title>
 
+<!-- spellcheck: off -->
 <literallayout>
 Mnemonic:  TRANSPORT
 Shortest abbreviation:  T
 </literallayout>
+<!-- spellcheck: on -->
 
 <para>The transporter is a device which can convert any physical object
 into energy, beam the energy through space, and reconstruct the
@@ -1354,10 +1398,12 @@ not constitute a <quote>turn</quote>.</para>
 </sect1>
 <sect1><title>Shuttle Craft</title>
 
+<!-- spellcheck: off -->
 <literallayout>
 Mnemonic:  SHUTTLE
 Shortest abbreviation:  SHU
 </literallayout>
+<!-- spellcheck: on -->
 
 <para>An alternate way to travel to and from planets.  Because of limited
 range, you must be in standard orbit to use the shuttle craft, named
@@ -1377,10 +1423,12 @@ and then transport back, leaving the shuttle craft on the planet.</para>
 </sect1>
 <sect1><title>Mine Dilithium Crystals</title>
 
+<!-- spellcheck: off -->
 <literallayout>  
 Mnemonic:  MINE
 Shortest abbreviation:  MI
 </literallayout>
+<!-- spellcheck: on -->
 
 <para>Once you and your mining party are on the surface of a planet which
 has dilithium crystals, this command will dig them for you.</para>
@@ -1399,10 +1447,12 @@ starbase.</para>
 </sect1>
 <sect1><title>Load Dilithium Crystals</title>
 
+<!-- spellcheck: off -->
 <literallayout>  
 Mnemonic:  CRYSTALS
 Shortest abbreviation:  CR
 </literallayout>
+<!-- spellcheck: on -->
 
 <para>This is a very powerful command which should be used with caution.
 Once you have dilithium crystals aboard ship, this command will
@@ -1423,10 +1473,12 @@ considerable risk, Starfleet Regulations allow its use only during
 </sect1>
 <sect1><title>Planet Report</title>
 
+<!-- spellcheck: off -->
 <literallayout>  
 Mnemonic:  PLANETS
 Shortest abbreviation:  PL
 </literallayout>
+<!-- spellcheck: on -->
 
 <para>Mr. Spock presents you a list of the available information on
 planets in the galaxy which are potential dilithium sources.  Since
@@ -1436,16 +1488,18 @@ this information is with the <quote>SENSORS</quote> command.</para>
 </sect1>
 <sect1 id="freeze"><title>Freeze</title>
 
+<!-- spellcheck: off -->
 <literallayout> 
 Mnemonic:  FREEZE
 (no abbreviation)
 Full command:  FREEZE &lt;FILE NAME&gt;
 </literallayout>
+<!-- spellcheck: on -->
 
 <para>The purpose of the FREEZE command is to allow a player to save the
 current state of the game, so that it can be finished later.  A
 plaque may not be generated from a frozen game. A file with the
-specified &lt;file name&gt; and type '.TRK' is created (if necessary) in
+specified &lt;file name&gt; and type '.trk' is created (if necessary) in
 the current directory, and all pertinent information about the game
 is written to that file. The game may be continued as usual or be
 terminated at the user's option.</para>
@@ -1487,6 +1541,7 @@ screen.</para>
 from the &lt;STATUS&gt; command.  &lt;ITEM&gt; specifies which
 information as follows:</para>
 
+<!-- spellcheck: off -->
 <informaltable> 
 <tgroup cols='3'>
 <thead>
@@ -1511,14 +1566,17 @@ information as follows:</para>
 </tbody>
 </tgroup>
 </informaltable>
+<!-- spellcheck: on -->
 
 </sect1>
 <sect1><title>Experimental Death Ray</title>
 
+<!-- spellcheck: off -->
 <literallayout>
 Mnemonic:  DEATHRAY
 (No abbreviation)
 </literallayout>
+<!-- spellcheck: on -->
 
 <para>This command should be used only in those desperate cases where
 you have absolutely no alternative.  The death ray uses energy to
@@ -1547,12 +1605,14 @@ The death ray cannot be repaired in flight.</para>
 </sect1>
 <sect1><title>Launch Deep Space Probe</title>
 
+<!-- spellcheck: off -->
 <literallayout>
 Mnemonic:  PROBE
 Shortest abbreviation:  PR
 Full command:  PROBE &lt;ARMED&gt; MANUAL &lt;displacement&gt;
                PROBE &lt;ARMED&gt; AUTOMATIC &lt;destination&gt;
 </literallayout>
+<!-- spellcheck: on -->
 
 <para>The Enterprise carries a limited number of Long Range Probes. These
 fly to the end of the galaxy and report back a count of the number of
@@ -1581,10 +1641,12 @@ the sector in the current quadrant!</para>
 </sect1>
 <sect1><title>Emergency Exit</title>
 
+<!-- spellcheck: off -->
 <literallayout>
 Mnemonic:  EMEXIT
 Shortest abbreviation:  E
 </literallayout>
+<!-- spellcheck: on -->
 
 <para>This command provides a quick way to exit from the game when you
 observe a Klingon battle cruiser approaching your terminal.  Its
@@ -1597,10 +1659,12 @@ maneuver.</para>
 </sect1>
 <sect1><title>Ask for Help</title>
 
+<!-- spellcheck: off -->
 <literallayout>
 Mnemonic:  HELP
 Full command:  HELP &lt;command&gt;
 </literallayout>
+<!-- spellcheck: on -->
 
 <para>This command reads the appropriate section from the SST.DOC file,
 providing the file is in the current directory.</para>
@@ -1608,10 +1672,12 @@ providing the file is in the current directory.</para>
 </sect1>
 <sect1><title>Curses switch</title>
 
+<!-- spellcheck: off -->
 <literallayout>
 Mnemonic:  CURSES
 Full command:  CURSES
 </literallayout>
+<!-- spellcheck: on -->
 
 <para>Switch from tty to curses interface. Mainly useful for
 debugging, when continuing a replayed game.</para>
@@ -1619,12 +1685,14 @@ debugging, when continuing a replayed game.</para>
 </sect1>
 <sect1><title>Option setting</title>
 
+<!-- spellcheck: off -->
 <literallayout>
 Mnemonic:  OP
 Full command:  OPTIONS
                OPTIONS SET
 	       OPTIONS CLEAR
 </literallayout>
+<!-- spellcheck: on -->
 
 <para>Set or clear feature flags. With no argument, list feature flags. The verbs SET and CLEAR
 are available to set or clear a list of feature flags following on the line.  Mainly useful
@@ -1745,6 +1813,7 @@ orientation</quote>.</para>
 </chapter>
 <chapter><title>Handy Reference Page</title>
 
+<!-- spellcheck: off -->
 <literallayout format='linespecific' class='monospaced'>
  ABBREV    FULL COMMAND                           DEVICE USED
  ------    ------------                           -----------
@@ -1812,6 +1881,7 @@ Warp drive requires (distance)*(warp factor cubed) units of energy
 Impulse engines require 20 units to warm up, plus 100 units per
      quadrant.  Speed is just under one sector per stardate.
 </literallayout>
+<!-- spellcheck: on -->
 
 </chapter>
 <chapter><title>Game History and Modifications</title>
@@ -2049,11 +2119,7 @@ descendent of UT Super Star Trek &mdash; even though it had been translated
 to C, he was able to recognize names and techniques from the FORTRAN
 version he co-wrote.</para>
 
-<para>This game became an open-source project; see the <ulink
-url='http://developer.berlios.de/projects/sst/'>project
-site</ulink>.</para>
-
-<para>After I launched the Berlios project, Stas Sergeev contacted me.
+<para>After I launched the project, Stas Sergeev contacted me.
 We worked together to merge in his changes.</para>
 
 <para>Modifications I've made:</para>
@@ -2202,7 +2268,7 @@ feature sets by year.</para>
 <listitem><para>1971 &mdash; Mike Mayfield's original BASIC Star
 Trek.</para></listitem>
 
-<listitem><para>5 April 1973 &mdash; Grady Hicks's BASIC version fot
+<listitem><para>5 April 1973 &mdash; Grady Hicks's BASIC version for
 the Taurus.</para></listitem>
 
 <listitem><para>Summer 1973 &mdash; Dave Matuszek, Paul Reynolds, and

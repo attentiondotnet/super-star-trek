@@ -142,7 +142,7 @@ is alive.
 
 10. Planets are auto-scanned when you enter the quadrant.
 
-11. Mining or using crystals in presense of enemy now yields an attack.
+11. Mining or using crystals in presence of enemy now yields an attack.
 There are other minor adjustments to what yields an attack
 and what does not.
 
@@ -258,7 +258,7 @@ a bit over 8100 lines to a bit over 6500 lines.  If the code is still
 shorter than that when you read this, it's because this file contains
 most of what used to be a huge header comment.  
 
-SST is not a data-structure- intensive program, so it compresses less
+SST is not a data-structure-intensive program, so it compresses less
 under translation to Python than the 50% drop in LOC I've found to be
 more typical.  The gain in readability, though impossible to quantify,
 is much greater than the drop in line count would suggest.
@@ -280,7 +280,7 @@ FORTRAN all the vector representation was done with parallel arrays;
 in C, I introduced a struct; in Python, the class has a complete
 repertoire of vector-algebra operations.
 
-There's one weird archeological detail about the nav code that
+There's one weird archaeological detail about the nav code that
 deserves a remark.  This program originally required input in terms of
 a (clock) direction and distance -- essentially, directions were real
 numbers modulo 12 with zero being north.  Somewhere in history, it was
@@ -302,7 +302,7 @@ clockface-to-radian conversions.  For this reason, and others, the
 trig code is still a bit wacky and obscure.  Modify with caution
 and test thoroughly.
 
-Adding or remobing random() calls is very likely to break lots of
+Adding or removing random() calls is very likely to break lots of
 regression tests. If you have to add new one, wrap them in a
 save/restore of the LCG state; there's an example of this around
 the setup for the Space Thingy.
