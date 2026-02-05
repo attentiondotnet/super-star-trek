@@ -2484,7 +2484,7 @@ def capture():
     if x < rnd.real(100):
         # guess what, he surrendered!!!
         prout(_("Klingon captain at %s surrenders.") % weakest.location)
-        i = rnd.real(200)
+        i = rnd.int(200)
         if i > 0:
             prout(
                 _("%d Klingons commit suicide rather than be taken captive.")
