@@ -4451,6 +4451,7 @@ def dock(verbose: bool) -> None:
 
 def cartesian(loc1: Coord | None = None, loc2: Coord | None = None) -> Coord:
     if loc1 is None:
+        assert game.quadrant is not None and game.sector is not None
         return game.quadrant * QUADSIZE + game.sector
     elif loc2 is None:
         return game.quadrant * QUADSIZE + loc1
