@@ -19,21 +19,10 @@ from __future__ import annotations
 # pylint: disable=line-too-long,superfluous-parens,too-many-lines,invalid-name,missing-function-docstring,missing-class-docstring,multiple-statements,too-many-branches,too-many-statements,too-many-locals,too-many-nested-blocks,too-many-return-statements,too-many-instance-attributes,global-statement,no-else-break,no-else-return,no-else-continue,too-few-public-methods,too-many-boolean-expressions,consider-using-f-string,consider-using-enumerate,consider-using-with,unspecified-encoding,consider-using-generator
 
 # pylint: disable=multiple-imports
-import os, sys, math, curses, time, pickle, copy, gettext, getpass
+import io, os, sys, math, curses, time, pickle, copy, gettext, getpass
 import getopt, socket
 import codecs
 from typing import Literal, TypeAlias
-
-Number: TypeAlias = float
-CoordValue: TypeAlias = float
-Condition: TypeAlias = Literal["green", "yellow", "red", "docked", "dead"]
-EnemyType: TypeAlias = Literal["K", "C", "S", "R", "T", "?"]
-PlanetClass: TypeAlias = Literal["M", "N", "O", "destroyed"]
-PlanetCrystals: TypeAlias = Literal["mined", "present", "absent"]
-PlanetKnown: TypeAlias = Literal["unknown", "known", "shuttle_down"]
-QuadrantStatus: TypeAlias = Literal["secure", "distressed", "enslaved"]
-ScanTokenType: TypeAlias = Literal["IHEOL", "IHREAL", "IHALPHA"]
-CraftState: TypeAlias = Literal["onship", "offship", "removed"]
 
 # This import only works on Unixes.  The intention is to enable
 # Ctrl-P, Ctrl-N, and friends in Cmd.
@@ -43,9 +32,9 @@ try:
 except ImportError:  # pragma: no cover
     pass
 
-version = "2.8"
+version: str = "2.8"
 
-docpath = (".", "doc/", "/usr/share/doc/sst/")
+docpath: tuple[str, str, str] = (".", "doc/", "/usr/share/doc/sst/")
 
 
 def _(st):
@@ -116,41 +105,41 @@ class randomizer:
         game.lcg_x = n
 
 
-GALSIZE = 8  # Galaxy size in quadrants
-NINHAB = GALSIZE * GALSIZE // 2  # Number of inhabited worlds
-MAXUNINHAB = 10  # Maximum uninhabited worlds
-QUADSIZE = 10  # Quadrant size in sectors
-BASEMIN = 2  # Minimum starbases
-BASEMAX = GALSIZE * GALSIZE // 12  # Maximum starbases
-MAXKLGAME = 127  # Maximum Klingons per game
-MAXKLQUAD = 9  # Maximum Klingons per quadrant
-FULLCREW = 428  # Crew size. BSD Trek was 387, that's wrong
-FOREVER = 1e30  # Time for the indefinite future
-MAXBURST = 3  # Max # of torps you can launch in one turn
-MINCMDR = 10  # Minimum number of Klingon commanders
-DOCKFAC = 0.25  # Repair faster when docked
-PHASEFAC = 2.0  # Phaser attenuation factor
+GALSIZE: int = 8  # Galaxy size in quadrants
+NINHAB: int = GALSIZE * GALSIZE // 2  # Number of inhabited worlds
+MAXUNINHAB: int = 10  # Maximum uninhabited worlds
+QUADSIZE: int = 10  # Quadrant size in sectors
+BASEMIN: int = 2  # Minimum starbases
+BASEMAX: int = GALSIZE * GALSIZE // 12  # Maximum starbases
+MAXKLGAME: int = 127  # Maximum Klingons per game
+MAXKLQUAD: int = 9  # Maximum Klingons per quadrant
+FULLCREW: int = 428  # Crew size. BSD Trek was 387, that's wrong
+FOREVER: float = 1e30  # Time for the indefinite future
+MAXBURST: int = 3  # Max # of torps you can launch in one turn
+MINCMDR: int = 10  # Minimum number of Klingon commanders
+DOCKFAC: float = 0.25  # Repair faster when docked
+PHASEFAC: float = 2.0  # Phaser attenuation factor
 
-ALGERON = 2311  # Date of the Treaty of Algeron
+ALGERON: int = 2311  # Date of the Treaty of Algeron
 
 
-DEFAULT = -1
-BLACK = 0
-BLUE = 1
-GREEN = 2
-CYAN = 3
-RED = 4
-MAGENTA = 5
-BROWN = 6
-LIGHTGRAY = 7
-DARKGRAY = 8
-LIGHTBLUE = 9
-LIGHTGREEN = 10
-LIGHTCYAN = 11
-LIGHTRED = 12
-LIGHTMAGENTA = 13
-YELLOW = 14
-WHITE = 15
+DEFAULT: int = -1
+BLACK: int = 0
+BLUE: int = 1
+GREEN: int = 2
+CYAN: int = 3
+RED: int = 4
+MAGENTA: int = 5
+BROWN: int = 6
+LIGHTGRAY: int = 7
+DARKGRAY: int = 8
+LIGHTBLUE: int = 9
+LIGHTGREEN: int = 10
+LIGHTCYAN: int = 11
+LIGHTRED: int = 12
+LIGHTMAGENTA: int = 13
+YELLOW: int = 14
+WHITE: int = 15
 
 
 class TrekError(Exception):
@@ -273,6 +262,25 @@ class Coord:
     __repr__ = __str__
 
 
+Number: TypeAlias = float
+CoordValue: TypeAlias = float
+Condition: TypeAlias = Literal["green", "yellow", "red", "docked", "dead"]
+EnemyType: TypeAlias = Literal["K", "C", "S", "R", "T", "?"]
+PlanetClass: TypeAlias = Literal["M", "N", "O", "destroyed"]
+PlanetCrystals: TypeAlias = Literal["mined", "present", "absent"]
+PlanetKnown: TypeAlias = Literal["unknown", "known", "shuttle_down"]
+QuadrantStatus: TypeAlias = Literal["secure", "distressed", "enslaved"]
+ScanTokenType: TypeAlias = Literal["IHEOL", "IHREAL", "IHALPHA"]
+CraftState: TypeAlias = Literal["onship", "offship", "removed"]
+EnemyMove: TypeAlias = tuple[bool, "Enemy", Coord | float, Coord]
+
+game: Gamestate
+thing: Thingy
+rnd: randomizer
+scanner: sstscanner
+logfp: io.TextIOBase | None
+
+
 class Thingy:
     "Do not anger the Space Thingy!"
 
@@ -384,30 +392,30 @@ class Event:
 
 
 # game options
-OPTION_ALL = 0xFFFFFFFF
-OPTION_TTY = 0x00000001  # old interface
-OPTION_CURSES = 0x00000002  # new interface
-OPTION_IOMODES = 0x00000003  # cover both interfaces
-OPTION_PLANETS = 0x00000004  # planets and mining (> 1974)
-OPTION_THOLIAN = 0x00000008  # Tholians and their webs (UT 1979 version)
-OPTION_SUPERCMDR = 0x00000010  # Supercommanders (UT 1979 version)
-OPTION_PROBE = 0x00000020  # deep-space probes (DECUS version, 1980)
-OPTION_MVBADDY = 0x00000040  # more enemies can move (Almy, 1979?)
-OPTION_RAMMING = 0x00000080  # enemies may ram Enterprise (Almy, 1979?)
-OPTION_ALMY = 0x00000100  # Almy's death ray upgrade (1997?)
-OPTION_AUTOPASS = 0x00000200  # Autogenerate password (Almy, 1997?)
-OPTION_BASE = 0x00000400  # bases have good shields (Stas, 2005)
-OPTION_BLKHOLE = 0x00000800  # black hole may timewarp you (Stas, 2005)
-OPTION_SHOWME = 0x00001000  # bracket Enterprise in chart (ESR, 2005)
-OPTION_WORLDS = 0x00002000  # logic for inhabited worlds (ESR, 2006)
-OPTION_AUTOSCAN = 0x00004000  # automatic LRSCAN before CHART (ESR, 2006)
-OPTION_COLOR = 0x00008000  # enable color display (ESR, 2010)
-OPTION_CAPTURE = 0x00010000  # Enable BSD-Trek capture (Almy, 2013).
-OPTION_CLOAK = 0x10020000  # Enable BSD-Trek capture (Almy, 2013).
-OPTION_DOTFILL = 0x01040000  # fix dotfill glitch in chart (ESR, 2019)
-OPTION_ALPHAMERIC = 0x00080000  # Alpha Y coordinates (ESR, 2023)
+OPTION_ALL: int = 0xFFFFFFFF
+OPTION_TTY: int = 0x00000001  # old interface
+OPTION_CURSES: int = 0x00000002  # new interface
+OPTION_IOMODES: int = 0x00000003  # cover both interfaces
+OPTION_PLANETS: int = 0x00000004  # planets and mining (> 1974)
+OPTION_THOLIAN: int = 0x00000008  # Tholians and their webs (UT 1979 version)
+OPTION_SUPERCMDR: int = 0x00000010  # Supercommanders (UT 1979 version)
+OPTION_PROBE: int = 0x00000020  # deep-space probes (DECUS version, 1980)
+OPTION_MVBADDY: int = 0x00000040  # more enemies can move (Almy, 1979?)
+OPTION_RAMMING: int = 0x00000080  # enemies may ram Enterprise (Almy, 1979?)
+OPTION_ALMY: int = 0x00000100  # Almy's death ray upgrade (1997?)
+OPTION_AUTOPASS: int = 0x00000200  # Autogenerate password (Almy, 1997?)
+OPTION_BASE: int = 0x00000400  # bases have good shields (Stas, 2005)
+OPTION_BLKHOLE: int = 0x00000800  # black hole may timewarp you (Stas, 2005)
+OPTION_SHOWME: int = 0x00001000  # bracket Enterprise in chart (ESR, 2005)
+OPTION_WORLDS: int = 0x00002000  # logic for inhabited worlds (ESR, 2006)
+OPTION_AUTOSCAN: int = 0x00004000  # automatic LRSCAN before CHART (ESR, 2006)
+OPTION_COLOR: int = 0x00008000  # enable color display (ESR, 2010)
+OPTION_CAPTURE: int = 0x00010000  # Enable BSD-Trek capture (Almy, 2013).
+OPTION_CLOAK: int = 0x10020000  # Enable BSD-Trek capture (Almy, 2013).
+OPTION_DOTFILL: int = 0x01040000  # fix dotfill glitch in chart (ESR, 2019)
+OPTION_ALPHAMERIC: int = 0x00080000  # Alpha Y coordinates (ESR, 2023)
 
-option_names = {
+option_names: dict[str, tuple[int, int]] = {
     "ALL": (OPTION_ALL, 0),
     "TTY": (OPTION_TTY, 0),
     "IOMODES": (OPTION_IOMODES, 0),
@@ -432,56 +440,56 @@ option_names = {
 }
 
 # Define devices
-DSRSENS = 0
-DLRSENS = 1
-DPHASER = 2
-DPHOTON = 3
-DLIFSUP = 4
-DWARPEN = 5
-DIMPULS = 6
-DSHIELD = 7
-DRADIO = 8
-DSHUTTL = 9
-DCOMPTR = 10
-DNAVSYS = 11
-DTRANSP = 12
-DSHCTRL = 13
-DDRAY = 14
-DDSP = 15
-DCLOAK = 16
-NDEVICES = 17  # Number of devices
+DSRSENS: int = 0
+DLRSENS: int = 1
+DPHASER: int = 2
+DPHOTON: int = 3
+DLIFSUP: int = 4
+DWARPEN: int = 5
+DIMPULS: int = 6
+DSHIELD: int = 7
+DRADIO: int = 8
+DSHUTTL: int = 9
+DCOMPTR: int = 10
+DNAVSYS: int = 11
+DTRANSP: int = 12
+DSHCTRL: int = 13
+DDRAY: int = 14
+DDSP: int = 15
+DCLOAK: int = 16
+NDEVICES: int = 17  # Number of devices
 
-SKILL_NONE = 0
-SKILL_NOVICE = 1
-SKILL_FAIR = 2
-SKILL_GOOD = 3
-SKILL_EXPERT = 4
-SKILL_EMERITUS = 5
+SKILL_NONE: int = 0
+SKILL_NOVICE: int = 1
+SKILL_FAIR: int = 2
+SKILL_GOOD: int = 3
+SKILL_EXPERT: int = 4
+SKILL_EMERITUS: int = 5
 
 
-def damaged(dev):
+def damaged(dev: int) -> bool:
     return game.damage[dev] != 0.0
 
 
-def communicating():
+def communicating() -> bool:
     return not damaged(DRADIO) or game.condition == "docked"
 
 
 # Define future events
-FSPY = 0  # Spy event happens always (no future[] entry)
+FSPY: int = 0  # Spy event happens always (no future[] entry)
 # can cause SC to tractor beam Enterprise
-FSNOVA = 1  # Supernova
-FTBEAM = 2  # Commander tractor beams Enterprise
-FSNAP = 3  # Snapshot for time warp
-FBATTAK = 4  # Commander attacks base
-FCDBAS = 5  # Commander destroys base
-FSCMOVE = 6  # Supercommander moves (might attack base)
-FSCDBAS = 7  # Supercommander destroys base
-FDSPROB = 8  # Move deep space probe
-FDISTR = 9  # Emit distress call from an inhabited world
-FENSLV = 10  # Inhabited word is enslaved
-FREPRO = 11  # Klingons build a ship in an enslaved system
-NEVENTS = 12
+FSNOVA: int = 1  # Supernova
+FTBEAM: int = 2  # Commander tractor beams Enterprise
+FSNAP: int = 3  # Snapshot for time warp
+FBATTAK: int = 4  # Commander attacks base
+FCDBAS: int = 5  # Commander destroys base
+FSCMOVE: int = 6  # Supercommander moves (might attack base)
+FSCDBAS: int = 7  # Supercommander destroys base
+FDSPROB: int = 8  # Move deep space probe
+FDISTR: int = 9  # Emit distress call from an inhabited world
+FENSLV: int = 10  # Inhabited word is enslaved
+FREPRO: int = 11  # Klingons build a ship in an enslaved system
+NEVENTS: int = 12
 
 
 # Abstract out the event handling -- underlying data structures will change
@@ -640,34 +648,34 @@ class Gamestate:
         return self.remkl()
 
 
-FWON = 0
-FDEPLETE = 1
-FLIFESUP = 2
-FNRG = 3
-FBATTLE = 4
-FNEG3 = 5
-FNOVA = 6
-FSNOVAED = 7
-FABANDN = 8
-FDILITHIUM = 9
-FMATERIALIZE = 10
-FPHASER = 11
-FLOST = 12
-FMINING = 13
-FDPLANET = 14
-FPNOVA = 15
-FSSC = 16
-FSTRACTOR = 17
-FDRAY = 18
-FTRIBBLE = 19
-FHOLE = 20
-FCREW = 21
-FCLOAK = 22
+FWON: int = 0
+FDEPLETE: int = 1
+FLIFESUP: int = 2
+FNRG: int = 3
+FBATTLE: int = 4
+FNEG3: int = 5
+FNOVA: int = 6
+FSNOVAED: int = 7
+FABANDN: int = 8
+FDILITHIUM: int = 9
+FMATERIALIZE: int = 10
+FPHASER: int = 11
+FLOST: int = 12
+FMINING: int = 13
+FDPLANET: int = 14
+FPNOVA: int = 15
+FSSC: int = 16
+FSTRACTOR: int = 17
+FDRAY: int = 18
+FTRIBBLE: int = 19
+FHOLE: int = 20
+FCREW: int = 21
+FCLOAK: int = 22
 
 # Code from ai.c begins here
 
 
-def welcoming(iq):
+def welcoming(iq: Coord) -> bool:
     "Would this quadrant welcome another Klingon?"
     return (
         iq.valid_quadrant()
@@ -676,7 +684,7 @@ def welcoming(iq):
     )
 
 
-def tryexit(enemy, look, irun):
+def tryexit(enemy: Enemy, look: Coord, irun: bool) -> list[EnemyMove]:
     "A bad guy attempts to bug out."
     iq = Coord()
     iq.i = game.quadrant.i + (look.i + (QUADSIZE - 1)) // QUADSIZE - 1
@@ -760,7 +768,7 @@ def tryexit(enemy, look, irun):
 # 5.  Motion is limited to skill level, except for SC hi-tailing it out.
 
 
-def movebaddy(enemy):
+def movebaddy(enemy: Enemy) -> list[EnemyMove]:
     "Tactical movement for the bad guys."
     goto = Coord()
     look = Coord()
@@ -903,7 +911,7 @@ def movebaddy(enemy):
     return [(False, enemy, old_dist, goto)]
 
 
-def moveklings():
+def moveklings() -> list[EnemyMove]:
     "Sequence Klingon tactical movement."
     if game.idebug:
         prout("== MOVCOM")  # pragma: no cover
@@ -929,7 +937,7 @@ def moveklings():
     return tacmoves
 
 
-def movescom(iq, avoid):
+def movescom(iq: Coord, avoid: bool) -> bool:
     "Supercommander movement helper."
     # Avoid quadrants with bases if we want to avoid Enterprise
     if not welcoming(iq) or (avoid and iq in game.state.baseq):
@@ -974,7 +982,7 @@ def movescom(iq, avoid):
     return True  # looks good!
 
 
-def supercommander():
+def supercommander() -> None:
     "Move the Super Commander."
     iq = Coord()
     sc = Coord()
@@ -1106,7 +1114,7 @@ def supercommander():
     return
 
 
-def movetholian():
+def movetholian() -> None:
     "Move the Tholian."
     if not game.tholian or game.justin:
         return
@@ -1256,7 +1264,7 @@ def cloak():
             game.isviolreported = True
 
 
-def doshield(shraise):
+def doshield(shraise: bool) -> None:
     "Change shield status."
     action = "NONE"
     game.ididit = False
@@ -1394,7 +1402,7 @@ def randdevice():
     return None  # pragma: no cover
 
 
-def collision(rammed, enemy):
+def collision(rammed: bool, enemy: Enemy) -> None:
     "Collision handling for ramming events."
     prouts(_("***RED ALERT!  RED ALERT!"))
     skip(1)
@@ -1438,7 +1446,13 @@ def collision(rammed, enemy):
         finish(FWON)
 
 
-def torpedo(origin, bearing, dispersion, number, nburst):
+def torpedo(
+    origin: Coord,
+    bearing: float,
+    dispersion: float,
+    number: int,
+    nburst: int,
+) -> float | None:
     "Let a photon torpedo fly"
     if not damaged(DSRSENS) or game.condition == "docked":
         setwnd(srscan_window)
@@ -1694,7 +1708,7 @@ def fry(hit):
         game.iscloaked = False
 
 
-def attack(torps_ok):
+def attack(torps_ok: bool) -> None:
     # bad guy attacks us
     # torps_ok == False forces use of phasers in an attack
     if game.iscloaked:
@@ -2100,7 +2114,7 @@ def checkshctrl(rpow):
     return True
 
 
-def hittem(hits):
+def hittem(hits: list[float]) -> None:
     "Register a phaser hit on Klingons and Romulans."
     w = Coord()
     skip(1)
@@ -2146,7 +2160,7 @@ def hittem(hits):
     return
 
 
-def phasers():
+def phasers() -> None:
     "Fire phasers at bad guys."
     hits = []
     kz = 0
@@ -3824,17 +3838,18 @@ def plaque():
 
 # Code from io.c begins here
 
-rows = linecount = 0  # for paging
-stdscr = None
-replayfp = None
-fullscreen_window = None
-srscan_window = None  # Short range scan
-report_window = None  # Report legends for status window
-status_window = None  # The status window itself
-lrscan_window = None  # Long range scan
-message_window = None  # Main window for scrolling text
-prompt_window = None  # Prompt window at bottom of display
-curwnd = None
+rows: int = 0  # for paging
+linecount: int = 0  # for paging
+stdscr: curses.window | None = None
+replayfp: io.TextIOBase | None = None
+fullscreen_window: curses.window | None = None
+srscan_window: curses.window | None = None  # Short range scan
+report_window: curses.window | None = None  # Report legends for status window
+status_window: curses.window | None = None  # The status window itself
+lrscan_window: curses.window | None = None  # Long range scan
+message_window: curses.window | None = None  # Main window for scrolling text
+prompt_window: curses.window | None = None  # Prompt window at bottom of display
+curwnd: curses.window | None = None
 
 
 def iostart():
@@ -4207,7 +4222,7 @@ def makechart():
         skip(1)
 
 
-NSYM = 14
+NSYM: int = 14
 
 
 def prstat(txt, data):
@@ -4226,7 +4241,7 @@ def prstat(txt, data):
 # Code from moving.c begins here
 
 
-def imove(icourse=None, noattack=False):
+def imove(icourse: course | None = None, noattack: bool = False) -> None:
     "Movement execution for warp, impulse, supernova, and tractor-beam events."
     w = Coord()
 
@@ -4391,7 +4406,7 @@ def imove(icourse=None, noattack=False):
     setwnd(message_window)
 
 
-def dock(verbose):
+def dock(verbose: bool) -> None:
     "Dock our ship at a starbase."
     scanner.chew()
     if game.condition == "docked" and verbose:
@@ -4435,7 +4450,7 @@ def dock(verbose):
         game.iseenit = True
 
 
-def cartesian(loc1=None, loc2=None):
+def cartesian(loc1: Coord | None = None, loc2: Coord | None = None) -> Coord:
     if loc1 is None:
         return game.quadrant * QUADSIZE + game.sector
     elif loc2 is None:
@@ -4444,7 +4459,7 @@ def cartesian(loc1=None, loc2=None):
         return loc1 * QUADSIZE + loc2
 
 
-def getcourse(isprobe):
+def getcourse(isprobe: bool) -> course:
     "Get a course and distance from the user."
     key = ""
     dquad = copy.copy(game.quadrant)
@@ -4603,14 +4618,14 @@ class course:
         self.location: Coord = self.origin
         self.nextlocation: Coord | None = None
 
-    def reset(self):
+    def reset(self) -> None:
         self.location = self.origin
         self.step: int = 0
 
-    def arrived(self):
+    def arrived(self) -> bool:
         return self.location.roundtogrid() == self.final
 
-    def nextstep(self):
+    def nextstep(self) -> bool:
         "Next step on course."
         self.step += 1
         self.nextlocation = self.location + self.increment
@@ -4618,20 +4633,20 @@ class course:
         self.location = self.nextlocation
         return samequad
 
-    def quadrant(self):
+    def quadrant(self) -> Coord:
         return self.location.quadrant()
 
-    def sector(self):
+    def sector(self) -> Coord:
         return self.location.sector()
 
-    def power(self, w):
+    def power(self, w: float) -> float:
         return self.distance * (w**3) * (game.shldup + 1)
 
-    def time(self, w):
+    def time(self, w: float) -> float:
         return 10.0 * self.distance / w**2
 
 
-def impulse():
+def impulse() -> None:
     "Move under impulse power."
     game.ididit = False
     if damaged(DIMPULS):
@@ -4683,7 +4698,7 @@ def impulse():
     return
 
 
-def warp(wcourse, involuntary):
+def warp(wcourse: course | None, involuntary: bool) -> None:
     "Move under warp drive."
     blooey = False
     twarp = False
@@ -4805,7 +4820,7 @@ def warp(wcourse, involuntary):
     return
 
 
-def setwarp():
+def setwarp() -> None:
     "Change the warp factor."
     while True:
         key = scanner.nexttok()
@@ -6366,7 +6381,7 @@ def thaw():
 #
 # Some planets marked Class G and P here will be displayed as class M
 # because of the way planets are generated. This is a known bug.
-systnames = (
+systnames: tuple[str, ...] = (
     # Federation Worlds
     _("Andoria (Fesoan)"),  # several episodes
     _("Tellar Prime (Miracht)"),  # TOS: "Journey to Babel"
@@ -6412,7 +6427,7 @@ systnames = (
     #    _("Iotia"),                # TOS: "A Piece of the Action"
 )
 
-device = (
+device: tuple[str, ...] = (
     _("S. R. Sensors"),
     _("L. R. Sensors"),
     _("Phasers"),
@@ -6970,7 +6985,7 @@ def setpassword():
 
 # Code from sst.c begins here
 
-commands = [
+commands: list[tuple[str, int]] = [
     ("SRSCAN", OPTION_TTY),
     ("STATUS", OPTION_TTY),
     ("REQUEST", OPTION_TTY),
