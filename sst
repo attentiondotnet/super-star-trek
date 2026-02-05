@@ -504,6 +504,7 @@ class Enemy:
         self.location: Coord = Coord()
         self.kdist: float | None = None
         self.kavgd: float | None = None
+        self.pending_remove: bool = False
         if loc:
             self.move(loc)
         self.power: float | None = power  # enemy energy level
@@ -684,7 +685,9 @@ def welcoming(iq: Coord) -> bool:
     )
 
 
-def tryexit(enemy: Enemy, look: Coord, irun: bool) -> list[EnemyMove]:
+def tryexit(
+    enemy: Enemy, look: Coord, irun: bool, defer_remove: bool = False
+) -> list[EnemyMove]:
     "A bad guy attempts to bug out."
     iq = Coord()
     iq.i = game.quadrant.i + (look.i + (QUADSIZE - 1)) // QUADSIZE - 1
@@ -706,7 +709,17 @@ def tryexit(enemy: Enemy, look: Coord, irun: bool) -> list[EnemyMove]:
             return []
     oldloc = copy.copy(enemy.location)
     # handle local matters related to escape
-    enemy.move(None)
+    if defer_remove:
+        if enemy.location.i is not None and enemy.location.j is not None:
+            if enemy.type == "T":
+                game.quad[enemy.location.i][enemy.location.j] = "#"
+            else:
+                game.quad[enemy.location.i][enemy.location.j] = "."
+        enemy.location = Coord()
+        enemy.kdist = enemy.kavgd = None
+        enemy.pending_remove = True
+    else:
+        enemy.move(None)
     game.klhere -= 1
     if game.condition != "docked":
         newcnd()
@@ -870,14 +883,14 @@ def movebaddy(enemy: Enemy) -> list[EnemyMove]:
             attempts += 1
             if look.i < 0 or look.i >= QUADSIZE:
                 if motion < 0:
-                    return tryexit(enemy, look, irun)
+                    return tryexit(enemy, look, irun, defer_remove=True)
                 if krawli == m.i or m.j == 0:
                     break
                 look.i = goto.i + krawli
                 krawli = -krawli
             elif look.j < 0 or look.j >= QUADSIZE:
                 if motion < 0:
-                    return tryexit(enemy, look, irun)
+                    return tryexit(enemy, look, irun, defer_remove=True)
                 if krawlj == m.j or m.i == 0:
                     break
                 look.j = goto.j + krawlj
@@ -932,6 +945,8 @@ def moveklings() -> list[EnemyMove]:
         for enemy in game.enemies:
             if enemy.type in ("K", "R"):
                 tacmoves += movebaddy(enemy)
+    if any(e.pending_remove for e in game.enemies):
+        game.enemies = [e for e in game.enemies if not e.pending_remove]
     return tacmoves
 
 
