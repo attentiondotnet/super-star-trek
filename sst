@@ -6873,12 +6873,14 @@ def newqad():
             if cmdr == game.quadrant:
                 e = game.enemies[game.klhere - 1]
                 game.quad[e.location.i][e.location.j] = "C"
+                e.type = "C"
                 e.power = rnd.real(950, 1350) + 50.0 * game.skill
                 break
         # If we need a super-commander, promote a Klingon
         if game.quadrant == game.state.kscmdr:
             e = game.enemies[0]
             game.quad[e.location.i][e.location.j] = "S"
+            e.type = "S"
             e.power = rnd.real(1175.0, 1575.0) + 125.0 * game.skill
             game.iscate = game.remkl() > 1
     # Put in Romulans if needed

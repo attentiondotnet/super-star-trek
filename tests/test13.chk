@@ -32,38 +32,44 @@ Track for torpedo number 2-  h4
 
 Track for torpedo number 3-  h3   i2   
 ***Klingon at Sector i2 destroyed.
+*** Commander from Sector e8 advances to Sector e8.
 
-38 unit hit from Klingon at d9
+44 unit hit from Commander at e8
+
+33 unit hit from Klingon at j8
+
+29 unit hit from Klingon at h10
 
 
-Energy left 4961    shields up 76%,   torpedoes left 7
+Energy left 4892    shields up 70%,   torpedoes left 7
 COMMAND> torp 3 6 6 8 10 10 8
 
 Track for torpedo number 1-  g4   f5   f6   
 ***Klingon at Sector f6 destroyed.
 
-Track for torpedo number 2-  g4   g5   h6   
-h7   h8   h9   h10   
+Track for torpedo number 2-  g4   g5   g6   
+g7   h8   h9   h10   
 ***Klingon at Sector h10 destroyed.
 
 Track for torpedo number 3-  h4   h5   i6   
-i7   j8   
+j7   j8   
 ***Klingon at Sector j8 destroyed.
+*** Commander from Sector e9 retreats to Sector e9.
 
-70 unit hit from Klingon at d9
+91 unit hit from Commander at e9
 
 
-Energy left 4890    shields up 69%,   torpedoes left 4
+Energy left 4801    shields up 63%,   torpedoes left 4
 COMMAND> p a
 
 Weapons Officer Sulu-  "High-speed shield control enabled, sir."
-Phasers locked on target. Energy available: 4690.82
-764 units required. Units to fire= 754
+Phasers locked on target. Energy available: 4601.47
+720 units required. Units to fire= 754
 
 Shields lowered.
 
-442 unit hit on Commander at Sector d9
-***Commander at Sector d9 destroyed.
+547 unit hit on Commander at Sector e9
+***Commander at Sector e9 destroyed.
 
 Shields raised.
 COMMAND> sh down
@@ -80,23 +86,30 @@ Ensign Chekov- "Course laid in, Captain."
 
 Entering Quadrant a2.
 
-157 unit hit from Klingon at g4
+206 unit hit from Commander at e5
 
 
-Energy left 3604    shields up 58%,   torpedoes left 4
+Energy left 3466    shields up 52%,   torpedoes left 4
 
-185 unit hit from Klingon at g4
+162 unit hit from Commander at e5
 
 
-Energy left 3419    shields up 49%,   torpedoes left 4
+Energy left 3303    shields up 46%,   torpedoes left 4
 COMMAND> torp 1 7 4
 
 Torpedo track- i6   h5   g4   
-***Commander at Sector g4 destroyed.
+
+***Black hole at Sector g4 swallows torpedo.
+*** Commander from Sector d5 retreats to Sector d5.
+
+138 unit hit from Commander at d5
+
+
+Energy left 3139    shields up 42%,   torpedoes left 3
 COMMAND> rep
 You were playing a short good game.
 Your secret password is "fgy"
-8 of 14 Klingons have been killed, including 2 Commanders.
+7 of 14 Klingons have been killed, including 1 Commander.
 The Super Commander has not been destroyed.
 There are 3 bases.
 No Starbase is currently under attack.
@@ -106,155 +119,114 @@ COMMAND> m a 5 2 1 1
 
 Ensign Chekov- "Course laid in, Captain."
 
-Entering Quadrant e2.
-Uhura- Captain, Medusa in Quadrant f2 reports it is under attack
-by a Klingon invasion fleet.
-COMMAND> sh down 
-Shields lowered.
-COMMAND> m a 10 5
+145 unit hit from Commander at d5
 
 
-[ANNOUNCEMENT ARRIVING...]
-
-Message from Starfleet Command       Stardate 2537.73
-     Supernova in Quadrant d3; caution advised.
+Energy left 2994    shields up 39%,   torpedoes left 3
 
 [ANNOUNCEMENT ARRIVING...]
 Lt. Uhura-  "Captain, Starfleet Intelligence reports
    a planet in Quadrant g6 has been destroyed
    by the Super-commander."
-COMMAND> sh up
+Uhura- Captain, Medusa in Quadrant f2 reports it is under attack
+by a Klingon invasion fleet.
+
+[ANNOUNCEMENT ARRIVING...]
+Lt. Uhura-  "Captain, Starfleet Intelligence reports
+   a planet in Quadrant h2 has been destroyed
+   by the Super-commander."
+COMMAND> sh down 
+Shields lowered.
+*** Commander from Sector f5 retreats to Sector f5.
+
+160 unit hit from Commander at f5
+
+
+Energy left 2046    shields down 39%,   torpedoes left 3
+COMMAND> m a 10 5
+
+
+Enterprise encounters Tholian web at j6;
+Emergency stop required 125 units of energy.
+Collision detected
+
+128 unit hit from Commander at f5
+
+
+Energy left 1793    shields down 39%,   torpedoes left 3
+
+[ANNOUNCEMENT ARRIVING...]
+
+Message from Starfleet Command       Stardate 2537.73
+     Supernova in Quadrant e1; caution advised.
+
+[ANNOUNCEMENT ARRIVING...]
+
+***Enterprise caught in long range tractor beam--
+Enterprise is pulled to Quadrant h2, Sector e8
 Shields raised.
+
+735 unit hit from Super-commander at f7
+
+***CRITICAL HIT--Photon Tubes and Phasers damaged.
+[CONTINUE?]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Energy left 982    shields up 24%,   torpedoes left 3
+
+Mc Coy-  "Sickbay to bridge.  We suffered 8 casualties
+   in that last attack."
+COMMAND> sh up
+Shields already up.
 COMMAND> m a 6 2 1 5
 
 Ensign Chekov- "Course laid in, Captain."
 
 Entering Quadrant f2.
 
-333 unit hit from Klingon at c3
+710 unit hit from Commander at b5
 
-***CRITICAL HIT--Cloaking Device damaged.
+***CRITICAL HIT--D. S. Probe and L. R. Sensors damaged.
 
-Energy left 2098    shields up 39%,   torpedoes left 3
+Energy left 272    shields up 17%,   torpedoes left 3
 
-321 unit hit from Klingon at c3
-
-***CRITICAL HIT--Phasers damaged.
-
-Energy left 1776    shields up 32%,   torpedoes left 3
-
-[ANNOUNCEMENT ARRIVING...]
-
-***Enterprise caught in long range tractor beam--
-Enterprise is pulled to Quadrant g6, Sector c10
-
-670 unit hit from Klingon at c7
-
-***CRITICAL HIT--Warp Engines and Photon Tubes damaged.
-[CONTINUE?]
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-Energy left 1081    shields up 22%,   torpedoes left 3
-
-Mc Coy-  "Sickbay to bridge.  We suffered 8 casualties
+Mc Coy-  "Sickbay to bridge.  We suffered 5 casualties
    in that last attack."
-COMMAND> torp 1 3 7
-Photon tubes damaged.
-COMMAND> p a
 
-Phaser control damaged.
-COMMAND> chart
-       STAR CHART FOR THE KNOWN GALAXY
-      1    2    3    4    5    6    7    8
-a | ..2  ..4  ..8  ...  ...  ...  ...  ...   |
-b | ..1  ..6  ..2  ...  ...  ...  ...  ...   |
-c | ..7  ..4  ..6  ...  .1.  ...  ...  ...   |
-d | ..6  ..9  ***  ...  ...  ...  ...  ...   |
-e | .14  ..8  ..7  ...  ...  ...  ...  ...   |
-f | ..2  106  312  ...  ..6  ..1  ..2  ...   |
-g | ..8  ..4  ..1  ...  ..4 <101> ..7  ...   |
-h | ...  ...  ...  ...  ..3  ..9  ..9  ...   |
-
-COMMAND> m a 1 1
-
-Engineer Scott- "Sorry, Captain. Until this damage
-  is repaired, I can only give you warp 4."
-COMMAND> warp 4
-Helmsman Sulu- "Warp factor 4, Captain."
-COMMAND> m a 6 6 10 10
-
-Ensign Chekov- "Course laid in, Captain."
-
-Entering Quadrant f6.
-
-[ANNOUNCEMENT ARRIVING...]
-
-***Enterprise caught in long range tractor beam--
-Enterprise is pulled to Quadrant g6, Sector j5
-
-252 unit hit from Klingon at b5
+306 unit hit from Commander at b5
 
 ***CRITICAL HIT--Shields damaged.
 ***Shields knocked down.
 
-Energy left 790    shields damaged, 20%,   torpedoes left 3
-
-Mc Coy-  "Sickbay to bridge.  We suffered 2 casualties
-   in that last attack."
-COMMAND> p a
-
-Phaser control damaged.
-COMMAND> torp
-Photon tubes damaged.
-COMMAND> m a 8 6 1 1
-
-Ensign Chekov- "Course laid in, Captain."
-
-Entering Quadrant h6.
-
-[ANNOUNCEMENT ARRIVING...]
-
-***Enterprise caught in long range tractor beam--
-Enterprise is pulled to Quadrant g6, Sector e7
-(Shields not currently useable.)
-
-805 unit hit from Klingon at j7
-
-***CRITICAL HIT--Shuttle Craft and L. R. Sensors damaged.
 
 
-
-It is stardate 2538.5.
+It is stardate 2537.7.
 
 The Enterprise has been destroyed in battle.
 
-Dulce et decorum est pro patria mori.
-As a result of your actions, a treaty with the Klingon
-Empire has been signed. The terms of the treaty are
-highly unfavorable to the Federation.
 [CONTINUE?]
 
 
@@ -280,16 +252,18 @@ highly unfavorable to the Federation.
 
 
 
+Dulce et decorum est pro patria mori.
+The Federation will be destroyed.
 
 
 Your score --
      6 ordinary Klingons destroyed           60
-     2 Klingon commanders destroyed         100
-  3.10 Klingons per stardate               1549
-    10 casualties incurred                  -10
+     1 Klingon commanders destroyed          50
+  3.93 Klingons per stardate               1967
+    13 casualties incurred                  -13
      1 ship(s) lost or destroyed           -100
 Penalty for getting yourself killed        -200
 
-TOTAL SCORE                                1396
+TOTAL SCORE                                1761
 
 May the Great Bird of the Galaxy roost upon your home planet.

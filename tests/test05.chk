@@ -139,7 +139,7 @@ Enemy attack reduces shield strength to 85%,   torpedoes left 10
 COMMAND> m a 6 10
 
 
-52 unit hit from Klingon at a8
+52 unit hit from Commander at a8
 
 
 Energy left 3399    shields up 75%,   torpedoes left 10
@@ -158,7 +158,7 @@ Track for torpedo number 2-  e10   d9   c9
 b8   a8   
 Torpedo missed.
 
-21 unit hit from Klingon at j7
+20 unit hit from Commander at j7
 
 
 Energy left 3328    shields up 73%,   torpedoes left 8
@@ -181,47 +181,31 @@ h | ...  ...  ...  ...  ...  ...  .1.  ...   |
 
 COMMAND> m a 10 6
 
-
-[ANNOUNCEMENT ARRIVING...]
-
-***Enterprise caught in long range tractor beam--
-Enterprise is pulled to Quadrant g3, Sector c2
-
-63 unit hit from Klingon at j6
-
-
-Energy left 3148    shields up 67%,   torpedoes left 7
 COMMAND> torp 2 10 6
 
-Track for torpedo number 1-  d3   e3   f4   
-g4   h5   i5   j6   
-***Commander at Sector j6 damaged-- displaced by blast to Sector j7 
-
-Track for torpedo number 2-  d3   e3   f4   
-g4   h5   i5   j6   
-Torpedo missed.
-
-Enemy attack reduces shield strength to 66%,   torpedoes left 5
+Spock-  "Bridge to sickbay.  Dr. McCoy,
+  I recommend an immediate review of
+  the Captain's psychological profile."
 COMMAND> torp 2 10 7 10 7
 
-Track for torpedo number 1-  d3   e4   f4   
-g5   h6   i7   j8   
+Track for torpedo number 1-  j7   j8   j9   
+j10   
 Torpedo missed.
 
-Track for torpedo number 2-  d3   e3   f4   
-g5   h5   i6   j7   
-***Commander at Sector j7 destroyed.
+Track for torpedo number 2-  j7   j8   j9   
+j10   
+Torpedo missed.
 COMMAND> chart
        STAR CHART FOR THE KNOWN GALAXY
       1    2    3    4    5    6    7    8
 a | ...  ...  ...  ...  ..8  ..5  106  ..5   |
-b | ..4  ..9  ..3  ..5  ..4  ***  ..4  ..2   |
-c | ...  ..3  ..6  ..6  ..2  ..4  ..7  ..7   |
+b | ..4  ..9  ..3  ..5  104  ***  ..4  ..2   |
+c | ...  ..3 <..6> ..6  ..2  ..4  ..7  ..7   |
 d | ...  .15  ..6  ..1  ...  ...  ...  ...   |
 e | ...  ...  ...  ...  ...  ...  ...  ...   |
-f | ...  ..8  ..2  ..5  ...  ...  ...  ...   |
-g | ...  ..8 <..1> ..8  ...  ...  ...  ...   |
-h | ...  ..5  ..7  ..9  ...  ...  .1.  ...   |
+f | ...  ...  ...  ...  ...  ...  ...  ...   |
+g | ...  ...  ...  ...  ...  ...  ...  ...   |
+h | ...  ...  ...  ...  ...  ...  .1.  ...   |
 
 COMMAND> probe
 1 probe left.
@@ -235,13 +219,13 @@ COMMAND> chart
        STAR CHART FOR THE KNOWN GALAXY
       1    2    3    4    5    6    7    8
 a | ...  ...  ...  ...  ..8  ..5  106  ..5   |
-b | ..4  ..9  ..3  ..5  ..4  ***  ..4  ..2   |
-c | ...  ..3  ..6  ..6  ..2  ..4  ..7  ..7   |
+b | ..4  ..9  ..3  ..5  104  ***  ..4  ..2   |
+c | ...  ..3 <..6> ..6  ..2  ..4  ..7  ..7   |
 d | ...  .15  ..6  ..1  ...  ...  ...  ...   |
 e | ...  ...  ...  ...  ...  ...  ...  ...   |
-f | ...  ..8  ..2  ..5  ...  ...  ...  ...   |
-g | ...  ..8 <..1> ..8  ...  ...  ...  ...   |
-h | ...  ..5  ..7  ..9  ...  ...  .1.  ...   |
+f | ...  ...  ...  ...  ...  ...  ...  ...   |
+g | ...  ...  ...  ...  ...  ...  ...  ...   |
+h | ...  ...  ...  ...  ...  ...  .1.  ...   |
 
 COMMAND> probe
 1 probe left.
@@ -255,49 +239,83 @@ COMMAND> chart
        STAR CHART FOR THE KNOWN GALAXY
       1    2    3    4    5    6    7    8
 a | ...  ...  ...  ...  ..8  ..5  106  ..5   |
-b | ..4  ..9  ..3  ..5  ..4  ***  ..4  ..2   |
-c | ...  ..3  ..6  ..6  ..2  ..4  ..7  ..7   |
+b | ..4  ..9  ..3  ..5  104  ***  ..4  ..2   |
+c | ...  ..3 <..6> ..6  ..2  ..4  ..7  ..7   |
 d | ...  .15  ..6  ..1  ...  ...  ...  ...   |
 e | ...  ...  ...  ...  ...  ...  ...  ...   |
-f | ...  ..8  ..2  ..5  ...  ...  ...  ...   |
-g | ...  ..8 <..1> ..8  ...  ...  ...  ...   |
-h | ...  ..5  ..7  ..9  ...  ...  .1.  ...   |
+f | ...  ...  ...  ...  ...  ...  ...  ...   |
+g | ...  ...  ...  ...  ...  ...  ...  ...   |
+h | ...  ...  ...  ...  ...  ...  .1.  ...   |
 
 COMMAND> m a 5 3 5 5
 
 Ensign Chekov- "Course laid in, Captain."
 
-Entering Quadrant e3.
+Lt. Uhura-  "The deep space probe is now in Quadrant d3."
 
-Lt. Uhura-  "The deep space probe is now in Quadrant g4."
+Lt. Uhura-  "The deep space probe is now in Quadrant d4."
 
-Lt. Uhura-  "The deep space probe is now in Quadrant g5."
+Lt. Uhura-  "The deep space probe is now in Quadrant e5."
 
 [ANNOUNCEMENT ARRIVING...]
 
 Message from Starfleet Command       Stardate 5024.61
-     Supernova in Quadrant c8; caution advised.
+     Supernova in Quadrant e5; caution advised.
 
-Lt. Uhura-  "The deep space probe is now in Quadrant g6."
+Lt. Uhura-  "The deep space probe is now in Quadrant e6."
 
-Lt. Uhura-  "The deep space probe is now in Quadrant g7."
+Lt. Uhura-  "The deep space probe is now in Quadrant f6."
 
-Lt. Uhura-  "The deep space probe is now in Quadrant g8."
+Lt. Uhura-  "The deep space probe is now in Quadrant f7."
 
 [ANNOUNCEMENT ARRIVING...]
 
-Lt. Uhura-  "The deep space probe has left the galaxy."
+***Enterprise caught in long range tractor beam--
+Enterprise is pulled to Quadrant a7, Sector c2
+
+[CONTINUE?]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Mr. Spock- "Captain, this is most unusual.
+    Please examine your short-range scan."
+
+76 unit hit from Commander at f9
+
+
+Energy left 2850    shields up 66%,   torpedoes left 5
 COMMAND> chart
        STAR CHART FOR THE KNOWN GALAXY
       1    2    3    4    5    6    7    8
-a | ...  ...  ...  ...  ..8  ..5  106  ..5   |
+a | ...  ...  ...  ...  ..8  ..5 <106> ..5   |
 b | ..4  ..9  ..3  ..5  ..4  ***  ..4  ..2   |
-c | ...  ..3  ..6  ..6  ..2  ..4  ..7  ***   |
+c | ...  ..3  ..6  ..6  ..2  104  ..7  ..7   |
 d | ...  .15  ..6  ..1  ...  ...  ...  ...   |
-e | ...  ..1 <..6> ..7  ...  ...  ...  ...   |
-f | ...  ..8  ..2  ..5  ...  ...  ...  ...   |
-g | ...  ..8  ..1  ..8  602  ..5  ..4  ..3   |
-h | ...  ..5  ..7  ..9  ...  ...  .1.  ...   |
+e | ...  ...  ...  ...  ***  405  ...  ...   |
+f | ...  ...  ...  ...  ...  ..9  ..4  ...   |
+g | ...  ...  ...  ...  ...  ...  ...  ...   |
+h | ...  ...  ...  ...  ...  ...  .1.  ...   |
 
 COMMAND> quit
 
