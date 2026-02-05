@@ -457,6 +457,7 @@ FENSLV = 10  # Inhabited word is enslaved
 FREPRO = 11  # Klingons build a ship in an enslaved system
 NEVENTS = 12
 
+
 # Abstract out the event handling -- underlying data structures will change
 # when we implement stateful events
 def findevent(evtype):  # pragma: no cover
@@ -970,14 +971,14 @@ def supercommander():
             unschedule(FSCMOVE)
             return
         sc = game.state.kscmdr
-        for (i, base) in enumerate(game.state.baseq):
+        for i, base in enumerate(game.state.baseq):
             basetbl.append((i, (base - sc).distance()))
         if len(game.state.baseq) > 1:
             basetbl.sort(key=lambda x: x[1])
         # look for nearest base without a commander, no Enterprise, and
         # without too many Klingons, and not already under attack.
         ifindit = iwhichb = 0
-        for (i2, base) in enumerate(game.state.baseq):
+        for i2, base in enumerate(game.state.baseq):
             i = basetbl[i2][0]  # bug in original had it not finding nearest
             if base == game.quadrant or base == game.battle or not welcoming(base):
                 continue
@@ -1356,7 +1357,7 @@ def randdevice():
     assert sum(weights) == 1000
     idx = rnd.integer(1000)
     wsum = 0
-    for (i, w) in enumerate(weights):
+    for i, w in enumerate(weights):
         wsum += w
         if idx < wsum:
             return i
@@ -1448,9 +1449,7 @@ def torpedo(origin, bearing, dispersion, number, nburst):
                 return hit  # Cheat if on a planet
             # In the C/FORTRAN version, dispersion was 2.5 radians, which
             # is 143 degrees, which is almost exactly 4.8 clockface units
-            displacement = course(
-                track.bearing + rnd.real(-2.4, 2.4), distance=2 ** 0.5
-            )
+            displacement = course(track.bearing + rnd.real(-2.4, 2.4), distance=2**0.5)
             displacement.nextstep()
             bumpto = displacement.sector()
             if not bumpto.valid_sector():
@@ -1498,7 +1497,7 @@ def torpedo(origin, bearing, dispersion, number, nburst):
                         return None
                     proutn(crmena(True, iquad, "sector", w))
                     displacement = course(
-                        track.bearing + rnd.real(-2.4, 2.4), distance=2 ** 0.5, origin=w
+                        track.bearing + rnd.real(-2.4, 2.4), distance=2**0.5, origin=w
                     )
                     displacement.nextstep()
                     bumpto = displacement.sector()
@@ -1649,7 +1648,7 @@ def fry(hit):
         game.damage[j] += extradm
         ncrit -= 1
     skipcount = 0
-    for (i, j) in enumerate(cdam):
+    for i, j in enumerate(cdam):
         proutn(device[j])
         if skipcount % 3 == 2 and i < len(cdam) - 1:
             skip(1)
@@ -1696,7 +1695,7 @@ def attack(torps_ok):
         )
         or game.skill == SKILL_EMERITUS
     ) and torps_ok:
-        for (bugout, enemy, old, goto) in moveklings():
+        for bugout, enemy, old, goto in moveklings():
             if bugout:
                 # we know about this if either short or long range
                 # sensors are working
@@ -2301,7 +2300,7 @@ def phasers():
                 rpow = 0.0
             if (
                 damaged(DSRSENS)
-                and not game.sector.distance(aim) < 2 ** 0.5
+                and not game.sector.distance(aim) < 2**0.5
                 and ienm in ("C", "S")
             ):
                 prout(cramen(ienm) + _(" can't be located without short range scan."))
@@ -4596,10 +4595,10 @@ class course:
         return self.location.sector()
 
     def power(self, w):
-        return self.distance * (w ** 3) * (game.shldup + 1)
+        return self.distance * (w**3) * (game.shldup + 1)
 
     def time(self, w):
-        return 10.0 * self.distance / w ** 2
+        return 10.0 * self.distance / w**2
 
 
 def impulse():
@@ -6172,7 +6171,7 @@ def eta():
         prout(_("Captain, certainly you can give me one of these."))
     while True:
         scanner.chew()
-        ttime = (10.0 * dist) / twarp ** 2
+        ttime = (10.0 * dist) / twarp**2
         tpower = dist * twarp * twarp * twarp * (game.shldup + 1)
         if tpower >= game.energy:
             prout(_("Insufficient energy, sir."))
@@ -6454,7 +6453,7 @@ def setup():
         for j in range(GALSIZE):
             # Can't have more stars per quadrant than fit in one decimal digit,
             # if we do the chart representation will break.
-            k = rnd.integer(1, min(10, QUADSIZE ** 2 / 10))
+            k = rnd.integer(1, min(10, QUADSIZE**2 / 10))
             game.instar += k
             game.state.galaxy[i][j].stars = k
     # Locate star bases in galaxy
@@ -6489,9 +6488,9 @@ def setup():
         if game.idebug:
             prout("=== Placing base #%d in quadrant %s" % (i, w))  # pragma: no cover
         game.state.baseq.append(w)
-        game.state.galaxy[w.i][w.j].starbase = game.state.chart[w.i][
-            w.j
-        ].starbase = True
+        game.state.galaxy[w.i][w.j].starbase = game.state.chart[w.i][w.j].starbase = (
+            True
+        )
     # Position ordinary Klingon Battle Cruisers
     krem = game.inkling
     klumper = 0.25 * game.skill * (9.0 - game.length) + 1.0
@@ -6726,7 +6725,7 @@ def choose():
         else:
             # Unrecognized token
             prout(_("Can't interpret %s") % repr(scanner.token))
-    for (__, (option, year)) in option_names.items():
+    for __, (option, year) in option_names.items():
         if wayback < year:
             game.options &= ~option
     setpassword()
@@ -6996,7 +6995,7 @@ def listCommands():  # pragma: no cover
     # in the presence of changes in the command set.
     prout(_("LEGAL COMMANDS ARE:"))
     emitted = 0
-    for (key, opt) in commands:
+    for key, opt in commands:
         if not opt or (opt & game.options):
             proutn("%-12s " % key)
             emitted += 1
@@ -7098,7 +7097,7 @@ def makemoves():
             abandon_passed = False
             cmd = ""  # Force cmd to persist after loop
             opt = 0  # Force opt to persist after loop
-            for (cmd, opt) in commands:
+            for cmd, opt in commands:
                 # commands after ABANDON cannot be abbreviated
                 if cmd == "ABANDON":
                     abandon_passed = True
@@ -7540,7 +7539,7 @@ if __name__ == "__main__":
         seed = int(time.time())
         try:
             (options, arguments) = getopt.getopt(sys.argv[1:], "cr:s:txV")
-            for (switch, val) in options:
+            for switch, val in options:
                 if switch == "-r":
                     # pylint: disable=raise-missing-from
                     try:
