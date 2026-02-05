@@ -87,39 +87,46 @@ Shields lowered.
 
 136 unit hit on Klingon at Sector 3 - 4
 ***Klingon at Sector 3 - 4 destroyed.
-364 unit hit on Commander at Sector 5 - 1
-***Mr. Spock-  "Captain, the vessel at Sector 5 - 1
-   has just lost its firepower."
 149 expended on empty space.
 
 Shields raised.
 
-Enemy attack reduces shield strength to 80%,   torpedoes left 10
+68 unit hit on the Enterprise from Klingon at Sector 5 - 1
+
+
+Energy left 1382    shields up 71%,   torpedoes left 10
 COMMAND> capture
 
 Beg your pardon, Captain?
 COMMAND> m a 4 2
 
 
-Enemy attack reduces shield strength to 80%,   torpedoes left 10
+102 unit hit on the Enterprise from Klingon at Sector 5 - 1
+
+
+Energy left 1279    shields up 63%,   torpedoes left 10
 COMMAND> phasers
 
 Weapons Officer Sulu-  "High-speed shield control enabled, sir."
 Manual or automatic? a
-Phasers locked on target. Energy available: 1160.95
-53 units required. Units to fire= 53
+Phasers locked on target. Energy available: 989.56
+277 units required. Units to fire= 53
 
 Shields lowered.
 
-48 unit hit on Commander at Sector 5 - 1
-***Commander at Sector 5 - 1 destroyed.
+52 unit hit on Commander at Sector 5 - 1
 
 Shields raised.
+
+99 unit hit on the Enterprise from Klingon at Sector 5 - 1
+
+
+Energy left 836    shields up 57%,   torpedoes left 10
 COMMAND> chart
        STAR CHART FOR THE KNOWN GALAXY
       1    2    3    4    5    6    7    8
 1 | ...  ...  ...  ...  ...    2    7    9   |
-2 | ...  .1.    8    6    8    2    1    3   |
+2 | ...  .1.    8    6    8    2  101    3   |
 3 | ...  ...    8    7    2    4  109    8   |
 4 | ...  ...    7   13    2    8    3    8   |
 5 | .1.  ...  ...  ...  ...    1    2    7   |
