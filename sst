@@ -721,10 +721,8 @@ def tryexit(enemy: Enemy, look: Coord, irun: bool) -> list[EnemyMove]:
         unschedule(FSCDBAS)
         game.state.kscmdr = iq
     else:
-        for cmdr in game.state.kcmdr:
-            if cmdr == game.quadrant:
-                game.state.kcmdr.append(iq)
-                break
+        if game.quadrant in game.state.kcmdr and iq not in game.state.kcmdr:
+            game.state.kcmdr.append(iq)
     # report move out of quadrant.
     return [(True, enemy, oldloc, iq)]
 
@@ -1915,7 +1913,8 @@ def deadkl(w, etype, mv):
         game.state.galaxy[game.quadrant.i][game.quadrant.j].klingons -= 1
         game.klhere -= 1
         if etype == "C":
-            game.state.kcmdr.remove(game.quadrant)
+            if game.quadrant in game.state.kcmdr:
+                game.state.kcmdr.remove(game.quadrant)
             unschedule(FTBEAM)
             if game.state.kcmdr:
                 schedule(FTBEAM, expran(1.0 * game.incom / len(game.state.kcmdr)))
@@ -3264,8 +3263,7 @@ def supernova(w):
         game.iscate = False
         unschedule(FSCMOVE)
         unschedule(FSCDBAS)
-    # Changing this to [w for w in game.state.kcmdr if w != nq]
-    # causes regression-test failure
+    # Changing this to a list comprehension here causes regression-test failure.
     survivors = list(filter(lambda w: w != nq, game.state.kcmdr))
     # comkills = len(game.state.kcmdr) - len(survivors)
     game.state.kcmdr = survivors
