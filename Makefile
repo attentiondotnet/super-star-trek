@@ -3,19 +3,21 @@
 # SPDX-FileCopyrightText: (C) Eric S. Raymond <esr@thyrsus.com>
 # SPDX-License-Identifier: BSD-2-Clause
 
-VERS=$(shell sed <sst -n -e '/version *= \"*\(.*\)\"/s//\1/p')
+PREFIX      ?= /usr/local
+BINDIR      ?= $(PREFIX)/bin
+DATADIR     ?= $(PREFIX)/share
+MANDIR      ?= $(DATADIR)/man
 
-MANDIR=/usr/share/man/man1
-BINDIR=/usr/bin
+VERSION=$(shell sed <sst -n -e '/version *= \"*\(.*\)\"/s//\1/p')
 
-DOCS    = README COPYING NEWS doc/HACKING doc/sst-doc.xml doc/sst-layer.xsl doc/sst.xml
-SOURCES = sst Makefile replay doc/makehelp.py control $(DOCS)
+# Rules
 
-all: super-star-trek-$(VERS).tar.gz
+.PHONY: all clean pylint spellcheck reflow
+.PHONY: install uninstall version dist release refresh
 
-install: sst.6
-	cp sst $(BINDIR)
-	gzip <sst.6 >$(MANDIR)/sst.6.gz
+# Build
+
+all: sst.6
 
 sst.6: doc/sst.xml
 	cd doc; xmlto man sst.xml; mv sst.6 ..
@@ -26,13 +28,14 @@ sst.html: doc/sst.xml
 sst-doc.html: doc/sst-doc.xml
 	xmlto xhtml-nochunks doc/sst-doc.xml
 
-super-star-trek-$(VERS).tar.gz: $(SOURCES) sst.6
-	tar --transform='s:^:super-star-trek-$(VERS)/:' --show-transformed-names -cvzf super-star-trek-$(VERS).tar.gz $(SOURCES) sst.6
+clean:
+	rm -f sst.6 sst.html sst-doc.html
+	rm -f *.6 index.html
 
-dist: sst-$(VERS).tar.gz
+# Reflow
 
-check: pylint
-	@cd tests >/dev/null; $(MAKE) --quiet
+pylint:
+	@pylint --score=n sst
 
 spellcheck:
 	@spellcheck doc/local.dic doc/sst.xml doc/sst-doc.xml doc/HACKING
@@ -40,21 +43,37 @@ spellcheck:
 reflow:
 	@black sst
 
-pylint:
-	@pylint --score=n sst
+# Install/uninstall
 
-clean:
-	rm -f sst.6 sst.html sst-doc.html
-	rm -f *.6 MANIFEST index.html
+install:
+	install -d $(DESTDIR)$(BINDIR)
+	install -m 755 super-star-trek $(DESTDIR)$(BINDIR)/super-star-trek
+	install super-star-trek.1 $(DESTDIR)$(MANDIR)/man1/super-star-trek.6
+
+uninstall:
+	rm -f $(DESTDIR)$(BINDIR)/super-star-trek
+	rm -f $(DESTDIR)$(MANDIR)/man1/super-star-trek.6
+
+# Export
+
+dist: sst-$(VERSION).tar.gz
+
+check: pylint
+	@cd tests >/dev/null; $(MAKE) --quiet
+
+DOCS    = README COPYING NEWS doc/HACKING doc/sst-doc.xml doc/sst-layer.xsl doc/sst.xml
+SOURCES = sst Makefile replay doc/makehelp.py control $(DOCS)
 
 NEWSVERSION=$(shell sed -n <NEWS '/^[0-9]/s/:.*//p' | head -1)
 
-SHIPPER = version=$(VERS) bkgimage=lpt.jpg
+SHIPPER = version=$(VERSION) bkgimage=lpt.jpg
 
-release: super-star-trek-$(VERS).tar.gz sst.html sst-doc.html
-	@[ $(VERS) = $(NEWSVERSION) ] || { echo "Version mismatch!"; exit 1; }
+release: super-star-trek-$(VERSION).tar.gz sst.html sst-doc.html
+	@[ $(VERSION) = $(NEWSVERSION) ] || { echo "Version mismatch!"; exit 1; }
 	shipper $(SHIPPER) | sh -e -x
 
 refresh: sst.html
-	@[ $(VERS) = $(NEWSVERSION) ] || { echo "Version mismatch!"; exit 1; }
+	@[ $(VERSION) = $(NEWSVERSION) ] || { echo "Version mismatch!"; exit 1; }
 	shipper -N -w $(SHIPPER)  | sh -e -x
+
+# end
