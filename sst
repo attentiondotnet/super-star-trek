@@ -393,33 +393,35 @@ class Event:
 
 # game options
 OPTION_ALL: Final[int] = 0xFFFFFFFF
-OPTION_TTY: Final[int] = 0x00000001  # old interface
-OPTION_CURSES: Final[int] = 0x00000002  # new interface
-OPTION_IOMODES: Final[int] = 0x00000003  # cover both interfaces
-OPTION_PLANETS: Final[int] = 0x00000004  # planets and mining (> 1974)
-OPTION_THOLIAN: Final[int] = 0x00000008  # Tholians and their webs (UT 1979 version)
-OPTION_SUPERCMDR: Final[int] = 0x00000010  # Supercommanders (UT 1979 version)
-OPTION_PROBE: Final[int] = 0x00000020  # deep-space probes (DECUS version, 1980)
-OPTION_MVBADDY: Final[int] = 0x00000040  # more enemies can move (Almy, 1979?)
-OPTION_RAMMING: Final[int] = 0x00000080  # enemies may ram Enterprise (Almy, 1979?)
-OPTION_ALMY: Final[int] = 0x00000100  # Almy's death ray upgrade (1997?)
-OPTION_AUTOPASS: Final[int] = 0x00000200  # Autogenerate password (Almy, 1997?)
-OPTION_BASE: Final[int] = 0x00000400  # bases have good shields (Stas, 2005)
-OPTION_BLKHOLE: Final[int] = 0x00000800  # black hole may timewarp you (Stas, 2005)
-OPTION_SHOWME: Final[int] = 0x00001000  # bracket Enterprise in chart (ESR, 2005)
-OPTION_WORLDS: Final[int] = 0x00002000  # logic for inhabited worlds (ESR, 2006)
-OPTION_AUTOSCAN: Final[int] = 0x00004000  # automatic LRSCAN before CHART (ESR, 2006)
-OPTION_COLOR: Final[int] = 0x00008000  # enable color display (ESR, 2010)
-OPTION_CAPTURE: Final[int] = 0x00010000  # Enable BSD-Trek capture (Almy, 2013).
-OPTION_CLOAK: Final[int] = 0x10020000  # Enable BSD-Trek capture (Almy, 2013).
-OPTION_DOTFILL: Final[int] = 0x01040000  # fix dotfill glitch in chart (ESR, 2019)
-OPTION_ALPHAMERIC: Final[int] = 0x00080000  # Alpha Y coordinates (ESR, 2023)
+OPTION_TTY: Final[int] = 1 << 0  # old interface
+OPTION_CURSES: Final[int] = 1 << 1  # new interface
+OPTION_IOMODES: Final[int] = 1 << 2  # cover both interfaces
+OPTION_PLANETS: Final[int] = 1 << 3  # planets and mining (1974)
+OPTION_BSDTREK: Final[int] = 1 << 4  # BSD Trek features (>= 1976
+OPTION_THOLIAN: Final[int] = 1 << 5  # Tholians and their webs (UT 1979 version)
+OPTION_SUPERCMDR: Final[int] = 1 << 6  # Supercommanders (UT 1979 version)
+OPTION_PROBE: Final[int] = 1 << 7  # deep-space probes (DECUS version, 1980)
+OPTION_MVBADDY: Final[int] = 1 << 8  # more enemies can move (Almy, 1979?)
+OPTION_RAMMING: Final[int] = 1 << 9  # enemies may ram Enterprise (Almy, 1979?)
+OPTION_ALMY: Final[int] = 1 << 10  # Almy's death ray upgrade (1997?)
+OPTION_AUTOPASS: Final[int] = 1 << 11  # Autogenerate password (Almy, 1997?)
+OPTION_BASE: Final[int] = 1 << 12  # bases have good shields (Stas, 2005)
+OPTION_BLKHOLE: Final[int] = 1 << 13  # black hole may timewarp you (Stas, 2005)
+OPTION_SHOWME: Final[int] = 1 << 14  # bracket Enterprise in chart (ESR, 2005)
+OPTION_WORLDS: Final[int] = 1 << 15  # logic for inhabited worlds (ESR, 2006)
+OPTION_AUTOSCAN: Final[int] = 1 << 16  # automatic LRSCAN before CHART (ESR, 2006)
+OPTION_COLOR: Final[int] = 1 << 17  # enable color display (ESR, 2010)
+OPTION_CAPTURE: Final[int] = 1 << 18  # Enable BSD-Trek capture (Almy, 2013).
+OPTION_CLOAK: Final[int] = 1 << 19  # Enable BSD-Trek capture (Almy, 2013).
+OPTION_DOTFILL: Final[int] = 1 << 20  # fix dotfill glitch in chart (ESR, 2019)
+OPTION_ALPHAMERIC: Final[int] = 1 << 21  # Alpha Y coordinates (ESR, 2023)
 
 option_names: Final[dict[str, tuple[int, int]]] = {
     "ALL": (OPTION_ALL, 0),
     "TTY": (OPTION_TTY, 0),
     "IOMODES": (OPTION_IOMODES, 0),
     "PLANETS": (OPTION_PLANETS, 1974),
+    "BSDTREK": (OPTION_PLANETS, 1976),
     "THOLIAN": (OPTION_THOLIAN, 1979),
     "SUPERCMDR": (OPTION_SUPERCMDR, 1979),
     "PROBE": (OPTION_PROBE, 1980),
@@ -3081,9 +3083,9 @@ def nova(nov):
         return
     # handle initial nova
     game.quad[nov.i][nov.j] = "."
-    # FIXME: BSD trek: 1:4 chance of black hole, breaks test 17
-    # if rnd.withprob(0.25):
-    #    game.quad[nov.i][nov.j] = " "
+    if game.options & OPTION_BSDTREK:
+        if rnd.withprob(0.25):
+            game.quad[nov.i][nov.j] = " "
     prout(crmena(False, "*", "sector", nov) + _(" novas."))
     game.state.galaxy[game.quadrant.i][game.quadrant.j].stars -= 1
     game.state.starkl += 1
