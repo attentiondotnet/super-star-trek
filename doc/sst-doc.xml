@@ -132,7 +132,7 @@ be strong again.  Also, each time you enter a quadrant, the positions
 of everything in the quadrant (except your ship) are randomized, to
 save you the trouble of trying to remember where everything in the
 quadrant is.  Notice that this refers only to the positions of things
-in the quadrant&mdash;the numbers of each kind of thing are not changed
+in the quadrant -- the numbers of each kind of thing are not changed
 (except for black holes and the Super-commander, which move around
 the galaxy).  If you kill something, it stays dead.</para>
 
@@ -159,7 +159,7 @@ helpful planets he runs across.  He also has a spy planted aboard your
 ship, giving him valuable information about your condition.  Using
 this information, he can do dastardly things like tractor beam your
 ship when you are in bad shape.  And once you've been tractor beamed
-by the Super-commander &mdash;</para>
+by the Super-commander  -- </para>
 
 <para>But the advantages are not all on the side of the enemy.  Your ship
 is more powerful, and has better weapons.  Besides, in the this
@@ -214,11 +214,11 @@ transporter, or take the shuttle craft <quote>Galileo</quote>.</para>
 
 <para>Finally, each quadrant will contain from zero to three black
 holes.  These can deflect or swallow torpedoes passing near them. They
-also swallow enemy ships knocked into them.  If your ship enters one
-&mdash;</para>
+also swallow enemy ships knocked into them.  If your ship enters one,
+...</para>
 
 <para>Star Trek is a rich game, full of detail.  These instructions are
-written at a moderate level&mdash;no attempt has been made fully to
+written at a moderate level -- no attempt has been made fully to
 describe everything about the game, but there is quite a bit more
 here than you need to get started.  If you are new to the game, just
 get a rough idea of the kinds of commands available, and start
@@ -253,7 +253,7 @@ Longer games include more enemies.</para>
 <para>The third question will set the game's difficulty level.
 You should probably start out at the novice level, even if you are
 already familiar with one of the other versions of the Star Trek
-game&mdash;but, of course, the level of game you play is up to you.  If
+game -- but, of course, the level of game you play is up to you.  If
 you want to start at the Expert level, go ahead.  It's your funeral.
 The Emeritus game is strictly for masochists.</para>
 
@@ -485,7 +485,7 @@ Klingon Commander (C) at 9 - 9 (i9).  The (GULP)
 Romulan (R) is at 1 - 6 (a6).  An uninhabited planet (P) is at sector 7 - 6 (g6)
 (if it were inhabited, it would display as a '@').  There are
 also a large number of stars (*). The periods (.) are just empty
-space&mdash;they are printed to help you get your bearings.  Sector 6
+space -- they are printed to help you get your bearings.  Sector 6
 - 4 contains a black hole ( ).</para>
 
 <para>The information on the right is assorted status information. You
@@ -575,7 +575,7 @@ starship as follows:</para>
 <listitem>
 <para>If <quote>ACTIVE</quote> then life support systems are functioning
 normally. If on <quote>RESERVES</quote> the number is how many stardates your
-reserve food, air, etc. will last&mdash;you must get repairs made or get to
+reserve food, air, etc. will last -- you must get repairs made or get to
 a starbase before your reserves run out.</para>
 </listitem>
 </varlistentry>
@@ -616,13 +616,13 @@ a starbase before your reserves run out.</para>
 <para>How long the Federation can hold out against the
 present number of Klingons; that is, how long until the end
 if you do nothing in the meantime.  If you kill Klingons
-quickly, this number will go up&mdash;if not, it will go down.  If
+quickly, this number will go up -- if not, it will go down.  If
 it reaches zero, the federation is conquered and you lose.</para>
 </listitem>
 </varlistentry>
 </variablelist>
 
-<para>Status information is free&mdash;it uses no time or energy, and
+<para>Status information is free -- it uses no time or energy, and
 if you are in battle, the Klingons are not given another chance to hit
 you.</para>
 
@@ -804,7 +804,7 @@ scan shown earlier.</para>
 	MOVE AUTOMATIC &lt;qrow&gt; &lt;qcol&gt; &lt;srow&gt; &lt;scol&gt;
 </screen>
 
-<para>&lt;para&gt;where &lt;qrow&gt; and &lt;qcol&gt; are the row and column
+<para>where &lt;qrow&gt; and &lt;qcol&gt; are the row and column
 numbers of the destination quadrant, and &lt;srow&gt; and &lt;scol&gt;
 are the row and column numbers of the destination sector in that
 quadrant.  This command also moves your ship in a straight line path
@@ -1136,7 +1136,7 @@ Full commands:  TORPEDO &lt;NUMBER&gt; &lt;TARG1&gt; &lt;TARG2&gt; &lt;TARG3&gt;
 </literallayout>
 <!-- spellcheck: on -->
 
-<para>Photon torpedoes are projectile weapons&mdash;you either hit what you aim
+<para>Photon torpedoes are projectile weapons -- you either hit what you aim
 at, or you don't.  There are no <quote>partial hits</quote>.</para>
 
 <para>One photon torpedo will usually kill one ordinary Klingon, but it
@@ -1148,7 +1148,7 @@ Each torpedo is individually targetable.  The computer will prompt
 you, asking for the target sector for each torpedo.  Alternately, you
 may specify each target in the command line.</para>
 
-<para>Photon torpedoes cannot be aimed precisely&mdash;there is always some
+<para>Photon torpedoes cannot be aimed precisely -- there is always some
 randomness involved in the direction they go.  Photon torpedoes may
 be fired with your shields up, but as they pass through the shields
 they are randomly deflected from their intended course even more.</para>
@@ -1269,7 +1269,7 @@ help.  Starbases have a device called a <quote>long-range transporter
 beam</quote> which they can use to teleport you to base.  This works
 by dematerializing your starship at its current position and
 re-materializing it adjacent to the nearest starbase.  Teleportation
-is instantaneous, and starbase supplies the required energy&mdash;all
+is instantaneous, and starbase supplies the required energy -- all
 you have to do is let them know (via subspace radio) that you need to
 be rescued.</para>
 
@@ -1277,7 +1277,7 @@ be rescued.</para>
 the first place, calling for help is an admission on your part that
 you got yourself into something you cannot get yourself out of, and
 you are heavily penalized for this in the final scoring.  Secondly,
-the long-range transporter beam is not reliable&mdash;starbase can always
+the long-range transporter beam is not reliable -- starbase can always
 manage to dematerialize your starship, but (depending on distance)
 may or may not be able to re-materialize you again.  The long-range
 transporter beam has no absolute maximum range; if you are in the
@@ -1760,7 +1760,7 @@ your sector.</para>
 <para>Scoring is fairly simple.  You get points for good things, and you
 lose points for bad things.</para>
 
-<para>You gain&mdash;</para>
+<para>You gain -- </para>
 
 <orderedlist>
 <listitem><para>10 points for each ordinary Klingon you kill,</para></listitem>
@@ -1778,7 +1778,7 @@ the game, your kill rate is based on a minimum of 5 stardates.</para>
 </listitem>
 </orderedlist>
 
-<para>You lose&mdash;</para>
+<para>You lose -- </para>
 
 <orderedlist>
 <listitem><para>300 points for each inhabited world you destroy,</para></listitem>
@@ -1968,7 +1968,7 @@ descendants.</para>
 <para>Eric Allman's BSD Trek game is one of these, also descended from
 the UT FORTRAN version via translation to C.  However, the mainline version
 (now SST2K) has had a lot more stuff folded into it over the years
-&mdash; deep space probes, dilithium mining, the Tholian Web, and so
+ --  deep space probes, dilithium mining, the Tholian Web, and so
 forth.</para>
 </sect1>
 
@@ -2011,7 +2011,7 @@ changes as well as changing <quote>freeze</quote> to
 <para>That later version also mentions srscan and lrscan working when
 docked (using the starbase's scanners), so I made some changes here
 to do this (and indicating that fact to the player), and then
-realized the base would have a subspace radio as well &mdash; doing a
+realized the base would have a subspace radio as well  --  doing a
 Chart when docked updates the star chart, and all radio reports will
 be heard. The Dock command will also give a report if a base is under
 attack.</para>
@@ -2115,7 +2115,7 @@ url='&retro;'>Retrocomputing Museum</ulink>.</para>
 
 <para>A few quick web searches later we found Tom Almy's page.  We
 downloaded his code and Dave verified that that it was a direct
-descendent of UT Super Star Trek &mdash; even though it had been translated
+descendent of UT Super Star Trek  --  even though it had been translated
 to C, he was able to recognize names and techniques from the FORTRAN
 version he co-wrote.</para>
 
@@ -2137,7 +2137,7 @@ to filter that flat-text form into an sst.doc that's easy to parse for
 command descriptions, and changed some logic in sst.c to match.
 </para></listitem>
 <listitem><para>
-I've cleaned up a lot of grubby FORTRANisms in the code internals &mdash;
+I've cleaned up a lot of grubby FORTRANisms in the code internals  -- 
 used sizeof(), replaced magic numeric constants with #defines,
 that sort of thing.  Later I translated the code from C to Python.
 </para></listitem>
@@ -2265,60 +2265,60 @@ may become the basis for a "wayback machine" switch that enables
 feature sets by year.</para>
 
 <itemizedlist>
-<listitem><para>1971 &mdash; Mike Mayfield's original BASIC Star
+<listitem><para>1971  --  Mike Mayfield's original BASIC Star
 Trek.</para></listitem>
 
-<listitem><para>5 April 1973 &mdash; Grady Hicks's BASIC version for
+<listitem><para>5 April 1973  --  Grady Hicks's BASIC version for
 the Taurus.</para></listitem>
 
-<listitem><para>Summer 1973 &mdash; Dave Matuszek, Paul Reynolds, and
+<listitem><para>Summer 1973  --  Dave Matuszek, Paul Reynolds, and
 the Austin crew begin work on the UT FORTRAN version.</para></listitem>
 
-<listitem><para>1974 &mdash; Dave Matuszek gets distracted by other
+<listitem><para>1974  --  Dave Matuszek gets distracted by other
 things, notably a job change and the birth of his first
 child.</para></listitem>
 
-<listitem><para>21 September 1978 &mdash; This was the date on the
+<listitem><para>21 September 1978  --  This was the date on the
 first FORTRAN version Tom Almy saw, on which he based his later C
 translation.</para></listitem>
 
-<listitem><para>1979 &mdash; Marc Newman adds Tholians,
+<listitem><para>1979  --  Marc Newman adds Tholians,
 super-commanders, and Emeritus mode.</para></listitem>
 
-<listitem><para>1995-1996 &mdash; Tom Almy translates his FORTRAN
+<listitem><para>1995-1996  --  Tom Almy translates his FORTRAN
 port to ANSI C.</para></listitem>
 
-<listitem><para>1997 &mdash; Tom Almy finds the sources for UT
+<listitem><para>1997  --  Tom Almy finds the sources for UT
 FORTRAN on the Web and merges in features new since the 1978 version:
 EMEXIT, Tholian Web, improved death ray.  He adds deep-space probes
 from the DECUS version.</para></listitem>
 
-<listitem><para>10 October 2004 &mdash; ESR starts hacking on Almy's C
+<listitem><para>10 October 2004  --  ESR starts hacking on Almy's C
 translation, de-FORTRANIZING the code. HELP/CALL/SOS becomes MAYDAY.
 </para></listitem>
 
-<listitem><para>30 October 2004 &mdash; SST2K project started on
+<listitem><para>30 October 2004  --  SST2K project started on
 Berlios.</para></listitem>
 
-<listitem><para>18 January 2005 &mdash; First changes merged in from Stas
+<listitem><para>18 January 2005  --  First changes merged in from Stas
 Sergeev. The curses interface is added.</para></listitem>
 
-<listitem><para>September 2006 &mdash; BSD features merged
+<listitem><para>September 2006  --  BSD features merged
 in. Inhabited-worlds features and weighted critical hits date from
 this time.</para></listitem>
 
-<listitem><para>9 October 2006 &mdash; Translation to
+<listitem><para>9 October 2006  --  Translation to
 Python.</para></listitem>
 
-<listitem><para>1 March 2017 &mdash; Color added.
+<listitem><para>1 March 2017  --  Color added.
 Cloaking device and capture command added from BSD (via Almy's
 2013 version)</para></listitem>
 
-<listitem><para>25 March 2019 &mdash; At long last, chart entries are
+<listitem><para>25 March 2019  --  At long last, chart entries are
 uniformly dot-filled. (Suppressed in the plain and almy
 interface styles.)</para></listitem>
 
-<listitem><para>25 August 2023 &mdash; Coordinates optionally in
+<listitem><para>25 August 2023  --  Coordinates optionally in
 alphameric mode, e.g "b3" rather than "2 - 3". (Suppressed in the
 plain and almy interface styles.)</para></listitem>
 
