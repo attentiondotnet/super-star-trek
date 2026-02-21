@@ -12,7 +12,7 @@ VERSION=$(shell sed <sst -n -e '/version *= \"*\(.*\)\"/s//\1/p')
 
 # Rules
 
-.PHONY: all clean pylint spellcheck reflow
+.PHONY: all clean pylint spellcheck reflow fixme
 .PHONY: install uninstall version dist release refresh
 
 # Build
@@ -43,6 +43,12 @@ spellcheck:
 reflow:
 	@black sst
 
+fixme:
+	@if command -v rg; then \
+		rg --no-heading FIX''ME; \
+	else \
+		find . -type f -exec grep -n FIX''ME {} /dev/null \; | grep -v "[.]git"; \
+	fi
 # Install/uninstall
 
 install:

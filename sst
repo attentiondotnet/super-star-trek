@@ -16,7 +16,7 @@ on how to modify (and how not to modify!) this code.
 
 from __future__ import annotations
 
-# pylint: disable=line-too-long,superfluous-parens,too-many-lines,invalid-name,missing-function-docstring,missing-class-docstring,multiple-statements,too-many-branches,too-many-statements,too-many-locals,too-many-nested-blocks,too-many-return-statements,too-many-instance-attributes,global-statement,no-else-break,no-else-return,no-else-continue,too-few-public-methods,too-many-boolean-expressions,consider-using-f-string,consider-using-enumerate,consider-using-with,unspecified-encoding,consider-using-generator
+# pylint: disable=line-too-long,superfluous-parens,too-many-lines,invalid-name,missing-function-docstring,missing-class-docstring,multiple-statements,too-many-branches,too-many-statements,too-many-locals,too-many-nested-blocks,too-many-return-statements,too-many-instance-attributes,global-statement,no-else-break,no-else-return,no-else-continue,too-few-public-methods,too-many-boolean-expressions,consider-using-f-string,consider-using-enumerate,consider-using-with,unspecified-encoding,consider-using-generator,fixme
 
 # pylint: disable=multiple-imports
 import io, os, sys, math, curses, time, pickle, copy, gettext, getpass
@@ -3081,6 +3081,9 @@ def nova(nov):
         return
     # handle initial nova
     game.quad[nov.i][nov.j] = "."
+    # FIXME: BSD trek: 1:4 chance of black hole, breaks test 17
+    # if rnd.withprob(0.25):
+    #    game.quad[nov.i][nov.j] = " "
     prout(crmena(False, "*", "sector", nov) + _(" novas."))
     game.state.galaxy[game.quadrant.i][game.quadrant.j].stars -= 1
     game.state.starkl += 1
