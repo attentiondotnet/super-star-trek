@@ -460,7 +460,7 @@ described by an example.</para>
      10  . . . . . . . . . .  Time Left     3.72
 </screen>
 
-<para>In fancy mode, the display will use letters for Y coordinates.</para>
+<para>If wayback is 2023 or later, the display will use letters for Y coordinates.</para>
 
 <screen>
          1 2 3 4 5 6 7 8 9 10
@@ -825,7 +825,7 @@ the current quadrant, the shortest command would be</para>
 <para>and it will be done.  In automatic mode, either two or four numbers
 must be supplied.</para>
 
-<para> If your game is in "fancy" mode, there is a way to input
+<para> If the wayback setting is 2023 or later, there is a way to input
 coordinates that avoids any need to remember that the Y coordinate
 comes first.  Y values may be given as lowercase letters starting with
 a = 1. So for example:</para>
@@ -1191,7 +1191,8 @@ you can enter</para>
 <para>to aim between two sectors.  However, sector numbers must be 1 to 10
 inclusive.</para>
 
-<para>In fancy mode, you can write "PHO 3 2 6 1 10 4 7" as</para>
+<para>If the wayback setting is 2023 or later, you can write "PHO 3 2
+6 1 10 4 7" as</para>
 
 <!-- spellcheck: off -->
 <screen>
@@ -2265,62 +2266,61 @@ may become the basis for a "wayback machine" switch that enables
 feature sets by year.</para>
 
 <itemizedlist>
-<listitem><para>1971  --  Mike Mayfield's original BASIC Star
+<listitem><para>1971:  Mike Mayfield's original BASIC Star
 Trek.</para></listitem>
 
-<listitem><para>5 April 1973  --  Grady Hicks's BASIC version for
+<listitem><para>5 April 1973:  Grady Hicks's BASIC version for
 the Taurus.</para></listitem>
 
-<listitem><para>Summer 1973  --  Dave Matuszek, Paul Reynolds, and
+<listitem><para>Summer 1973:  Dave Matuszek, Paul Reynolds, and
 the Austin crew begin work on the UT FORTRAN version.</para></listitem>
 
-<listitem><para>1974  --  Dave Matuszek gets distracted by other
+<listitem><para>1974:  Dave Matuszek gets distracted by other
 things, notably a job change and the birth of his first
 child.</para></listitem>
 
-<listitem><para>21 September 1978  --  This was the date on the
+<listitem><para>21 September 1978:  This was the date on the
 first FORTRAN version Tom Almy saw, on which he based his later C
 translation.</para></listitem>
 
-<listitem><para>1979  --  Marc Newman adds Tholians,
+<listitem><para>1979:  Marc Newman adds Tholians,
 super-commanders, and Emeritus mode.</para></listitem>
 
-<listitem><para>1995-1996  --  Tom Almy translates his FORTRAN
+<listitem><para>1995-1996:  Tom Almy translates his FORTRAN
 port to ANSI C.</para></listitem>
 
-<listitem><para>1997  --  Tom Almy finds the sources for UT
+<listitem><para>1997:  Tom Almy finds the sources for UT
 FORTRAN on the Web and merges in features new since the 1978 version:
 EMEXIT, Tholian Web, improved death ray.  He adds deep-space probes
 from the DECUS version.</para></listitem>
 
-<listitem><para>10 October 2004  --  ESR starts hacking on Almy's C
+<listitem><para>10 October 2004:  ESR starts hacking on Almy's C
 translation, de-FORTRANIZING the code. HELP/CALL/SOS becomes MAYDAY.
 </para></listitem>
 
-<listitem><para>30 October 2004  --  SST2K project started on
+<listitem><para>30 October 2004:  SST2K project started on
 Berlios.</para></listitem>
 
-<listitem><para>18 January 2005  --  First changes merged in from Stas
+<listitem><para>18 January 2005:  First changes merged in from Stas
 Sergeev. The curses interface is added.</para></listitem>
 
-<listitem><para>September 2006  --  BSD features merged
+<listitem><para>September 2006:  BSD features merged
 in. Inhabited-worlds features and weighted critical hits date from
 this time.</para></listitem>
 
-<listitem><para>9 October 2006  --  Translation to
+<listitem><para>9 October 2006:  Translation to
 Python.</para></listitem>
 
-<listitem><para>1 March 2017  --  Color added.
+<listitem><para>1 March 2017:  Color added.
 Cloaking device and capture command added from BSD (via Almy's
 2013 version)</para></listitem>
 
-<listitem><para>25 March 2019  --  At long last, chart entries are
-uniformly dot-filled. (Suppressed in the plain and almy
-interface styles.)</para></listitem>
+<listitem><para>25 March 2019:  At long last, chart entries are
+uniformly dot-filled. (Suppressed with earlier wayback setting.)</para></listitem>
 
-<listitem><para>25 August 2023  --  Coordinates optionally in
-alphameric mode, e.g "b3" rather than "2 - 3". (Suppressed in the
-plain and almy interface styles.)</para></listitem>
+<listitem><para>25 August 2023:  Coordinates optionally in
+alphameric mode, e.g "b3" rather than "2 - 3". (Suppressed with
+earlier wayback settings.)</para></listitem>
 
 
 </itemizedlist>

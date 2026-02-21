@@ -2,6 +2,7 @@
 
 Repository head::
    Documentation completely spellchecked.
+   Catch the help up with reality about the wayback setting.
    Code hardening with ChatGPT 5.2.
    Fix misallocation of damage in multiple-enemy combats.
    Fix a bug that prevented promotion of enemies from having much impact.

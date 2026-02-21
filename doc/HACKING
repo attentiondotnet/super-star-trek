@@ -13,7 +13,7 @@ works.
 The intention of SST2K is to be able to replicate precisely the 
 experience of the original game, while allowing new features to be
 added under option control.  Therefore, be very conservative about
-what changes are visible under the 'plain' option.
+what changes are visible under the wayback option.
 
 HISTORY:
 
@@ -24,12 +24,12 @@ LRSCAN, WARP, SHIELDS, DESTRUCT, CHART, REST, DOCK, QUIT, and DAMAGE
 were in the original non-"super" version of UT FORTRAN Star Trek.
 
 Tholians were not in the original. Dave is dubious about their merits.
-(They are now controlled by OPTION_THOLIAN and turned off if the game
-type is "plain".)
+(They are now controlled by OPTION_THOLIAN and turned off if the
+wayback seetting is per-1979.)
 
 Planets and dilithium crystals were not in the original.  Dave is OK
 with this idea. (It's now controlled by OPTION_PLANETS and turned 
-off if the game type is "plain".)
+off if the wabacj setting is per-1974)
 
 Dave says the bit about the Galileo getting turned into a
 McDonald's is "consistant with our original vision".  (This has been
@@ -72,7 +72,7 @@ years of use, it was less "experimental" because the 1979
 version had a 70% success rate. However it was prone to breaking
 after use. I upgraded the deathray, but kept the original set of
 failure modes (great humor!).  (Now controlled by OPTION_DEATHRAY
-and turned off if game type is "plain".)
+and turned off if wayback is pre-.)
 
 3. The 1979 version also mentions srscan and lrscan working when
 docked (using the starbase's scanners), so I made some changes here
@@ -82,17 +82,17 @@ updates the star chart, and all radio reports will be heard. The Dock
 command will also give a report if a base is under attack.
 
 4. Tholian Web from the 1979 version.  (Now controlled by
-OPTION_THOLIAN and turned off if game type is "plain".)
+OPTION_THOLIAN and turned off by earlier wayback setting.)
 
 5. Enemies can ram the Enterprise. (Now controlled by OPTION_RAMMING
-and turned off if game type is "plain".)
+and turned off if the wayback setting is pre-1982.)
 
 6. Regular Klingons and Romulans can move in Expert and Emeritus games. 
 This code could use improvement. (Now controlled by OPTION_MVBADDY
-and turned off if game type is "plain".)
+and turned off if the wayback setting is pre-1981.)
 
 7. The deep-space probe feature from the DECUS version.  (Now controlled
-by OPTION_PROBE and turned off if game type is "plain").
+by OPTION_PROBE and turned off if the wayback setting is pre-1980).
 
 8. 'emexit' command from the 1979 version.
 

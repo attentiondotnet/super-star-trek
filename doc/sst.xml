@@ -68,10 +68,10 @@ remainder of the command line before standard input.  Thus, for
 example, you can invoke the program as</para>
 
 <programlisting>
-sst regular medium good fancy
+sst regular medium good
 </programlisting>
 
-<para>to start a regular medium game as a good player in 'fancy'
+<para>to start a regular medium game as a good player in current-year
 mode (all features enabled).</para>
 </refsect1>
 
