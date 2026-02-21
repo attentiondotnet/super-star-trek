@@ -10,4 +10,4 @@ test logs, with each corresponding checkfile having extension ".chk".
 will show context diffs when the actual output is different from the
 checkfile.
 
-"make buildregress" rebuilds all check files from their logs.
+"make rebuild" rebuilds all check files from their logs.

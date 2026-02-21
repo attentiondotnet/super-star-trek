@@ -29,6 +29,9 @@ regress:
 	done
 	@rm -f /tmp/regress
 
+summary:
+	@grep -n Test *.log
+
 coverage:
 	@coverage erase
 	@for test in $(TESTLOADS); \
