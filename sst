@@ -395,26 +395,27 @@ class Event:
 OPTION_ALL: Final[int] = 0xFFFFFFFF
 OPTION_TTY: Final[int] = 1 << 0  # old interface
 OPTION_CURSES: Final[int] = 1 << 1  # new interface
-OPTION_IOMODES: Final[int] = 1 << 2  # cover both interfaces
-OPTION_PLANETS: Final[int] = 1 << 3  # planets and mining (1974)
-OPTION_BSDTREK: Final[int] = 1 << 4  # BSD Trek features (>= 1976
-OPTION_THOLIAN: Final[int] = 1 << 5  # Tholians and their webs (UT 1979 version)
-OPTION_SUPERCMDR: Final[int] = 1 << 6  # Supercommanders (UT 1979 version)
-OPTION_PROBE: Final[int] = 1 << 7  # deep-space probes (DECUS version, 1980)
-OPTION_MVBADDY: Final[int] = 1 << 8  # more enemies can move (Almy, 1979?)
-OPTION_RAMMING: Final[int] = 1 << 9  # enemies may ram Enterprise (Almy, 1979?)
-OPTION_ALMY: Final[int] = 1 << 10  # Almy's death ray upgrade (1997?)
-OPTION_AUTOPASS: Final[int] = 1 << 11  # Autogenerate password (Almy, 1997?)
-OPTION_BASE: Final[int] = 1 << 12  # bases have good shields (Stas, 2005)
-OPTION_BLKHOLE: Final[int] = 1 << 13  # black hole may timewarp you (Stas, 2005)
-OPTION_SHOWME: Final[int] = 1 << 14  # bracket Enterprise in chart (ESR, 2005)
-OPTION_WORLDS: Final[int] = 1 << 15  # logic for inhabited worlds (ESR, 2006)
-OPTION_AUTOSCAN: Final[int] = 1 << 16  # automatic LRSCAN before CHART (ESR, 2006)
-OPTION_COLOR: Final[int] = 1 << 17  # enable color display (ESR, 2010)
-OPTION_CAPTURE: Final[int] = 1 << 18  # Enable BSD-Trek capture (Almy, 2013).
-OPTION_CLOAK: Final[int] = 1 << 19  # Enable BSD-Trek capture (Almy, 2013).
-OPTION_DOTFILL: Final[int] = 1 << 20  # fix dotfill glitch in chart (ESR, 2019)
-OPTION_ALPHAMERIC: Final[int] = 1 << 21  # Alpha Y coordinates (ESR, 2023)
+OPTION_PLANETS: Final[int] = 1 << 2  # planets and mining (1974)
+OPTION_BSDTREK: Final[int] = 1 << 3  # BSD Trek features (>= 1976
+OPTION_THOLIAN: Final[int] = 1 << 4  # Tholians and their webs (UT 1979 version)
+OPTION_SUPERCMDR: Final[int] = 1 << 5  # Supercommanders (UT 1979 version)
+OPTION_PROBE: Final[int] = 1 << 6  # deep-space probes (DECUS version, 1980)
+OPTION_MVBADDY: Final[int] = 1 << 7  # more enemies can move (Almy, 1979?)
+OPTION_RAMMING: Final[int] = 1 << 8  # enemies may ram Enterprise (Almy, 1979?)
+OPTION_ALMY: Final[int] = 1 << 9  # Almy's death ray upgrade (1997?)
+OPTION_AUTOPASS: Final[int] = 1 << 10  # Autogenerate password (Almy, 1997?)
+OPTION_BASE: Final[int] = 1 << 11  # bases have good shields (Stas, 2005)
+OPTION_BLKHOLE: Final[int] = 1 << 12  # black hole may timewarp you (Stas, 2005)
+OPTION_SHOWME: Final[int] = 1 << 13  # bracket Enterprise in chart (ESR, 2005)
+OPTION_WORLDS: Final[int] = 1 << 14  # logic for inhabited worlds (ESR, 2006)
+OPTION_AUTOSCAN: Final[int] = 1 << 15  # automatic LRSCAN before CHART (ESR, 2006)
+OPTION_COLOR: Final[int] = 1 << 16  # enable color display (ESR, 2010)
+OPTION_CAPTURE: Final[int] = 1 << 17  # Enable BSD-Trek capture (Almy, 2013).
+OPTION_CLOAK: Final[int] = 1 << 18  # Enable BSD-Trek capture (Almy, 2013).
+OPTION_DOTFILL: Final[int] = 1 << 19  # fix dotfill glitch in chart (ESR, 2019)
+OPTION_ALPHAMERIC: Final[int] = 1 << 20  # Alpha Y coordinates (ESR, 2023)
+
+OPTION_IOMODES: Final[int] = OPTION_CURSES | OPTION_TTY  # cover both interfaces
 
 option_names: Final[dict[str, tuple[int, int]]] = {
     "ALL": (OPTION_ALL, 0),
@@ -3199,7 +3200,7 @@ def nova(nov):
                             # can't move into something else
                             skip(1)
                             continue
-                        proutn(_(", buffeted to Sector %s") % newc)
+                        prout(_(", buffeted to Sector %s") % newc)
                         game.quad[neighbor.i][neighbor.j] = "."
                         game.quad[newc.i][newc.j] = iquad
                         target.move(newc)
