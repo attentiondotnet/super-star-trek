@@ -1,0 +1,366 @@
+# seed 1771728577
+# arguments regular medium good
+# SST2K version 2.8
+# Test critical hits and death by Supercommander
+# recorded by esr@snark.thyrsus.com on Sat Feb 21 21:49:37 2026
+#
+
+
+-SUPER- STAR TREK
+
+Wayback setting (press enter for current year): 
+
+
+Stardate 4721.
+
+38 Klingons.
+An unknown number of Romulans.
+And one (GULP) Super-Commander.
+14 stardates.
+5 starbases in f7  b3  b1  h2  g8  
+
+The Enterprise is currently in Quadrant f6 Sector e10
+
+Good Luck!
+  YOU'LL NEED IT.
+COMMAND> chart
+       STAR CHART FOR THE KNOWN GALAXY
+      1    2    3    4    5    6    7    8
+a | ...  ...  ...  ...  ...  ...  ...  ...   |
+b | .1.  ...  .1.  ...  ...  ...  ...  ...   |
+c | ...  ...  ...  ...  ...  ...  ...  ...   |
+d | ...  ...  ...  ...  ...  ...  ...  ...   |
+e | ...  ...  ...  ...  ..1  ..2  ..3  ...   |
+f | ...  ...  ...  ...  ..7 <..7> .15  ...   |
+g | ...  ...  ...  ...  906  ..1  ..2  .1.   |
+h | ...  .1.  ...  ...  ...  ...  ...  ...   |
+
+COMMAND> shields up
+Shields raised.
+COMMAND> m a j1
+
+
+[ANNOUNCEMENT ARRIVING...]
+Lt. Uhura-  "Captain, Starfleet Intelligence reports
+   a planet in Quadrant e8 has been destroyed
+   by the Super-commander."
+COMMAND> 
+COMMAND> m a d10
+
+COMMAND> m e8 a1
+
+Beg your pardon, Captain?
+COMMAND> m a e8 1 1
+
+Ensign Chekov- "Course laid in, Captain."
+
+Entering Quadrant e8.
+
+22 unit hit from Klingon at e1
+
+25 unit hit from Klingon at e6
+
+
+Energy left 4374    shields up 79%,   torpedoes left 10
+
+50 unit hit from Klingon at b2
+
+52 unit hit from Klingon at e1
+
+43 unit hit from Klingon at e6
+
+
+Energy left 4227    shields up 65%,   torpedoes left 10
+
+[ANNOUNCEMENT ARRIVING...]
+Lt. Uhura-  "Captain, Starfleet Intelligence reports
+   the Super-commander is in Quadrant f8.
+COMMAND> phasers
+
+Weapons Officer Sulu-  "High-speed shield control enabled, sir."
+Manual or automatic? a
+Phasers locked on target. Energy available: 3601.89
+565 units required. Units to fire= 565
+
+Shields lowered.
+
+124 unit hit on Klingon at Sector b2
+***Klingon at Sector b2 destroyed.
+102 unit hit on Klingon at Sector e6
+***Mr. Spock-  "Captain, the vessel at Sector e6
+   has just lost its firepower."
+141 expended on empty space.
+
+Shields raised.
+
+62 unit hit from Klingon at e1
+
+
+Energy left 2974    shields up 61%,   torpedoes left 10
+COMMAND> m a a6
+
+
+31 unit hit from Klingon at e1
+
+
+Energy left 2942    shields up 60%,   torpedoes left 10
+COMMAND> torp
+10 torpedoes left.
+Number of torpedoes to fire- 1
+Target sector for torpedo number 1- e6
+
+Torpedo track- b6   c6   d6   
+e6   
+***Klingon at Sector e6 destroyed.
+
+14 unit hit from Klingon at e1
+
+
+Energy left 2802    shields up 59%,   torpedoes left 9
+COMMAND> capture
+Fat chance, captain!
+COMMAND> phasers
+
+Weapons Officer Sulu-  "High-speed shield control enabled, sir."
+Manual or automatic? a
+Phasers locked on target. Energy available: 2602.81
+111 units required. Units to fire= 111
+
+Shields lowered.
+
+103 unit hit on Klingon at Sector e1
+***Klingon at Sector e1 destroyed.
+
+Shields raised.
+COMMAND> chart
+       STAR CHART FOR THE KNOWN GALAXY
+      1    2    3    4    5    6    7    8
+a | ...  ...  ...  ...  ...  ...  ...  ...   |
+b | .1.  ...  .1.  ...  ...  ...  ...  ...   |
+c | ...  ...  ...  ...  ...  ...  ...  ...   |
+d | ...  ...  ...  ...  ...  ...  ..6  ..5   |
+e | ...  ...  ...  ...  ..1  ..2  ..3 <..4>  |
+f | ...  ...  ...  ...  ..7  ..7  .15  405   |
+g | ...  ...  ...  ...  906  ..1  102  .1.   |
+h | ...  .1.  ...  ...  ...  ...  ...  ...   |
+
+COMMAND> m a e3
+
+COMMAND> chart
+       STAR CHART FOR THE KNOWN GALAXY
+      1    2    3    4    5    6    7    8
+a | ...  ...  ...  ...  ...  ...  ...  ...   |
+b | .1.  ...  .1.  ...  ...  ...  ...  ...   |
+c | ...  ...  ...  ...  ...  ...  ...  ...   |
+d | ...  ...  ...  ...  ...  ...  ..6  ..5   |
+e | ...  ...  ...  ...  ..1  ..2  ..3 <..4>  |
+f | ...  ...  ...  ...  ..7  107  .15  405   |
+g | ...  ...  ...  ...  906  ..1  ..2  .1.   |
+h | ...  .1.  ...  ...  ...  ...  ...  ...   |
+
+COMMAND> m a f8 a1
+
+Ensign Chekov- "Course laid in, Captain."
+
+Entering Quadrant f8.
+
+128 unit hit from Commander at e7
+
+62 unit hit from Klingon at h5
+
+22 unit hit from Klingon at j7
+
+25 unit hit from Klingon at j8
+
+
+Energy left 2128    shields up 49%,   torpedoes left 9
+
+108 unit hit from Commander at e7
+
+46 unit hit from Klingon at h5
+
+26 unit hit from Klingon at j7
+
+26 unit hit from Klingon at j8
+
+
+[CONTINUE?]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Energy left 1920    shields up 43%,   torpedoes left 9
+COMMAND> torp
+9 torpedoes left.
+Number of torpedoes to fire- 3
+Target sector for torpedo number 1- e7
+Target sector for torpedo number 2- h5
+Target sector for torpedo number 3- j7
+
+Track for torpedo number 1-  b2   b3   c4   
+d5   e6   e7   
+***Commander at Sector e7 uses anti-photon device;
+   torpedo neutralized.
+
+Track for torpedo number 2-  b2   c2   d3   
+e3   f4   g4   h5   
+***Klingon at Sector h5 destroyed.
+
+Track for torpedo number 3-  b2   c2   d3   
+e4   f5   
+Star at Sector f5 novas.
+*** Commander from Sector d6 advances to Sector d6.
+
+122 unit hit from Commander at d6
+
+20 unit hit from Klingon at j7
+
+11 unit hit from Klingon at j8
+
+
+Energy left 1606    shields up 39%,   torpedoes left 6
+COMMAND> torp
+6 torpedoes left.
+Number of torpedoes to fire- 3
+Target sector for torpedo number 1- d6
+Target sector for torpedo number 2- j7
+Target sector for torpedo number 3- j8
+
+Track for torpedo number 1-  b2   b3   c4   
+c5   d6   
+***Commander at Sector d6 destroyed.
+
+Track for torpedo number 2-  b2   c2   d3   
+e4   f4   g5   h6   i6   
+j7   
+***Klingon at Sector j7 destroyed.
+
+Track for torpedo number 3-  b2   c3   d4   
+e4   f5   g6   h7   i8   
+j9   
+Star at Sector j9 novas.
+***Klingon at Sector j8 destroyed.
+COMMAND> chart
+       STAR CHART FOR THE KNOWN GALAXY
+      1    2    3    4    5    6    7    8
+a | ...  ...  ...  ...  ...  ...  ...  ...   |
+b | .1.  ...  .1.  ...  ...  ...  ...  ...   |
+c | ...  ...  ...  ...  ...  ...  ...  ...   |
+d | ...  ...  ...  ...  ...  ...  ..6  ..5   |
+e | ...  ...  ...  ...  ..1  ..2  ..3  ..4   |
+f | ...  ...  ...  ...  ..7  107  .15 <..3>  |
+g | ...  ...  ...  ...  906  ..1  ..2  .15   |
+h | ...  .1.  ...  ...  ...  ...  ...  ...   |
+
+COMMAND> shields down
+Shields lowered.
+COMMAND> chart
+       STAR CHART FOR THE KNOWN GALAXY
+      1    2    3    4    5    6    7    8
+a | ...  ...  ...  ...  ...  ...  ...  ...   |
+b | .1.  ...  .1.  ...  ...  ...  ...  ...   |
+c | ...  ...  ...  ...  ...  ...  ...  ...   |
+d | ...  ...  ...  ...  ...  ...  ..6  ..5   |
+e | ...  ...  ...  ...  ..1  ..2  ..3  ..4   |
+f | ...  ...  ...  ...  ..7  107  .15 <..3>  |
+g | ...  ...  ...  ...  906  ..1  ..2  .15   |
+h | ...  .1.  ...  ...  ...  ...  ...  ...   |
+
+COMMAND> m a f6 a10
+
+Ensign Chekov- "Course laid in, Captain."
+
+Entering Quadrant f6.
+
+827 unit hit from Super-commander at e10
+
+***CRITICAL HIT--Transporter and D. S. Probe damaged.
+
+Energy left 779    shields down 39%,   torpedoes left 3
+
+Mc Coy-  "Sickbay to bridge.  We suffered 11 casualties
+   in that last attack."
+
+573 unit hit from Super-commander at e10
+
+***CRITICAL HIT--Warp Engines damaged.
+
+Energy left 205    shields down 39%,   torpedoes left 3
+
+Mc Coy-  "Sickbay to bridge.  We suffered 2 casualties
+   in that last attack."
+COMMAND> shields up
+Shields raised.
+*** Super-commander from Sector c10 advances to Sector c10.
+
+412 unit hit from Super-commander at c10
+
+***CRITICAL HIT--Photon Tubes damaged.
+
+
+
+It is stardate 4723.9.
+
+The Enterprise has been destroyed in battle.
+
+Dulce et decorum est pro patria mori.
+The Federation will be destroyed.
+
+
+Your score --
+     6 ordinary Klingons destroyed           60
+     1 Klingon commanders destroyed          50
+  2.62 Klingons per stardate               1312
+     2 stars destroyed by your action       -10
+    13 casualties incurred                  -13
+     1 ship(s) lost or destroyed           -100
+Penalty for getting yourself killed        -200
+[CONTINUE?]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+TOTAL SCORE                                1096
+
+May the Great Bird of the Galaxy roost upon your home planet.
