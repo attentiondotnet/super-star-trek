@@ -3871,6 +3871,7 @@ status_window: curses.window | None = None  # The status window itself
 lrscan_window: curses.window | None = None  # Long range scan
 message_window: curses.window | None = None  # Main window for scrolling text
 prompt_window: curses.window | None = None  # Prompt window at bottom of display
+chart_window: curses.window | None = None  # Galaxy chart
 curwnd: curses.window | None = None
 
 
@@ -3905,13 +3906,19 @@ def iostart():
             curses.init_pair(curses.COLOR_BLUE, curses.COLOR_BLUE, -1)
             curses.init_pair(curses.COLOR_YELLOW, curses.COLOR_YELLOW, -1)
         global fullscreen_window, srscan_window, report_window, status_window
-        global lrscan_window, message_window, prompt_window
+        global lrscan_window, message_window, prompt_window, chart_window
         fullscreen_window = stdscr
         srscan_window = curses.newwin(12, 25, 0, 0)
         report_window = curses.newwin(11, 0, 1, 25)
         status_window = curses.newwin(10, 0, 1, 39)
         lrscan_window = curses.newwin(5, 0, 0, 64)
-        message_window = curses.newwin(0, 0, 12, 0)
+        panelheight = 12
+        chartheight = 0
+        chart_window = None
+        if rows > 40:  # Allows a minimum of 18 lines of scrolling text
+            chartheight = 10
+            chart_window = curses.newwin(chartheight, 0, panelheight, 0)
+        message_window = curses.newwin(0, 0, panelheight + chartheight, 0)
         prompt_window = curses.newwin(1, 0, rows - 2, 0)
         message_window.scrollok(True)
         setwnd(fullscreen_window)
@@ -4063,6 +4070,8 @@ def setwnd(wnd):
                 legend = "message"
             elif wnd == prompt_window:
                 legend = "prompt"
+            elif wnd == chart_window:
+                legend = "chart"
             else:
                 legend = "unknown"
             logfp.write("#curses: setwnd(%s)\n" % legend)
@@ -4146,11 +4155,15 @@ def highvideo():
 def drawmaps(mode):
     "Hook to be called after moving to redraw maps."
     if game.options & OPTION_CURSES:  # pragma: no cover
-        if mode == 1:
+        if mode == 1:  # Ordinary refesh before each commabd
             sensor()
         setwnd(srscan_window)
         curwnd.move(0, 0)
         srscan()
+        if chart_window:
+            setwnd(chart_window)
+            curwnd.move(0, 0)
+            chart()
         if mode != 2:
             setwnd(status_window)
             status_window.clear()
