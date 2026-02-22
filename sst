@@ -7726,11 +7726,11 @@ if __name__ == "__main__":
                         scanner.push("\n")
                         freeze(False)
                 scanner.chew()
-                if game.options & OPTION_TTY:
-                    proutn(_("Do you want to play again? "))
-                    if not ja():
-                        break
-                else:
+                # This isn't just noise. It keeps the
+                # curses interface from popping like a soap
+                # buble on a win-lose condition.
+                proutn(_("Do you want to play again? "))
+                if not ja():
                     break
             skip(1)
             prout(_("May the Great Bird of the Galaxy roost upon your home planet."))
