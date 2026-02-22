@@ -3860,6 +3860,7 @@ def plaque():
 # Code from io.c begins here
 
 rows: int = 0  # for paging
+columns: int = 0
 linecount: int = 0  # for paging
 stdscr: curses.window | None = None
 replayfp: io.TextIOBase | None = None
@@ -3874,16 +3875,19 @@ curwnd: curses.window | None = None
 
 
 def iostart():
-    global stdscr, rows
+    global stdscr, rows, columns
     gettext.bindtextdomain("sst", "/usr/local/share/locale")
     gettext.textdomain("sst")
-    (columns, rows) = os.get_terminal_size()
+    try:
+        (columns, rows) = os.get_terminal_size()
+    except OSError:
+        pass
     if not (game.options & OPTION_CURSES):
         pass
     elif columns < 80:
         game.options |= OPTION_TTY
         game.options &= ~OPTION_CURSES
-        prout(_(f"Terminal is not wide enough for fullscreen."))
+        prout(_("Terminal is not wide enough for fullscreen."))
     else:  # pragma: no cover
         stdscr = curses.initscr()
         stdscr.keypad(True)
