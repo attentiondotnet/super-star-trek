@@ -3877,12 +3877,13 @@ def iostart():
     global stdscr, rows
     gettext.bindtextdomain("sst", "/usr/local/share/locale")
     gettext.textdomain("sst")
+    (columns, rows) = os.get_terminal_size()
     if not (game.options & OPTION_CURSES):
-        ln_env = os.getenv("LINES")
-        if ln_env:
-            rows = ln_env
-        else:
-            rows = 25
+        pass
+    elif columns < 80:
+        game.options |= OPTION_TTY
+        game.options &= ~OPTION_CURSES
+        prout(_(f"Terminal is not wide enough for fullscreen."))
     else:  # pragma: no cover
         stdscr = curses.initscr()
         stdscr.keypad(True)
@@ -3901,7 +3902,6 @@ def iostart():
             curses.init_pair(curses.COLOR_YELLOW, curses.COLOR_YELLOW, -1)
         global fullscreen_window, srscan_window, report_window, status_window
         global lrscan_window, message_window, prompt_window
-        (rows, _columns) = stdscr.getmaxyx()
         fullscreen_window = stdscr
         srscan_window = curses.newwin(12, 25, 0, 0)
         report_window = curses.newwin(11, 0, 1, 25)
