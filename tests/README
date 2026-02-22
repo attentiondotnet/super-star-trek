@@ -6,6 +6,9 @@ corresponding check file is just the output stimulated by the log.
 All files with extension ".log" in this directory will be treated as
 test logs, with each corresponding checkfile having extension ".chk".
 
+Test files should end with a quit, otherwise replay sometinmes hangs.
+It's not clear why.
+
 "make regress" checks that the output of the logfiles is stable. It
 will show context diffs when the actual output is different from the
 checkfile.
