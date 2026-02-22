@@ -67,10 +67,10 @@ dist: sst-$(VERSION).tar.gz
 check: pylint
 	@cd tests >/dev/null; $(MAKE) --quiet
 
-DOCS    = README COPYING NEWS doc/HACKING doc/sst-doc.xml doc/sst-layer.xsl doc/sst.xml
+DOCS    = README COPYING NEWS.adoc doc/HACKING doc/sst-doc.xml doc/sst-layer.xsl doc/sst.xml
 SOURCES = sst Makefile replay doc/makehelp.py control $(DOCS)
 
-NEWSVERSION=$(shell sed -n <NEWS '/^[0-9]/s/:.*//p' | head -1)
+NEWSVERSION=$(shell sed -n <NEWS.adoc '/^[0-9]/s/:.*//p' | head -1)
 
 SHIPPER = version=$(VERSION) bkgimage=lpt.jpg
 

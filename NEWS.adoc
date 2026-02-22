@@ -1,4 +1,4 @@
-			SST2K project news.
+= SST2K project news.
 
 Repository head::
    Documentation completely spellchecked.
@@ -8,7 +8,7 @@ Repository head::
    Fix a bug that prevented promotion of enemies from having much impact.
    Prevent several divide-by-zeros in (possibly unreachable) edge cases.
 
-2.8: 2024-02-10:
+2.8: 2024-02-10::
     Fix for enemy dispersion on torpedo hits.
     Re-conform to the documentation by removing the .py estension from sst.
     Fancy-mode coordinates can have the Y as a letter, e,g. "c4" = "3 - 4".
