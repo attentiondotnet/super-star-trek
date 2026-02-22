@@ -2594,10 +2594,11 @@ def events():
                 game.iscraft = "removed"
             else:
                 prout(_("Galileo, left on the planet surface, is well hidden."))
+        # Copy to avoid aliasing commander coords that can be invalidated later.
         if evcode == FSPY:
-            game.quadrant = game.state.kscmdr
+            game.quadrant = copy.copy(game.state.kscmdr)
         else:
-            game.quadrant = game.state.kcmdr[i]
+            game.quadrant = copy.copy(game.state.kcmdr[i])
         game.sector = randplace(QUADSIZE)
         prout(
             crmshp()
