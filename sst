@@ -3965,7 +3965,14 @@ def pause_game():
         sys.stdout.write("\n")
         proutn(prompt)
         if not replayfp:
-            input()
+            try:
+                linein = input()
+            except EOFError:
+                linein = ""
+            if linein and "scanner" in globals():
+                tokens = linein.lstrip().split()
+                if tokens:
+                    scanner.inqueue = tokens + ["\n"] + scanner.inqueue
         sys.stdout.write("\n" * rows)
         linecount = 0
 
