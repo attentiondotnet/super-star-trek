@@ -1,8 +1,8 @@
-# seed 1692093957
-# arguments regular medium novice 2023
+# seed 1692263971
+# arguments regular medium expert 2023
 # SST2K version 2.7
-# Test edge and failure cases in coordinate parsing
-# recorded by esr@snark.thyrsus.com on Tue Aug 15 06:05:57 2023
+# Test death ray (successful)
+# recorded by esr@snark.thyrsus.com on Thu Aug 17 05:19:31 2023
 #
 
 
@@ -10,52 +10,44 @@
 
 
 
-It is stardate 2877. The Federation is being attacked by
-a deadly Klingon invasion force. As captain of the United
-Starship U.S.S. Enterprise, it is your mission to seek out
-and destroy this invasion force of 9 battle cruisers.
-You have an initial allotment of 14 stardates to complete
-your mission.  As you proceed you may be given more time.
+Stardate 4176.
 
-You will have 2 supporting starbases.
-Starbase locations-  b1  b5  
+57 Klingons.
+An unknown number of Romulans.
+And one (GULP) Super-Commander.
+14 stardates.
+4 starbases in h5  d5  h8  b7  
 
-The Enterprise is currently in Quadrant b6 Sector c3
+The Enterprise is currently in Quadrant g7 Sector e6
 
 Good Luck!
-COMMAND> sr
-     Short-range scan
-    1 2 3 4 5 6 7 8 9 10
-a   . . . . . . . . . . 
-b   . . . * . . . . . . 
-c   . . E . .   . . . . 
-d   . . . . . . . . . . 
-e   . . . . . . . . . . 
-f   . . . . .   . . . . 
-g   . . . . . . . . . . 
-h   . . . . . . . . . . 
-i   . @ . . . . . . . . 
-j   . . . . . . . . * . 
-COMMAND> m a a 3
+  YOU'LL NEED IT.
+COMMAND> deathray
 
-Beg your pardon, Captain?
-COMMAND> m a a3
+Spock-  "Captain, the 'Experimental Death Ray'
+  is highly unpredictible.  Considering the alternatives,
+  are you sure this is wise?" y
+Spock-  "Acknowledged."
 
-COMMAND> sr
-     Short-range scan
-    1 2 3 4 5 6 7 8 9 10
-a   . . E . . . . . . . 
-b   . . . * . . . . . . 
-c   . . . . .   . . . . 
-d   . . . . . . . . . . 
-e   . . . . . . . . . . 
-f   . . . . .   . . . . 
-g   . . . . . . . . . . 
-h   . . . . . . . . . . 
-i   . @ . . . . . . . . 
-j   . . . . . . . . * . 
-COMMAND> m a a10
+WHOOEE ... WHOOEE ... WHOOEE ... WHOOEE
+Crew scrambles in emergency preparation.
+Spock and Scotty ready the death ray and
+prepare to channel all ship's power to the device.
 
+Spock-  "Preparations complete, sir."
+Kirk-  "Engage!"
+
+WHIRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+Sulu- "Captain!  It's working!"
+
+***Klingon at Sector j8 destroyed.
+***Klingon at Sector h2 destroyed.
+***Klingon at Sector b4 destroyed.
+***Klingon at Sector b8 destroyed.
+***Klingon at Sector e9 destroyed.
+Ensign Chekov-  "Congratulations, Captain!"
+Spock-  "Captain, I believe the `Experimental Death Ray'
+   has been rendered nonfunctional."
 COMMAND> quit
 
 May the Great Bird of the Galaxy roost upon your home planet.

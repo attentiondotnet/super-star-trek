@@ -1,57 +1,335 @@
-# seed 1692263709
-# arguments regular medium expert 2023
-# SST2K version 2.7
-# Test death ray - fail (mutation)
-# recorded by esr@snark.thyrsus.com on Thu Aug 17 05:15:09 2023
+# seed 1309
+# arguments
+# SST2K version 2.8
+# Test death via life-support exhaustion (ChatGPT-5.2)
 #
 
 
 -SUPER- STAR TREK
 
+Would you like a regular, tournament, or saved game? r
+Would you like a Short, Medium, or Long game? s
+Are you a Novice, Fair, Good, Expert, or Emeritus player? e
+Wayback setting (press enter for current year): 2023
 
 
-Stardate 3851.
+Stardate 4747.
 
-60 Klingons.
+30 Klingons.
 An unknown number of Romulans.
 And one (GULP) Super-Commander.
-14 stardates.
-6 starbases in f5  a2  h1  e6  g4  b6  
+7 stardates.
+5 starbases in f7  c3  b8  h8  b1  
 
-The Enterprise is currently in Quadrant f1 Sector f6
+The Enterprise is currently in Quadrant e1 Sector g5
 
 Good Luck!
   YOU'LL NEED IT.
-COMMAND> deathray
+COMMAND> debug
+COMMAND> n
+LEGAL COMMANDS ARE:
+SRSCAN       STATUS       REQUEST      LRSCAN       
+PHASERS      TORPEDO      PHOTONS      MOVE         SHIELDS      
+DOCK         DAMAGES      CHART        IMPULSE      REST         
+WARP         SENSORS      ORBIT        TRANSPORT    MINE         
+CRYSTALS     SHUTTLE      PLANETS      REPORT       COMPUTER     
+COMMANDS     EMEXIT       PROBE        SAVE         FREEZE       
+OPTIONS      ABANDON      DESTRUCT     DEATHRAY     CAPTURE      
+CLOAK        DEBUG        MAYDAY       SOS          CALL         
+QUIT         HELP         SCORE        CURSES                    
 
-Spock-  "Captain, the 'Experimental Death Ray'
-  is highly unpredictible.  Considering the alternatives,
-  are you sure this is wise?" y
-Spock-  "Acknowledged."
+COMMAND> n
+LEGAL COMMANDS ARE:
+SRSCAN       STATUS       REQUEST      LRSCAN       
+PHASERS      TORPEDO      PHOTONS      MOVE         SHIELDS      
+DOCK         DAMAGES      CHART        IMPULSE      REST         
+WARP         SENSORS      ORBIT        TRANSPORT    MINE         
+CRYSTALS     SHUTTLE      PLANETS      REPORT       COMPUTER     
+COMMANDS     EMEXIT       PROBE        SAVE         FREEZE       
+OPTIONS      ABANDON      DESTRUCT     DEATHRAY     CAPTURE      
+CLOAK        DEBUG        MAYDAY       SOS          CALL         
+QUIT         HELP         SCORE        CURSES                    
 
-WHOOEE ... WHOOEE ... WHOOEE ... WHOOEE
-Crew scrambles in emergency preparation.
-Spock and Scotty ready the death ray and
-prepare to channel all ship's power to the device.
+COMMAND> n
+LEGAL COMMANDS ARE:
+SRSCAN       STATUS       REQUEST      LRSCAN       
+PHASERS      TORPEDO      PHOTONS      MOVE         SHIELDS      
+DOCK         DAMAGES      CHART        IMPULSE      REST         
+WARP         SENSORS      ORBIT        TRANSPORT    MINE         
+CRYSTALS     SHUTTLE      PLANETS      REPORT       COMPUTER     
+COMMANDS     EMEXIT       PROBE        SAVE         FREEZE       
+OPTIONS      ABANDON      DESTRUCT     DEATHRAY     CAPTURE      
+CLOAK        DEBUG        MAYDAY       SOS          CALL         
+QUIT         HELP         SCORE        CURSES                    
 
-Spock-  "Preparations complete, sir."
-Kirk-  "Engage!"
+COMMAND> y
+LEGAL COMMANDS ARE:
+SRSCAN       STATUS       REQUEST      LRSCAN       
+PHASERS      TORPEDO      PHOTONS      MOVE         SHIELDS      
+DOCK         DAMAGES      CHART        IMPULSE      REST         
+WARP         SENSORS      ORBIT        TRANSPORT    MINE         
+CRYSTALS     SHUTTLE      PLANETS      REPORT       COMPUTER     
+COMMANDS     EMEXIT       PROBE        SAVE         FREEZE       
+OPTIONS      ABANDON      DESTRUCT     DEATHRAY     CAPTURE      
+CLOAK        DEBUG        MAYDAY       SOS          CALL         
+QUIT         HELP         SCORE        CURSES                    
 
-WHIRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
-Sulu- "Captain!  Yagabandaghangrapl, brachriigringlanbla!"
-Lt. Uhura-  "Graaeek!  Graaeek!"
+COMMAND> n
+LEGAL COMMANDS ARE:
+SRSCAN       STATUS       REQUEST      LRSCAN       
+PHASERS      TORPEDO      PHOTONS      MOVE         SHIELDS      
+DOCK         DAMAGES      CHART        IMPULSE      REST         
+WARP         SENSORS      ORBIT        TRANSPORT    MINE         
+CRYSTALS     SHUTTLE      PLANETS      REPORT       COMPUTER     
+COMMANDS     EMEXIT       PROBE        SAVE         FREEZE       
+OPTIONS      ABANDON      DESTRUCT     DEATHRAY     CAPTURE      
+CLOAK        DEBUG        MAYDAY       SOS          CALL         
+QUIT         HELP         SCORE        CURSES                    
 
-Spock-  "Fascinating!  . . . All humans aboard
-  have apparently been transformed into strange mutations.
-  Vulcans do not seem to be affected.
+COMMAND> n
+LEGAL COMMANDS ARE:
+SRSCAN       STATUS       REQUEST      LRSCAN       
+PHASERS      TORPEDO      PHOTONS      MOVE         SHIELDS      
+DOCK         DAMAGES      CHART        IMPULSE      REST         
+WARP         SENSORS      ORBIT        TRANSPORT    MINE         
+CRYSTALS     SHUTTLE      PLANETS      REPORT       COMPUTER     
+COMMANDS     EMEXIT       PROBE        SAVE         FREEZE       
+OPTIONS      ABANDON      DESTRUCT     DEATHRAY     CAPTURE      
+CLOAK        DEBUG        MAYDAY       SOS          CALL         
+QUIT         HELP         SCORE        CURSES                    
 
-Kirk-  "Raauch!  Raauch!"
+COMMAND> n
+LEGAL COMMANDS ARE:
+SRSCAN       STATUS       REQUEST      LRSCAN       
+PHASERS      TORPEDO      PHOTONS      MOVE         SHIELDS      
+DOCK         DAMAGES      CHART        IMPULSE      REST         
+WARP         SENSORS      ORBIT        TRANSPORT    MINE         
+CRYSTALS     SHUTTLE      PLANETS      REPORT       COMPUTER     
+COMMANDS     EMEXIT       PROBE        SAVE         FREEZE       
+OPTIONS      ABANDON      DESTRUCT     DEATHRAY     CAPTURE      
+CLOAK        DEBUG        MAYDAY       SOS          CALL         
+QUIT         HELP         SCORE        CURSES                    
+
+COMMAND> n
+LEGAL COMMANDS ARE:
+SRSCAN       STATUS       REQUEST      LRSCAN       
+PHASERS      TORPEDO      PHOTONS      MOVE         SHIELDS      
+DOCK         DAMAGES      CHART        IMPULSE      REST         
+WARP         SENSORS      ORBIT        TRANSPORT    MINE         
+CRYSTALS     SHUTTLE      PLANETS      REPORT       COMPUTER     
+COMMANDS     EMEXIT       PROBE        SAVE         FREEZE       
+OPTIONS      ABANDON      DESTRUCT     DEATHRAY     CAPTURE      
+CLOAK        DEBUG        MAYDAY       SOS          CALL         
+QUIT         HELP         SCORE        CURSES                    
+
+COMMAND> y
+LEGAL COMMANDS ARE:
+SRSCAN       STATUS       REQUEST      LRSCAN       
+PHASERS      TORPEDO      PHOTONS      MOVE         SHIELDS      
+DOCK         DAMAGES      CHART        IMPULSE      REST         
+WARP         SENSORS      ORBIT        TRANSPORT    MINE         
+CRYSTALS     SHUTTLE      PLANETS      REPORT       COMPUTER     
+COMMANDS     EMEXIT       PROBE        SAVE         FREEZE       
+OPTIONS      ABANDON      DESTRUCT     DEATHRAY     CAPTURE      
+CLOAK        DEBUG        MAYDAY       SOS          CALL         
+QUIT         HELP         SCORE        CURSES                    
+
+COMMAND> n
+LEGAL COMMANDS ARE:
+SRSCAN       STATUS       REQUEST      LRSCAN       
+PHASERS      TORPEDO      PHOTONS      MOVE         SHIELDS      
+DOCK         DAMAGES      CHART        IMPULSE      REST         
+WARP         SENSORS      ORBIT        TRANSPORT    MINE         
+CRYSTALS     SHUTTLE      PLANETS      REPORT       COMPUTER     
+COMMANDS     EMEXIT       PROBE        SAVE         FREEZE       
+OPTIONS      ABANDON      DESTRUCT     DEATHRAY     CAPTURE      
+CLOAK        DEBUG        MAYDAY       SOS          CALL         
+QUIT         HELP         SCORE        CURSES                    
+
+COMMAND> n
+LEGAL COMMANDS ARE:
+SRSCAN       STATUS       REQUEST      LRSCAN       
+PHASERS      TORPEDO      PHOTONS      MOVE         SHIELDS      
+DOCK         DAMAGES      CHART        IMPULSE      REST         
+WARP         SENSORS      ORBIT        TRANSPORT    MINE         
+CRYSTALS     SHUTTLE      PLANETS      REPORT       COMPUTER     
+COMMANDS     EMEXIT       PROBE        SAVE         FREEZE       
+OPTIONS      ABANDON      DESTRUCT     DEATHRAY     CAPTURE      
+CLOAK        DEBUG        MAYDAY       SOS          CALL         
+QUIT         HELP         SCORE        CURSES                    
+
+COMMAND> n
+LEGAL COMMANDS ARE:
+SRSCAN       STATUS       REQUEST      LRSCAN       
+PHASERS      TORPEDO      PHOTONS      MOVE         SHIELDS      
+DOCK         DAMAGES      CHART        IMPULSE      REST         
+WARP         SENSORS      ORBIT        TRANSPORT    MINE         
+CRYSTALS     SHUTTLE      PLANETS      REPORT       COMPUTER     
+COMMANDS     EMEXIT       PROBE        SAVE         FREEZE       
+OPTIONS      ABANDON      DESTRUCT     DEATHRAY     CAPTURE      
+CLOAK        DEBUG        MAYDAY       SOS          CALL         
+QUIT         HELP         SCORE        CURSES                    
+
+COMMAND> n
+LEGAL COMMANDS ARE:
+SRSCAN       STATUS       REQUEST      LRSCAN       
+PHASERS      TORPEDO      PHOTONS      MOVE         SHIELDS      
+DOCK         DAMAGES      CHART        IMPULSE      REST         
+WARP         SENSORS      ORBIT        TRANSPORT    MINE         
+CRYSTALS     SHUTTLE      PLANETS      REPORT       COMPUTER     
+COMMANDS     EMEXIT       PROBE        SAVE         FREEZE       
+OPTIONS      ABANDON      DESTRUCT     DEATHRAY     CAPTURE      
+CLOAK        DEBUG        MAYDAY       SOS          CALL         
+QUIT         HELP         SCORE        CURSES                    
+
+COMMAND> n
+LEGAL COMMANDS ARE:
+SRSCAN       STATUS       REQUEST      LRSCAN       
+PHASERS      TORPEDO      PHOTONS      MOVE         SHIELDS      
+DOCK         DAMAGES      CHART        IMPULSE      REST         
+WARP         SENSORS      ORBIT        TRANSPORT    MINE         
+CRYSTALS     SHUTTLE      PLANETS      REPORT       COMPUTER     
+COMMANDS     EMEXIT       PROBE        SAVE         FREEZE       
+OPTIONS      ABANDON      DESTRUCT     DEATHRAY     CAPTURE      
+CLOAK        DEBUG        MAYDAY       SOS          CALL         
+QUIT         HELP         SCORE        CURSES                    
+
+COMMAND> n
+LEGAL COMMANDS ARE:
+SRSCAN       STATUS       REQUEST      LRSCAN       
+PHASERS      TORPEDO      PHOTONS      MOVE         SHIELDS      
+DOCK         DAMAGES      CHART        IMPULSE      REST         
+WARP         SENSORS      ORBIT        TRANSPORT    MINE         
+CRYSTALS     SHUTTLE      PLANETS      REPORT       COMPUTER     
+COMMANDS     EMEXIT       PROBE        SAVE         FREEZE       
+OPTIONS      ABANDON      DESTRUCT     DEATHRAY     CAPTURE      
+CLOAK        DEBUG        MAYDAY       SOS          CALL         
+QUIT         HELP         SCORE        CURSES                    
+
+COMMAND> n
+LEGAL COMMANDS ARE:
+SRSCAN       STATUS       REQUEST      LRSCAN       
+PHASERS      TORPEDO      PHOTONS      MOVE         SHIELDS      
+DOCK         DAMAGES      CHART        IMPULSE      REST         
+WARP         SENSORS      ORBIT        TRANSPORT    MINE         
+CRYSTALS     SHUTTLE      PLANETS      REPORT       COMPUTER     
+COMMANDS     EMEXIT       PROBE        SAVE         FREEZE       
+OPTIONS      ABANDON      DESTRUCT     DEATHRAY     CAPTURE      
+CLOAK        DEBUG        MAYDAY       SOS          CALL         
+QUIT         HELP         SCORE        CURSES                    
+
+COMMAND> n
+LEGAL COMMANDS ARE:
+SRSCAN       STATUS       REQUEST      LRSCAN       
+PHASERS      TORPEDO      PHOTONS      MOVE         SHIELDS      
+DOCK         DAMAGES      CHART        IMPULSE      REST         
+WARP         SENSORS      ORBIT        TRANSPORT    MINE         
+CRYSTALS     SHUTTLE      PLANETS      REPORT       COMPUTER     
+COMMANDS     EMEXIT       PROBE        SAVE         FREEZE       
+OPTIONS      ABANDON      DESTRUCT     DEATHRAY     CAPTURE      
+CLOAK        DEBUG        MAYDAY       SOS          CALL         
+QUIT         HELP         SCORE        CURSES                    
+
+COMMAND> n
+LEGAL COMMANDS ARE:
+SRSCAN       STATUS       REQUEST      LRSCAN       
+PHASERS      TORPEDO      PHOTONS      MOVE         SHIELDS      
+DOCK         DAMAGES      CHART        IMPULSE      REST         
+WARP         SENSORS      ORBIT        TRANSPORT    MINE         
+CRYSTALS     SHUTTLE      PLANETS      REPORT       COMPUTER     
+COMMANDS     EMEXIT       PROBE        SAVE         FREEZE       
+OPTIONS      ABANDON      DESTRUCT     DEATHRAY     CAPTURE      
+CLOAK        DEBUG        MAYDAY       SOS          CALL         
+QUIT         HELP         SCORE        CURSES                    
+
+COMMAND> n
+LEGAL COMMANDS ARE:
+SRSCAN       STATUS       REQUEST      LRSCAN       
+PHASERS      TORPEDO      PHOTONS      MOVE         SHIELDS      
+DOCK         DAMAGES      CHART        IMPULSE      REST         
+WARP         SENSORS      ORBIT        TRANSPORT    MINE         
+CRYSTALS     SHUTTLE      PLANETS      REPORT       COMPUTER     
+COMMANDS     EMEXIT       PROBE        SAVE         FREEZE       
+OPTIONS      ABANDON      DESTRUCT     DEATHRAY     CAPTURE      
+CLOAK        DEBUG        MAYDAY       SOS          CALL         
+QUIT         HELP         SCORE        CURSES                    
+
+COMMAND> n
+LEGAL COMMANDS ARE:
+SRSCAN       STATUS       REQUEST      LRSCAN       
+PHASERS      TORPEDO      PHOTONS      MOVE         SHIELDS      
+DOCK         DAMAGES      CHART        IMPULSE      REST         
+WARP         SENSORS      ORBIT        TRANSPORT    MINE         
+CRYSTALS     SHUTTLE      PLANETS      REPORT       COMPUTER     
+COMMANDS     EMEXIT       PROBE        SAVE         FREEZE       
+OPTIONS      ABANDON      DESTRUCT     DEATHRAY     CAPTURE      
+CLOAK        DEBUG        MAYDAY       SOS          CALL         
+QUIT         HELP         SCORE        CURSES                    
+
+COMMAND> n
+LEGAL COMMANDS ARE:
+SRSCAN       STATUS       REQUEST      LRSCAN       
+PHASERS      TORPEDO      PHOTONS      MOVE         SHIELDS      
+DOCK         DAMAGES      CHART        IMPULSE      REST         
+WARP         SENSORS      ORBIT        TRANSPORT    MINE         
+CRYSTALS     SHUTTLE      PLANETS      REPORT       COMPUTER     
+COMMANDS     EMEXIT       PROBE        SAVE         FREEZE       
+OPTIONS      ABANDON      DESTRUCT     DEATHRAY     CAPTURE      
+CLOAK        DEBUG        MAYDAY       SOS          CALL         
+QUIT         HELP         SCORE        CURSES                    
+
+COMMAND> n
+LEGAL COMMANDS ARE:
+SRSCAN       STATUS       REQUEST      LRSCAN       
+PHASERS      TORPEDO      PHOTONS      MOVE         SHIELDS      
+DOCK         DAMAGES      CHART        IMPULSE      REST         
+WARP         SENSORS      ORBIT        TRANSPORT    MINE         
+CRYSTALS     SHUTTLE      PLANETS      REPORT       COMPUTER     
+COMMANDS     EMEXIT       PROBE        SAVE         FREEZE       
+OPTIONS      ABANDON      DESTRUCT     DEATHRAY     CAPTURE      
+CLOAK        DEBUG        MAYDAY       SOS          CALL         
+QUIT         HELP         SCORE        CURSES                    
+
+COMMAND> n
+LEGAL COMMANDS ARE:
+SRSCAN       STATUS       REQUEST      LRSCAN       
+PHASERS      TORPEDO      PHOTONS      MOVE         SHIELDS      
+DOCK         DAMAGES      CHART        IMPULSE      REST         
+WARP         SENSORS      ORBIT        TRANSPORT    MINE         
+CRYSTALS     SHUTTLE      PLANETS      REPORT       COMPUTER     
+COMMANDS     EMEXIT       PROBE        SAVE         FREEZE       
+OPTIONS      ABANDON      DESTRUCT     DEATHRAY     CAPTURE      
+CLOAK        DEBUG        MAYDAY       SOS          CALL         
+QUIT         HELP         SCORE        CURSES                    
+
+COMMAND> rest
+How long? 10
+Are you sure? y
+
+[ANNOUNCEMENT ARRIVING...]
+
+***Enterprise caught in long range tractor beam--
+Enterprise is pulled to Quadrant c6, Sector d10
+(Remainder of rest/repair period cancelled.)
+Shields raised.
+
+26 unit hit from Klingon at f9
+
+32 unit hit from Klingon at c6
+
+28 unit hit from Klingon at a5
+
+97 unit hit from Commander at e4
+
+48 unit hit from Klingon at h3
+
+27 unit hit from Klingon at h2
+
+30 unit hit from Klingon at d1
+
+25 unit hit from Klingon at a1
 
 
-
-It is stardate 3851.3.
-
-The mutants attack and kill Spock.
 [CONTINUE?]
 
 
@@ -77,9 +355,104 @@ The mutants attack and kill Spock.
 
 
 
-Your ship is captured by Klingons, and
-your crew is put on display in a Klingon zoo.
+Energy left 4631    shields up 58%,   torpedoes left 10
+
+[ANNOUNCEMENT ARRIVING...]
+
+***Enterprise caught in long range tractor beam--
+Enterprise is pulled to Quadrant g5, Sector b4
+
+323 unit hit from Commander at a6
+
+***CRITICAL HIT--Life Support damaged.
+
+Energy left 4308    shields up 43%,   torpedoes left 10
+
+[ANNOUNCEMENT ARRIVING...]
+
+***Enterprise caught in long range tractor beam--
+Enterprise is pulled to Quadrant c6, Sector e10
+
+126 unit hit from Klingon at g7
+
+105 unit hit from Klingon at b6
+
+294 unit hit from Commander at f5
+
+***CRITICAL HIT--Phasers damaged.
+[CONTINUE?]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+111 unit hit from Klingon at j8
+
+117 unit hit from Klingon at i6
+
+117 unit hit from Klingon at j7
+
+80 unit hit from Klingon at e3
+
+82 unit hit from Klingon at b3
+
+47 unit hit from Klingon at c1
+
+
+Energy left 3225    shields up 25%,   torpedoes left 10
+
+
+
+It is stardate 4753.0.
+
+Your life support reserves have run out, and
+you die of thirst, starvation, and asphyxiation.
+Your starship is a derelict in space.
 The Federation will be destroyed.
+
+
+[CONTINUE?]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 Your score --
@@ -87,6 +460,6 @@ Your score --
      1 ship(s) lost or destroyed           -100
 Penalty for getting yourself killed        -200
 
-TOTAL SCORE                                -303
+TOTAL SCORE                                -299
 
 May the Great Bird of the Galaxy roost upon your home planet.

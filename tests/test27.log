@@ -1,8 +1,13 @@
-# seed 1692178540
-# arguments regular medium novice 2023
-# SST2K version 2.7
-# Test simple collision and damage treport.
-# recorded by esr@snark.thyrsus.com on Wed Aug 16 05:35:40 2023
+# seed 350
+# arguments 
+# SST2K version 2.8
+# Test death via deathray-induced mutation (ChatGPT-5.2)
 #
-m a j7
+r
+s
+e
+2023
+srscan
+deathray
+y
 quit

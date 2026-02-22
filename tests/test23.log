@@ -1,11 +1,8 @@
-# seed 1692177676
+# seed 1692178540
 # arguments regular medium novice 2023
 # SST2K version 2.7
-# Test torpedoing inhabited planet and starbase
-# recorded by esr@snark.thyrsus.com on Wed Aug 16 05:21:16 2023
+# Test simple collision and damage treport.
+# recorded by esr@snark.thyrsus.com on Wed Aug 16 05:35:40 2023
 #
-m a c0
-m a c9
-torpedo 1 c 2
-torpedo 1 f10
+m a j7
 quit

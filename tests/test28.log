@@ -1,12 +1,11 @@
-# seed 1692187822
-# arguments regular medium novice 2023
-# SST2K version 2.7
-# Test encounter with Space Thingy and torperdoing it
-# recorded by esr@snark.thyrsus.com on Wed Aug 16 08:28:50 2023
+# seed 14
+# arguments
+# SST2K version 2.8
+# Test death via block-hole collision (ChatGPT-5.2)
 #
-m a e8
-m a a1
-m a c2 j10
-sr
-torp 1 d1
+r
+s
+n
+2023
+move manual 0.3 0.0
 quit

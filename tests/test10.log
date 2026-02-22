@@ -1,10 +1,17 @@
-# seed 1691834337
-# arguments regular medium novice 2023
+# seed 1691765367
+# arguments 
 # SST2K version 2.7
-# Test game timeout condition
-# recorded by esr@snark.thyrsus.com on Sat Aug 12 05:58:57 2023
+# Test death by black hole
+# recorded by esr@snark.thyrsus.com on Fri Aug 11 10:49:27 2023
 #
-rest
-16
-y
+r
+s
+n
+2023
+lrscan
+srscan
+move
+a
+4 5 1 1
+m a 1 1 4 5
 n

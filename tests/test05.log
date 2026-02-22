@@ -1,40 +1,35 @@
-# seed 1556120044
+# seed 1556121767
 # arguments regular short good 2023
-# Test deep-space probes
-# recorded by esr@snark.thyrsus.com on Wed Apr 24 11:34:04 2019
+# SST2K version 2.4
+# Test shuttle landing with no crystals
+# recorded by esr@snark.thyrsus.com on Wed Apr 24 12:02:47 2019
 #
 chart
-m a 1 10
-s hup
-m a 2 7 1 1
+p a
+148
 chart
-probe
-y
-n
-a
-2 1
 sh up
-m 1 7 10 1
-m a 6 10
-torp 2 1 8 1 8
-torp 1 10 7
+sh down
+m a 7 10
 chart
-m a 10 6
-torp 2 10 6
-torp 2 10 7 10 7
+m a 7 7 1 1
 chart
 probe
 y
 n
 a
-7 10
+7 1
 chart
-probe
-y
-n
-a
-7 8
+m a 8 6 1 1
 chart
-m a 5 3 5 5
-chart
+m a 2 5
+m a 2 9
+m a 4 9
+orbit
+shuttle
+crystals
+shuttle
+
+
 quit
+n

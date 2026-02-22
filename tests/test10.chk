@@ -1,86 +1,80 @@
-# seed 1691834337
-# arguments regular medium novice 2023
+# seed 1691765367
+# arguments
 # SST2K version 2.7
-# Test game timeout condition
-# recorded by esr@snark.thyrsus.com on Sat Aug 12 05:58:57 2023
+# Test death by black hole
+# recorded by esr@snark.thyrsus.com on Fri Aug 11 10:49:27 2023
 #
 
 
 -SUPER- STAR TREK
 
+Would you like a regular, tournament, or saved game? r
+Would you like a Short, Medium, or Long game? s
+Are you a Novice, Fair, Good, Expert, or Emeritus player? n
+Wayback setting (press enter for current year): 2023
 
 
-It is stardate 2728. The Federation is being attacked by
+It is stardate 3221. The Federation is being attacked by
 a deadly Klingon invasion force. As captain of the United
 Starship U.S.S. Enterprise, it is your mission to seek out
-and destroy this invasion force of 5 battle cruisers.
-You have an initial allotment of 14 stardates to complete
+and destroy this invasion force of 4 battle cruisers.
+You have an initial allotment of 7 stardates to complete
 your mission.  As you proceed you may be given more time.
 
-You will have 5 supporting starbases.
-Starbase locations-  b5  c4  h2  d7  g1  
+You will have 2 supporting starbases.
+Starbase locations-  a4  d4  
 
-The Enterprise is currently in Quadrant a8 Sector c1
+The Enterprise is currently in Quadrant d6 Sector d10
 
 Good Luck!
-COMMAND> rest
-How long? 16
-Are you sure? y
+COMMAND> lrscan
+Long-range scan
+    8   7   6 
+    4   7   7 
+    3 107   4 
+COMMAND> srscan
+     Short-range scan
+    1 2 3 4 5 6 7 8 9 10
+a   . . . . . * . . . . 
+b   . . .   . . . . . * 
+c   . . . * . . . * . * 
+d   . . .   . . . . . E 
+e   . . . . . . . . . . 
+f   . . . . . . . . . . 
+g   . @ . * . . . . . . 
+h   . . . . . . . . . . 
+i   . . . . . . . . . . 
+j   . . . * . . . . . . 
+COMMAND> move
+Manual or automatic- a
+Destination sector or quadrant&sector- 4 5 1 1
 
-[ANNOUNCEMENT ARRIVING...]
+Ensign Chekov- "Course laid in, Captain."
 
-Message from Starfleet Command       Stardate 2729.61
-     Supernova in Quadrant d8; caution advised.
+Enterprise blocked by object at c4;
+Emergency stop required 125 units of energy.
+Collision detected
+COMMAND> m a 1 1 4 5
 
-[ANNOUNCEMENT ARRIVING...]
+Ensign Chekov- "Course laid in, Captain."
 
-***Enterprise caught in long range tractor beam--
-Enterprise is pulled to Quadrant b1, Sector j9
-(Remainder of rest/repair period cancelled.)
-Shields raised.
-
-Enemy attack reduces shield strength to 90%,   torpedoes left 10
-
-
-
-It is stardate 2745.0.
-
-Your time has run out and the Federation has been
-conquered.  Your starship is now Klingon property,
-and you are put on trial as a war criminal.  On the
-basis of your record, you are acquitted.
-
-LIVE LONG AND PROSPER.
-[PRESS ENTER TO CONTINUE]
-
-
-
-
-
-
+***RED ALERT!  RED ALERT!
+***Enterprise pulled into black hole at Sector b4
 
 
+It is stardate 3222.3.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+Your ship is drawn to the center of the black hole.
+You are crushed into extremely dense matter.
+The Federation will be destroyed.
 
 
 Your score --
   0.00 Klingons per stardate                  0
+     1 ship(s) lost or destroyed           -100
+Penalty for getting yourself killed        -200
 
-TOTAL SCORE                                   0
+TOTAL SCORE                                -299
+Collision detected
 
 May the Great Bird of the Galaxy roost upon your home planet.

@@ -1,7 +1,8 @@
-# seed 1556120044
+# seed 1556121767
 # arguments regular short good 2023
-# Test deep-space probes
-# recorded by esr@snark.thyrsus.com on Wed Apr 24 11:34:04 2019
+# SST2K version 2.4
+# Test shuttle landing with no crystals
+# recorded by esr@snark.thyrsus.com on Wed Apr 24 12:02:47 2019
 #
 
 
@@ -9,314 +10,172 @@
 
 
 
-Stardate 5021.
+Stardate 3292.
 
-18 Klingons.
+15 Klingons.
 An unknown number of Romulans.
 And one (GULP) Super-Commander.
 7 stardates.
-2 starbases in d2  h7  
+5 starbases in c6  d1  f8  b8  b2  
 
-The Enterprise is currently in Quadrant b6 Sector g7
+The Enterprise is currently in Quadrant f6 Sector c3
 
 Good Luck!
   YOU'LL NEED IT.
 COMMAND> chart
        STAR CHART FOR THE KNOWN GALAXY
       1    2    3    4    5    6    7    8
-a | ...  ...  ...  ...  ..8  ..5  106  ...   |
-b | ...  ...  ...  ...  ..4 <..5> ..4  ...   |
-c | ...  ...  ...  ...  ..2  ..4  ..7  ...   |
-d | ...  .1.  ...  ...  ...  ...  ...  ...   |
-e | ...  ...  ...  ...  ...  ...  ...  ...   |
-f | ...  ...  ...  ...  ...  ...  ...  ...   |
-g | ...  ...  ...  ...  ...  ...  ...  ...   |
-h | ...  ...  ...  ...  ...  ...  .1.  ...   |
+a | ...  ...  ...  ...  ...  ...  ...  ...   |
+b | ...  .1.  ...  ...  ...  ...  ...  .1.   |
+c | ...  ...  ...  ...  ...  .1.  ...  ...   |
+d | .1.  ...  ...  ...  ...  ...  ...  ...   |
+e | ...  ...  ...  ...  ..6  ..2  ..1  ...   |
+f | ...  ...  ...  ...  ..5 <..3> ..6  .1.   |
+g | ...  ...  ...  ...  ..5  ..5  ..1  ...   |
+h | ...  ...  ...  ...  ...  ...  ...  ...   |
 
-COMMAND> m a 1 10
+COMMAND> p a
 
-COMMAND> s hup
-     Short-range scan
-    1 2 3 4 5 6 7 8 9 10
-a   . * . . . . . @ . E 
-b   . . . . . . .   . . 
-c   . . . .   . . . . . 
-d   . . . . . . . . . . 
-e   . . . . * . . . . . 
-f   . . . . . . . . . . 
-g   . . . . . . . . * . 
-h   . . . . *   . . . . 
-i   . * . . . . . . . . 
-j   . . . . . . . . . . 
-COMMAND> m a 2 7 1 1
+Phasers locked on target. Energy available: 5000.00
+148 units required. Units to fire= 148
 
-Ensign Chekov- "Course laid in, Captain."
-
-Entering Quadrant b7.
+130 unit hit on Tholian at Sector a1
+***Tholian at Sector a1 destroyed.
 COMMAND> chart
        STAR CHART FOR THE KNOWN GALAXY
       1    2    3    4    5    6    7    8
-a | ...  ...  ...  ...  ..8  ..5  106  ..5   |
-b | ...  ...  ...  ...  ..4  ..5 <..4> ..2   |
-c | ...  ...  ...  ...  ..2  ..4  ..7  ..7   |
-d | ...  .1.  ...  ...  ...  ...  ...  ...   |
-e | ...  ...  ...  ...  ...  ...  ...  ...   |
-f | ...  ...  ...  ...  ...  ...  ...  ...   |
-g | ...  ...  ...  ...  ...  ...  ...  ...   |
-h | ...  ...  ...  ...  ...  ...  .1.  ...   |
+a | ...  ...  ...  ...  ...  ...  ...  ...   |
+b | ...  .1.  ...  ...  ...  ...  ...  .1.   |
+c | ...  ...  ...  ...  ...  .1.  ...  ...   |
+d | .1.  ...  ...  ...  ...  ...  ...  ...   |
+e | ...  ...  ...  ...  ..6  ..2  ..1  ...   |
+f | ...  ...  ...  ...  ..5 <..3> ..6  .1.   |
+g | ...  ...  ...  ...  ..5  ..5  ..1  ...   |
+h | ...  ...  ...  ...  ...  ...  ...  ...   |
+
+COMMAND> sh up
+Shields raised.
+COMMAND> sh down
+Shields lowered.
+COMMAND> m a 7 10
+
+
+[ANNOUNCEMENT ARRIVING...]
+Lt. Uhura-  "Captain, Starfleet Intelligence reports
+   a planet in Quadrant f3 has been destroyed
+   by the Super-commander."
+COMMAND> chart
+       STAR CHART FOR THE KNOWN GALAXY
+      1    2    3    4    5    6    7    8
+a | ...  ...  ...  ...  ...  ...  ...  ...   |
+b | ...  .1.  ...  ...  ...  ...  ...  .1.   |
+c | ...  ...  ...  ...  ...  .1.  ...  ...   |
+d | .1.  ...  ...  ...  ...  ...  ...  ...   |
+e | ...  ...  ...  ...  ..6  ..2  ..1  ...   |
+f | ...  ...  ...  ...  ..5 <..3> ..6  .1.   |
+g | ...  ...  ...  ...  ..5  ..5  ..1  ...   |
+h | ...  ...  ...  ...  ...  ...  ...  ...   |
+
+COMMAND> m a 7 7 1 1
+
+Ensign Chekov- "Course laid in, Captain."
+
+Entering Quadrant g7.
+COMMAND> chart
+       STAR CHART FOR THE KNOWN GALAXY
+      1    2    3    4    5    6    7    8
+a | ...  ...  ...  ...  ...  ...  ...  ...   |
+b | ...  .1.  ...  ...  ...  ...  ...  .1.   |
+c | ...  ...  ...  ...  ...  .1.  ...  ...   |
+d | .1.  ...  ...  ...  ...  ...  ...  ...   |
+e | ...  ...  ...  ...  ..6  ..2  ..1  ...   |
+f | ...  ...  ...  ...  ..5  ..3  ..6  .12   |
+g | ...  ...  ...  ...  ..5  ..5 <..1> ..7   |
+h | ...  ...  ...  ...  ...  ..6  ..9  ..6   |
 
 COMMAND> probe
-2 probes left
+4 probes left
 Are you sure you want to fire a probe? y
 Arm NOVAMAX warhead? n
 Manual or automatic- a
-Target quadrant or quadrant&sector- 2 1
+Target quadrant or quadrant&sector- 7 1
 
 Ensign Chekov-  "The deep space probe is launched, Captain."
-COMMAND> sh up
-Shields raised.
-COMMAND> m 1 7 10 1
-(Manual movement assumed.)
+COMMAND> chart
+       STAR CHART FOR THE KNOWN GALAXY
+      1    2    3    4    5    6    7    8
+a | ...  ...  ...  ...  ...  ...  ...  ...   |
+b | ...  .1.  ...  ...  ...  ...  ...  .1.   |
+c | ...  ...  ...  ...  ...  .1.  ...  ...   |
+d | .1.  ...  ...  ...  ...  ...  ...  ...   |
+e | ...  ...  ...  ...  ..6  ..2  ..1  ...   |
+f | ...  ...  ...  ...  ..5  ..3  ..6  .12   |
+g | ...  ...  ...  ...  ..5  ..5 <..1> ..7   |
+h | ...  ...  ...  ...  ...  ..6  ..9  ..6   |
 
-Helmsman Sulu- "Aye, Sir."
+COMMAND> m a 8 6 1 1
 
-YOU HAVE ATTEMPTED TO CROSS THE NEGATIVE ENERGY BARRIER
-AT THE EDGE OF THE GALAXY.  THE THIRD TIME YOU TRY THIS,
-YOU WILL BE DESTROYED.
+Ensign Chekov- "Course laid in, Captain."
 
-Lt. Uhura-  "The deep space probe is now in Quadrant b6."
+Entering Quadrant h6.
 
-Lt. Uhura-  "The deep space probe is now in Quadrant b5."
+Lt. Uhura-  "The deep space probe is now in Quadrant g6."
 
-Lt. Uhura-  "The deep space probe is now in Quadrant b4."
+Lt. Uhura-  "The deep space probe is now in Quadrant g5."
 
-Lt. Uhura-  "The deep space probe is now in Quadrant b3."
+Lt. Uhura-  "The deep space probe is now in Quadrant g4."
 
-Lt. Uhura-  "The deep space probe is now in Quadrant b2."
+Lt. Uhura-  "The deep space probe is now in Quadrant g3."
 
-Lt. Uhura-  "The deep space probe is now in Quadrant b1."
+Lt. Uhura-  "The deep space probe is now in Quadrant g2."
+
+[ANNOUNCEMENT ARRIVING...]
+
+Message from Starfleet Command       Stardate 3293.58
+     Supernova in Quadrant a1; caution advised.
+
+Lt. Uhura-  "The deep space probe is now in Quadrant g1."
+COMMAND> chart
+       STAR CHART FOR THE KNOWN GALAXY
+      1    2    3    4    5    6    7    8
+a | ***  ...  ...  ...  ...  ...  ...  ...   |
+b | ...  .1.  ...  ...  ...  ...  ...  .1.   |
+c | ...  ...  ...  ...  ...  .1.  ...  ...   |
+d | .1.  ...  ...  ...  ...  ...  ...  ...   |
+e | ...  ...  ...  ...  ..6  ..2  ..1  ...   |
+f | ...  ...  ...  ...  ..5  ..3  ..6  .12   |
+g | ..1  ..8  ..3  ..3  ..5  ..5  ..1  ..7   |
+h | ...  ...  ...  ...  ..4 <..6> ..9  ..6   |
+
+COMMAND> m a 2 5
+
 
 [ANNOUNCEMENT ARRIVING...]
 
 Lt. Uhura-  "The deep space probe has left the galaxy."
+COMMAND> m a 2 9
 
-[ANNOUNCEMENT ARRIVING...]
-[CONTINUE?]
+COMMAND> m a 4 9
 
+COMMAND> orbit
 
+Helmsman Sulu-  "Entering standard orbit, Sir."
+Sulu-  "Entered orbit at altitude 7779.00 kilometers."
+COMMAND> shuttle
 
+Spock-  "Captain, we have no information on this planet
+  and Starfleet Regulations clearly state that in this situation
+  you may not fly down."
+COMMAND> crystals
 
+No dilithium crystals available.
+COMMAND> shuttle
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-Lt. Uhura-  "Captain, Starfleet Intelligence reports
-   a planet in Quadrant a3 has been destroyed
-   by the Super-commander."
-
-[ANNOUNCEMENT ARRIVING...]
-
-***Enterprise caught in long range tractor beam--
-Enterprise is pulled to Quadrant c3, Sector f8
-
-Enemy attack reduces shield strength to 85%,   torpedoes left 10
-COMMAND> m a 6 10
-
-
-52 unit hit from Commander at a8
-
-
-Energy left 3399    shields up 75%,   torpedoes left 10
-
-[ANNOUNCEMENT ARRIVING...]
-
-Message from Starfleet Command       Stardate 5024.18
-     Supernova in Quadrant b6; caution advised.
-COMMAND> torp 2 1 8 1 8
-
-Track for torpedo number 1-  e10   d9   c9   
-b9   a8   
-***Commander at Sector a8 damaged-- displaced by blast to Sector j7 
-
-Track for torpedo number 2-  e10   d9   c9   
-b8   a8   
-Torpedo missed.
-
-20 unit hit from Commander at j7
-
-
-Energy left 3328    shields up 73%,   torpedoes left 8
-COMMAND> torp 1 10 7
-
-Torpedo track- g9   h9   i8   
-j7   
-***Commander at Sector j7 destroyed.
-COMMAND> chart
-       STAR CHART FOR THE KNOWN GALAXY
-      1    2    3    4    5    6    7    8
-a | ...  ...  ...  ...  ..8  ..5  106  ..5   |
-b | ..4  ..9  ..3  ..5  ..4  ***  ..4  ..2   |
-c | ...  ..3 <..6> ..6  ..2  ..4  ..7  ..7   |
-d | ...  .15  ..6  ..1  ...  ...  ...  ...   |
-e | ...  ...  ...  ...  ...  ...  ...  ...   |
-f | ...  ...  ...  ...  ...  ...  ...  ...   |
-g | ...  ...  ...  ...  ...  ...  ...  ...   |
-h | ...  ...  ...  ...  ...  ...  .1.  ...   |
-
-COMMAND> m a 10 6
-
-COMMAND> torp 2 10 6
-
-Spock-  "Bridge to sickbay.  Dr. McCoy,
-  I recommend an immediate review of
-  the Captain's psychological profile."
-COMMAND> torp 2 10 7 10 7
-
-Track for torpedo number 1-  j7   j8   j9   
-j10   
-Torpedo missed.
-
-Track for torpedo number 2-  j7   j8   j9   
-j10   
-Torpedo missed.
-COMMAND> chart
-       STAR CHART FOR THE KNOWN GALAXY
-      1    2    3    4    5    6    7    8
-a | ...  ...  ...  ...  ..8  ..5  106  ..5   |
-b | ..4  ..9  ..3  ..5  104  ***  ..4  ..2   |
-c | ...  ..3 <..6> ..6  ..2  ..4  ..7  ..7   |
-d | ...  .15  ..6  ..1  ...  ...  ...  ...   |
-e | ...  ...  ...  ...  ...  ...  ...  ...   |
-f | ...  ...  ...  ...  ...  ...  ...  ...   |
-g | ...  ...  ...  ...  ...  ...  ...  ...   |
-h | ...  ...  ...  ...  ...  ...  .1.  ...   |
-
-COMMAND> probe
-1 probe left.
-Are you sure you want to fire a probe? y
-Arm NOVAMAX warhead? n
-Manual or automatic- a
-Target quadrant or quadrant&sector- 7 10
-
-Beg your pardon, Captain?
-COMMAND> chart
-       STAR CHART FOR THE KNOWN GALAXY
-      1    2    3    4    5    6    7    8
-a | ...  ...  ...  ...  ..8  ..5  106  ..5   |
-b | ..4  ..9  ..3  ..5  104  ***  ..4  ..2   |
-c | ...  ..3 <..6> ..6  ..2  ..4  ..7  ..7   |
-d | ...  .15  ..6  ..1  ...  ...  ...  ...   |
-e | ...  ...  ...  ...  ...  ...  ...  ...   |
-f | ...  ...  ...  ...  ...  ...  ...  ...   |
-g | ...  ...  ...  ...  ...  ...  ...  ...   |
-h | ...  ...  ...  ...  ...  ...  .1.  ...   |
-
-COMMAND> probe
-1 probe left.
-Are you sure you want to fire a probe? y
-Arm NOVAMAX warhead? n
-Manual or automatic- a
-Target quadrant or quadrant&sector- 7 8
-
-Ensign Chekov-  "The deep space probe is launched, Captain."
-COMMAND> chart
-       STAR CHART FOR THE KNOWN GALAXY
-      1    2    3    4    5    6    7    8
-a | ...  ...  ...  ...  ..8  ..5  106  ..5   |
-b | ..4  ..9  ..3  ..5  104  ***  ..4  ..2   |
-c | ...  ..3 <..6> ..6  ..2  ..4  ..7  ..7   |
-d | ...  .15  ..6  ..1  ...  ...  ...  ...   |
-e | ...  ...  ...  ...  ...  ...  ...  ...   |
-f | ...  ...  ...  ...  ...  ...  ...  ...   |
-g | ...  ...  ...  ...  ...  ...  ...  ...   |
-h | ...  ...  ...  ...  ...  ...  .1.  ...   |
-
-COMMAND> m a 5 3 5 5
-
-Ensign Chekov- "Course laid in, Captain."
-
-Lt. Uhura-  "The deep space probe is now in Quadrant d3."
-
-Lt. Uhura-  "The deep space probe is now in Quadrant d4."
-
-Lt. Uhura-  "The deep space probe is now in Quadrant e5."
-
-[ANNOUNCEMENT ARRIVING...]
-
-Message from Starfleet Command       Stardate 5024.61
-     Supernova in Quadrant e5; caution advised.
-
-Lt. Uhura-  "The deep space probe is now in Quadrant e6."
-
-Lt. Uhura-  "The deep space probe is now in Quadrant f6."
-
-Lt. Uhura-  "The deep space probe is now in Quadrant f7."
-
-[ANNOUNCEMENT ARRIVING...]
-
-***Enterprise caught in long range tractor beam--
-Enterprise is pulled to Quadrant a7, Sector c2
-
-[CONTINUE?]
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-Mr. Spock- "Captain, this is most unusual.
-    Please examine your short-range scan."
-
-76 unit hit from Commander at f9
-
-
-Energy left 2850    shields up 66%,   torpedoes left 5
-COMMAND> chart
-       STAR CHART FOR THE KNOWN GALAXY
-      1    2    3    4    5    6    7    8
-a | ...  ...  ...  ...  ..8  ..5 <106> ..5   |
-b | ..4  ..9  ..3  ..5  ..4  ***  ..4  ..2   |
-c | ...  ..3  ..6  ..6  ..2  104  ..7  ..7   |
-d | ...  .15  ..6  ..1  ...  ...  ...  ...   |
-e | ...  ...  ...  ...  ***  405  ...  ...   |
-f | ...  ...  ...  ...  ...  ..9  ..4  ...   |
-g | ...  ...  ...  ...  ...  ...  ...  ...   |
-h | ...  ...  ...  ...  ...  ...  .1.  ...   |
-
+Spock-  "Captain, we have no information on this planet
+  and Starfleet Regulations clearly state that in this situation
+  you may not fly down."
+COMMAND> 
+COMMAND> 
 COMMAND> quit
 
 May the Great Bird of the Galaxy roost upon your home planet.

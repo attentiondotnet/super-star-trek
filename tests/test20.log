@@ -1,11 +1,10 @@
-# seed 1692093194
+# seed 1692177875
 # arguments regular medium novice 2023
 # SST2K version 2.7
-# Test self-destruct
-# recorded by esr@snark.thyrsus.com on Tue Aug 15 05:53:14 2023
+# Test cloaking device with no enemies present
+# recorded by esr@snark.thyrsus.com on Wed Aug 16 05:24:35 2023
 #
-destruct
-
-rep
-destruct
-srl
+cloak
+y
+y
+quit

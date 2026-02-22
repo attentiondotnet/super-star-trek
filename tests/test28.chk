@@ -1,63 +1,52 @@
-# seed 1692187822
-# arguments regular medium novice 2023
-# SST2K version 2.7
-# Test encounter with Space Thingy and torperdoing it
-# recorded by esr@snark.thyrsus.com on Wed Aug 16 08:28:50 2023
+# seed 14
+# arguments
+# SST2K version 2.8
+# Test death via block-hole collision (ChatGPT-5.2)
 #
 
 
 -SUPER- STAR TREK
 
+Would you like a regular, tournament, or saved game? r
+Would you like a Short, Medium, or Long game? s
+Are you a Novice, Fair, Good, Expert, or Emeritus player? n
+Wayback setting (press enter for current year): 2023
 
 
-It is stardate 4827. The Federation is being attacked by
+It is stardate 4499. The Federation is being attacked by
 a deadly Klingon invasion force. As captain of the United
 Starship U.S.S. Enterprise, it is your mission to seek out
-and destroy this invasion force of 10 battle cruisers.
-You have an initial allotment of 14 stardates to complete
+and destroy this invasion force of 4 battle cruisers.
+You have an initial allotment of 7 stardates to complete
 your mission.  As you proceed you may be given more time.
 
-You will have 5 supporting starbases.
-Starbase locations-  f1  g6  e2  a1  a8  
+You will have 3 supporting starbases.
+Starbase locations-  e6  h5  g4  
 
-The Enterprise is currently in Quadrant d6 Sector h8
+The Enterprise is currently in Quadrant c8 Sector c5
 
 Good Luck!
-COMMAND> m a e8
+COMMAND> move manual 0.3 0.0
 
-COMMAND> m a a1
+Helmsman Sulu- "Aye, Sir."
 
-COMMAND> m a c2 j10
+***RED ALERT!  RED ALERT!
+***Enterprise pulled into black hole at Sector c8
 
-Ensign Chekov- "Course laid in, Captain."
 
-Entering Quadrant c2.
+It is stardate 4499.6.
 
-Mr. Spock- "Captain, this is most unusual.
-    Please examine your short-range scan."
-COMMAND> sr
-     Short-range scan
-    1 2 3 4 5 6 7 8 9 10
-a   . . . . . . . . . . 
-b   . . . . . . . . . . 
-c   . . . . . . . . . . 
-d   ? . . . . . . . . * 
-e   . . . . . . . .   . 
-f   . . . . . . . . . . 
-g   . . .   . . . . . . 
-h   . . . * . . . . . . 
-i   . . P . . . . . . . 
-j   . . . * . . . . . E 
-COMMAND> torp 1 d1
+Your ship is drawn to the center of the black hole.
+You are crushed into extremely dense matter.
+The Federation will be destroyed.
 
-Torpedo track- i9   i8   h7   
-g6   g5   f4   e3   d2   
-d1   
 
-AAAAIIIIEEEEEEEEAAAAAAAAUUUUUGGGGGHHHHHHHHHHHH!!!
-    HACK!     HACK!    HACK!        *CHOKE!*  
-Mr. Spock-  "Fascinating!"
-***Stranger at Sector d1 destroyed.
-COMMAND> quit
+Your score --
+  0.00 Klingons per stardate                  0
+     1 ship(s) lost or destroyed           -100
+Penalty for getting yourself killed        -200
+
+TOTAL SCORE                                -300
+Collision detected
 
 May the Great Bird of the Galaxy roost upon your home planet.
