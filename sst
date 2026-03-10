@@ -578,6 +578,7 @@ class Gamestate:
         self.icrystl: bool = False  # dilithium crystals aboard
         self.iseenit: bool = False  # seen base attack report
         self.thawed: bool = False  # thawed game
+        self.sandbox: bool = False  # sandbox mode (no time limit)
         self.condition: Condition | None = (
             None  # "green", "yellow", "red", "docked", "dead"
         )
@@ -643,6 +644,9 @@ class Gamestate:
         # He says the existing expression is prone to divide-by-zero errors
         # after killing the last klingon when score is shown -- perhaps also
         # if the only remaining klingon is SCOM.
+        if self.sandbox:
+            self.state.remtime = 9999
+            return
         self.state.remtime = self.state.remres / (
             self.remkl() + 4 * len(self.state.kcmdr)
         )
@@ -3036,7 +3040,7 @@ def wait():
     origTime = delay = scanner.real
     if delay <= 0.0:
         return
-    if delay >= game.state.remtime or len(game.enemies) != 0:
+    if (not game.sandbox and delay >= game.state.remtime) or len(game.enemies) != 0:
         proutn(_("Are you sure? "))
         if not ja():
             return
@@ -3046,7 +3050,8 @@ def wait():
         if delay <= 0:
             game.resting = False
         if not game.resting:
-            prout(_("%d stardates left.") % int(game.state.remtime))
+            if not game.sandbox:
+                prout(_("%d stardates left.") % int(game.state.remtime))
             return
         temp = game.optime = delay
         if len(game.enemies):
@@ -4730,7 +4735,7 @@ def impulse() -> None:
         return
     # Make sure enough time is left for the trip
     game.optime = icourse.distance / 0.095
-    if game.optime >= game.state.remtime:
+    if not game.sandbox and game.optime >= game.state.remtime:
         prout(_('First Officer Spock- "Captain, our speed under impulse'))
         prout(_("power is only 0.95 sectors per stardate. Are you sure"))
         proutn(_('we dare spend the time?" '))
@@ -4808,7 +4813,7 @@ def warp(wcourse: course | None, involuntary: bool) -> None:
             return
         # Make sure enough time is left for the trip
         game.optime = wcourse.time(game.warpfac)
-        if game.optime >= 0.8 * game.state.remtime:
+        if not game.sandbox and game.optime >= 0.8 * game.state.remtime:
             skip(1)
             prout(_('First Officer Spock- "Captain, I compute that such'))
             proutn(
@@ -5593,7 +5598,7 @@ def shuttle():
         prout(_('  you may not fly down."'))
         return
     game.optime = 3.0e-5 * game.height
-    if game.optime >= 0.8 * game.state.remtime:
+    if not game.sandbox and game.optime >= 0.8 * game.state.remtime:
         prout(_('First Officer Spock-  "Captain, I compute that such'))
         proutn(
             _("  a maneuver would require approximately %2d%% of our")
@@ -5812,7 +5817,9 @@ def report():
     scanner.chew()
     # pylint: disable=consider-using-ternary
     s1 = (game.thawed and _("thawed ")) or ""
-    s2 = {1: "short", 2: "medium", 4: "long"}[game.length]
+    s2 = (
+        "sandbox" if game.sandbox else {1: "short", 2: "medium", 4: "long"}[game.length]
+    )
     s3 = (None, _("novice"), _("fair"), _("good"), _("expert"), _("emeritus"))[
         game.skill
     ]
@@ -6086,10 +6093,16 @@ def sectscan(goodScan, i, j):
 def status(req=0):
     "Emit status report lines"
     if not req or req == 1:
-        prstat(
-            _("Stardate"),
-            _("%.1f, Time Left %.2f") % (game.state.date, game.state.remtime),
-        )
+        if game.sandbox:
+            prstat(
+                _("Stardate"),
+                _("%.1f, Time Left: Unlimited") % game.state.date,
+            )
+        else:
+            prstat(
+                _("Stardate"),
+                _("%.1f, Time Left %.2f") % (game.state.date, game.state.remtime),
+            )
     if not req or req == 2:
         if game.condition != "docked":
             newcnd()
@@ -6299,7 +6312,7 @@ def eta():
         else:
             prout(_("Minimum warp needed is %.2f,") % (twarp))
             prout(_("and we will arrive at stardate %.2f.") % (game.state.date + ttime))
-        if game.state.remtime < ttime:
+        if not game.sandbox and game.state.remtime < ttime:
             prout(_("Unfortunately, the Federation will be destroyed by then."))
         if twarp > 6.0:
             prout(_("You'll be taking risks at that speed, Captain"))
@@ -6421,6 +6434,9 @@ def thaw():
         prout(_("Can't thaw game in %s") % scanner.token)
         return True
     game = pickle.load(fp)
+    # Backward compatibility: old saves won't have sandbox flag
+    if not hasattr(game, "sandbox"):
+        game.sandbox = False
     fp.close()
     scanner.chew()
     return False
@@ -6699,11 +6715,14 @@ def setup():
             _("and destroy this invasion force of %d battle cruisers.")
             % ((game.inkling + game.incom + game.inscom))
         )
-        prout(
-            _("You have an initial allotment of %d stardates to complete")
-            % int(game.intime)
-        )
-        prout(_("your mission.  As you proceed you may be given more time."))
+        if game.sandbox:
+            prout(_("SANDBOX MODE: There is no time limit on your mission."))
+        else:
+            prout(
+                _("You have an initial allotment of %d stardates to complete")
+                % int(game.intime)
+            )
+            prout(_("your mission.  As you proceed you may be given more time."))
         skip(1)
         prout(_("You will have %d supporting starbases.") % (game.inbase))
         proutn(_("Starbase locations-  "))
@@ -6714,7 +6733,10 @@ def setup():
         prout(_("An unknown number of Romulans."))
         if game.state.nscrem:
             prout(_("And one (GULP) Super-Commander."))
-        prout(_("%d stardates.") % int(game.intime))
+        if game.sandbox:
+            prout(_("Sandbox mode - no time limit."))
+        else:
+            prout(_("%d stardates.") % int(game.intime))
         proutn(_("%d starbases in ") % game.inbase)
     for i in range(game.inbase):
         proutn(repr(game.state.baseq[i]))
@@ -6758,7 +6780,7 @@ def choose():
             if gametype is None:
                 proutn(_("Would you like a regular, tournament, or saved game? "))
             elif game.length == 0:
-                proutn(_("Would you like a Short, Medium, or Long game? "))
+                proutn(_("Would you like a Short, Medium, Long, or Sandbox game? "))
             elif game.skill == SKILL_NONE:
                 proutn(_("Are you a Novice, Fair, Good, Expert, or Emeritus player? "))
             elif wayback == 0:
@@ -6783,6 +6805,10 @@ def choose():
             rnd.seed(scanner.real)
             if logfp:
                 logfp.write("# rnd.seed(%d)\n" % scanner.real)
+        elif scanner.token.startswith("sand"):  # sandbox (no time limit)
+            gametype = "regular"
+            game.length = 4
+            game.sandbox = True
         elif scanner.token.startswith("sa") or scanner.token.startswith(
             "fr"
         ):  # saved or frozen
@@ -6860,6 +6886,12 @@ def choose():
     game.inresor = game.state.remres
     if game.inkling > 50:
         game.inbase += 1
+    # In sandbox mode, override time and resources to be effectively infinite
+    # but keep intime at Long game value so events still fire normally
+    if game.sandbox:
+        game.state.remtime = 9999
+        game.state.remres = 9999999
+        game.inresor = game.state.remres
     return False
 
 
