@@ -272,7 +272,7 @@ PlanetKnown: TypeAlias = Literal["unknown", "known", "shuttle_down"]
 QuadrantStatus: TypeAlias = Literal["secure", "distressed", "enslaved"]
 ScanTokenType: TypeAlias = Literal["IHEOL", "IHREAL", "IHALPHA"]
 CraftState: TypeAlias = Literal["onship", "offship", "removed"]
-EnemyMove: TypeAlias = tuple[bool, "Enemy", Coord | float, Coord]
+EnemyMove: TypeAlias = tuple[bool, "Enemy", Coord, float, Coord]
 
 game: Gamestate
 thing: Thingy
@@ -744,7 +744,8 @@ def tryexit(
         if game.quadrant in game.state.kcmdr and iq not in game.state.kcmdr:
             game.state.kcmdr.append(iq)
     # report move out of quadrant.
-    return [(True, enemy, oldloc, iq)]
+    olddist = enemy.kdist
+    return [(True, enemy, oldloc, olddist, iq)]
 
 
 # The bad-guy movement algorithm:
@@ -926,7 +927,8 @@ def movebaddy(enemy: Enemy) -> list[EnemyMove]:
     if game.idebug:
         skip(1)  # pragma: no cover
     # Enemy moved, but is still in sector
-    return [(False, enemy, old_dist, goto)]
+    oldloc = copy.copy(enemy.location)
+    return [(False, enemy, oldloc, old_dist, goto)]
 
 
 def moveklings() -> list[EnemyMove]:
@@ -1759,23 +1761,22 @@ def attack(torps_ok: bool) -> None:
         )
         or game.skill == SKILL_EMERITUS
     ) and torps_ok:
-        for bugout, enemy, old, goto in moveklings():
+        for bugout, enemy, oldloc, olddist, goto in moveklings():
             if bugout:
                 # we know about this if either short or long range
                 # sensors are working
                 if damaged(DSRSENS) and damaged(DLRSENS) and game.condition != "docked":
                     prout(
-                        crmena(True, enemy.type, "sector", old)
+                        crmena(True, enemy.type, "sector", oldloc)
                         + (_(" escapes to Quadrant %s (and regains strength).") % goto)
                     )
             else:  # Enemy still in-sector
                 if enemy.move(goto):
                     if not damaged(DSRSENS) or game.condition == "docked":
                         proutn(
-                            _("*** %s from Sector %s")
-                            % (cramen(enemy.type), enemy.location)
+                            _("*** %s from Sector %s") % (cramen(enemy.type), oldloc)
                         )
-                        if enemy.kdist < old:
+                        if enemy.kdist < olddist:
                             proutn(_(" advances to "))
                         else:
                             proutn(_(" retreats to "))

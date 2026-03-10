@@ -32,7 +32,7 @@ Track for torpedo number 2-  h4
 
 Track for torpedo number 3-  h3   i2   
 ***Klingon at Sector i2 destroyed.
-*** Commander from Sector e8 advances to Sector e8.
+*** Commander from Sector d9 advances to Sector e8.
 
 44 unit hit from Commander at e8
 
@@ -54,7 +54,7 @@ g7   h8   h9   h10
 Track for torpedo number 3-  h4   h5   i6   
 j7   j8   
 ***Klingon at Sector j8 destroyed.
-*** Commander from Sector e9 retreats to Sector e9.
+*** Commander from Sector e8 retreats to Sector e9.
 
 91 unit hit from Commander at e9
 
@@ -100,7 +100,7 @@ COMMAND> torp 1 7 4
 Torpedo track- i6   h5   g4   
 
 ***Black hole at Sector g4 swallows torpedo.
-*** Commander from Sector d5 retreats to Sector d5.
+*** Commander from Sector e5 retreats to Sector d5.
 
 138 unit hit from Commander at d5
 
@@ -137,7 +137,7 @@ Lt. Uhura-  "Captain, Starfleet Intelligence reports
    by the Super-commander."
 COMMAND> sh down 
 Shields lowered.
-*** Commander from Sector f5 retreats to Sector f5.
+*** Commander from Sector d5 retreats to Sector f5.
 
 160 unit hit from Commander at f5
 

@@ -10,6 +10,7 @@ Repository head::
     Fix a bug that prevented promotion of enemies from having much impact.
     Prevent several divide-by-zeros in (possibly unreachable) edge cases.
     Novas have a small chance of producing a black hole, as in BSD Trek.
+    Fix bug that caused wrong display of from location on enemy retreat.
 
 2.8: 2024-02-10::
     Fix for enemy dispersion on torpedo hits.

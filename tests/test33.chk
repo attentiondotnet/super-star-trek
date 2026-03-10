@@ -204,7 +204,7 @@ e3   f4   g4   h5
 Track for torpedo number 3-  b2   c2   d3   
 e4   f5   
 Star at Sector f5 novas.
-*** Commander from Sector d6 advances to Sector d6.
+*** Commander from Sector e7 advances to Sector d6.
 
 122 unit hit from Commander at d6
 
@@ -286,7 +286,7 @@ Mc Coy-  "Sickbay to bridge.  We suffered 2 casualties
    in that last attack."
 COMMAND> shields up
 Shields raised.
-*** Super-commander from Sector c10 advances to Sector c10.
+*** Super-commander from Sector e10 advances to Sector c10.
 
 412 unit hit from Super-commander at c10
 
