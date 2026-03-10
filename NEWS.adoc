@@ -2,15 +2,16 @@
 
 Repository head::
     Three-window mode; on terminals with LINES>40 chart is always up. 
-    Fixed a crash bug that could occur on Supercommander death.
-    Documentation completely spellchecked.
+    New game length option - "sandbox" has no time limit.
+    Novas have a small chance of producing a black hole, as in BSD Trek.
     Catch the help up with reality about the wayback setting.
+    Documentation completely spellchecked.
     Code hardening with ChatGPT 5.2.
+    Fix a crash bug that could occur on Supercommander death.
     Fix misallocation of damage in multiple-enemy combats.
     Fix a bug that prevented promotion of enemies from having much impact.
-    Prevent several divide-by-zeros in (possibly unreachable) edge cases.
-    Novas have a small chance of producing a black hole, as in BSD Trek.
     Fix bug that caused wrong display of from location on enemy retreat.
+    Prevent several divide-by-zeros in (possibly unreachable) edge cases.
 
 2.8: 2024-02-10::
     Fix for enemy dispersion on torpedo hits.

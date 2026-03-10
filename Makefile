@@ -54,6 +54,8 @@ fixme:
 install:
 	install -d $(DESTDIR)$(BINDIR)
 	install -m 755 super-star-trek $(DESTDIR)$(BINDIR)/super-star-trek
+	install -d $(DESTDIR)$(NANDIR)
+	install -d $(DESTDIR)$(NANDIR)/man6
 	install super-star-trek.1 $(DESTDIR)$(MANDIR)/man1/super-star-trek.6
 
 uninstall:

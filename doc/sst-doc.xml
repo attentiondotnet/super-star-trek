@@ -328,6 +328,10 @@ Here is a mapping of years to features:</para>
 <term>2023</term>
 <listitem><para>Alphameric coordinates.</para></listitem>
 </varlistentry>
+<varlistentry>
+<term>2026</term>
+<listitem><para>Sandbox mode.</para></listitem>
+</varlistentry>
 </variablelist>
 
 <para>Some caveats apply.  The development history of this game is obscure; some
@@ -715,6 +719,12 @@ Mnemonic:  CHART
 Shortest abbreviation:  C
 </literallayout>
 
+<!-- This is new in SST 2K -->
+<para>If you are using the screen-oriented interface and your terminal
+window is more tha40 lines high, this command is unnecessaey (though
+not suppressed); instead, a chart will always be present on the
+screen.</para>
+
 <para>As you proceed in the game, you learn more and more about what things
 are where in the galaxy. Whenever you first do a scan in a quadrant,
 telemetry sensors are ejected which will report any changes in the
@@ -846,8 +856,8 @@ a = 1. So for example:</para>
 computer.</quote> If the computer is damaged, manual movement must be
 used.</para>
 
-<para>If warp engines are damaged less than 10 stardates (undocked) you can
-still go warp 4.</para>
+<para>If warp engines are damaged less than 10 stardates (undocked) of
+repair time will cover, you can still go warp 4.</para>
 
 <para>It uses time and energy to move.  How much time and how much energy
 depends on your current warp factor, the distance you move, and
