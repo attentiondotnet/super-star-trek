@@ -25,11 +25,11 @@ were in the original non-"super" version of UT FORTRAN Star Trek.
 
 Tholians were not in the original. Dave is dubious about their merits.
 (They are now controlled by OPTION_THOLIAN and turned off if the
-wayback seetting is per-1979.)
+wayback setting is per-1979.)
 
 Planets and dilithium crystals were not in the original.  Dave is OK
 with this idea. (It's now controlled by OPTION_PLANETS and turned 
-off if the wabacj setting is per-1974)
+off if the wayback setting is per-1974)
 
 Dave says the bit about the Galileo getting turned into a
 McDonald's is "consistant with our original vision".  (This has been
@@ -47,7 +47,7 @@ Dave says the Faerie Queen, black holes, and time warping were in the
 original.  However, either he is misremembering about time warping or
 the original implementation was lost during the FORTRAN-to-C
 translation, as Stas Sergeev added a time-warping feature not
-previiusly present in 2006.  Tom Almy also claims to have added
+previously present in 2006.  Tom Almy also claims to have added
 timewarping!
 
 Here are Tom Almy's changes:
@@ -71,8 +71,8 @@ success, but could be used repeatedly. I guess after a couple
 years of use, it was less "experimental" because the 1979
 version had a 70% success rate. However it was prone to breaking
 after use. I upgraded the deathray, but kept the original set of
-failure modes (great humor!).  (Now controlled by OPTION_DEATHRAY
-and turned off if wayback is pre-.)
+failure modes (great humor!).  (Now controlled by OPTION_ALMY
+and turned off if wayback is before 1997.)
 
 3. The 1979 version also mentions srscan and lrscan working when
 docked (using the starbase's scanners), so I made some changes here
@@ -85,14 +85,14 @@ command will also give a report if a base is under attack.
 OPTION_THOLIAN and turned off by earlier wayback setting.)
 
 5. Enemies can ram the Enterprise. (Now controlled by OPTION_RAMMING
-and turned off if the wayback setting is pre-1982.)
+and turned off if the wayback setting is before 1982.)
 
 6. Regular Klingons and Romulans can move in Expert and Emeritus games. 
 This code could use improvement. (Now controlled by OPTION_MVBADDY
-and turned off if the wayback setting is pre-1981.)
+and turned off if the wayback setting is before 1981.)
 
 7. The deep-space probe feature from the DECUS version.  (Now controlled
-by OPTION_PROBE and turned off if the wayback setting is pre-1980).
+by OPTION_PROBE and turned off if the wayback setting is before 1980).
 
 8. 'emexit' command from the 1979 version.
 

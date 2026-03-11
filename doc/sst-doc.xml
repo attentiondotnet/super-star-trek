@@ -721,7 +721,7 @@ Shortest abbreviation:  C
 
 <!-- This is new in SST 2K -->
 <para>If you are using the screen-oriented interface and your terminal
-window is more tha40 lines high, this command is unnecessaey (though
+window is more than 40 lines high, this command is unnecessary (though
 not suppressed); instead, a chart will always be present on the
 screen.</para>
 
@@ -2339,7 +2339,9 @@ earlier wayback settings.)</para></listitem>
 <listitem><para>22 February 2026: Three-window mode by ESR.</para></listitem>
 
 <listitem><para>10 March 2026: Sandbox mode by Jonathan Marks
-merged.</para></listitem>
+merged. Gives unlimited time, but is otherwise identical to a Long game
+- same enemy count, same event frequency, same
+scoring.</para></listitem>
 
 </itemizedlist>
 
