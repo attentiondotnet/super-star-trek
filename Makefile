@@ -8,7 +8,7 @@ BINDIR      ?= $(PREFIX)/bin
 DATADIR     ?= $(PREFIX)/share
 MANDIR      ?= $(DATADIR)/man
 
-VERSION=$(shell sed <sst -n -e '/version *= \"*\(.*\)\"/s//\1/p')
+VERSION=$(shell sed <sst -n -e '/version[^=]*= \"*\(.*\)\"/s//\1/p')
 
 # Rules
 
@@ -33,6 +33,9 @@ clean:
 	rm -f *.6 index.html
 
 # Reflow
+
+check: pylint
+	@cd tests >/dev/null; $(MAKE) --quiet
 
 pylint:
 	@pylint --score=n sst
@@ -64,13 +67,19 @@ uninstall:
 
 # Export
 
+version:
+	@echo $(VERSION)
+
 dist: sst-$(VERSION).tar.gz
 
-check: pylint
-	@cd tests >/dev/null; $(MAKE) --quiet
+SOURCES = sst Makefile control README COPYING NEWS.adoc doc tests
 
-DOCS    = README COPYING NEWS.adoc doc/HACKING doc/sst-doc.xml doc/sst-layer.xsl doc/sst.xml
-SOURCES = sst Makefile replay doc/makehelp.py control $(DOCS)
+super-star-trek-$(VERSION).tar.gz: $(SOURCES)
+	mkdir super-star-trek-$(VERSION)
+	cp -r $(SOURCES) super-star-trek-$(VERSION)
+	tar -czf super-star-trek-$(VERSION).tar.gz super-star-trek-$(VERSION)
+	rm -fr super-star-trek-$(VERSION)
+	ls -l super-star-trek-$(VERSION).tar.gz
 
 NEWSVERSION=$(shell sed -n <NEWS.adoc '/^[0-9]/s/:.*//p' | head -1)
 
