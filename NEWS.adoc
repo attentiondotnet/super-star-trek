@@ -1,6 +1,6 @@
 = SST2K project news.
 
-Repository head::
+2.9: 2026-03-15::
     Three-window mode; on terminals with LINES>40 chart is always up. 
     New game length option - "sandbox" has no time limit.
     Novas have a small chance of producing a black hole, as in BSD Trek.

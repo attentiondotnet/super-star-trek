@@ -32,7 +32,7 @@ try:
 except ImportError:  # pragma: no cover
     pass
 
-version: Final[str] = "2.8"
+version: Final[str] = "2.9"
 
 docpath: Final[tuple[str, str, str]] = (".", "doc/", "/usr/share/doc/sst/")
 
