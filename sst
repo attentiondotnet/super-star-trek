@@ -7120,6 +7120,8 @@ commands: Final[list[tuple[str, int]]] = [
     ("HELP", 0),
     ("SCORE", 0),
     ("CURSES", 0),
+    # Hidden
+    ("AM", 0),
     ("", 0),
 ]
 
@@ -7131,6 +7133,8 @@ def listCommands():  # pragma: no cover
     prout(_("LEGAL COMMANDS ARE:"))
     emitted = 0
     for key, opt in commands:
+        if key == "AM":
+            continue
         if not opt or (opt & game.options):
             proutn("%-12s " % key)
             emitted += 1
@@ -7267,7 +7271,9 @@ def makemoves():
             if game.ididit:
                 checkviol()
                 hitme = True
-        elif cmd == "MOVE":  # move under warp
+        elif cmd in {"MOVE", "AM"}:  # move under warp
+            if cmd == "AM":
+                scanner.push("AUTO")
             warp(wcourse=None, involuntary=False)
         elif cmd == "SHIELDS":  # shields
             doshield(shraise=False)

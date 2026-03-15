@@ -54,7 +54,7 @@ f | ...  ...  ...  ...  ...  ...  ...  ...   |
 g | ...  .1.  ...  ...  ...  ...  ...  ...   |
 h | ...  ...  ...  ...  ...  ...  ...  ...   |
 
-COMMAND> ma b4 j1
+COMMAND> xx b4 j1
 LEGAL COMMANDS ARE:
 SRSCAN       STATUS       REQUEST      LRSCAN       
 PHASERS      TORPEDO      PHOTONS      MOVE         SHIELDS      

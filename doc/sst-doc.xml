@@ -835,6 +835,9 @@ the current quadrant, the shortest command would be</para>
 <para>and it will be done.  In automatic mode, either two or four numbers
 must be supplied.</para>
 
+<para>As a convenience, the command interpreter accepts "AM" as
+equivalent to "M A".</para>
+
 <para> If the wayback setting is 2023 or later, there is a way to input
 coordinates that avoids any need to remember that the Y coordinate
 comes first.  Y values may be given as lowercase letters starting with
